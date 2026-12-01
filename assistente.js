@@ -3,6 +3,94 @@
 (function(global){
   'use strict';
   var M = global.Motor;
+  /* ---------- hospitais por operadora e por região ---------- */
+  var ZONAS = {
+    'Centro': ['bela vista','b vista','centro','se','liberdade','consolacao','santa cecilia','vila buarque','higienopolis','cambuci','aclimacao','bras','caninde','republica'],
+    'Zona Sul': ['brooklin paulista','brooklin','campo belo','cantinho do ceu','capao redondo','chacara santo antonio','ibirapuera','indianopolis','moema','ipiranga','jardim leonor','jardim umuarama','paraiso','shopping paulista','santo amaro','saude','vila da saude','vila clementino','vila congonhas','vila mariana','vila nova conceicao','vila parque jabaquara','jabaquara','jardim das acacias','jardim campo grande','vila firmiano pinto','vila monumento','morumbi','campo limpo','interlagos','socorro'],
+    'Zona Oeste': ['butanta','cerqueira cesar','jardim america','jardim paulista','lapa','perdizes','pinheiros','sumarezinho','vila pompeia','pompeia','vila romana','agua branca','vila jaguara','vila progredior','cidade jardim','real parque','itaim bibi','vila olimpia','barra funda'],
+    'Zona Norte': ['carandiru','jardim sao paulo','parada inglesa','parque novo mundo','santana','tucuruvi','vila maria alta','vila maria','agua fria','jardim jaragua','jardim jaragua, sao domingos','sao domingos','pirituba','casa verde','freguesia do o','limao'],
+    'Zona Leste': ['alto da mooca','analia franco','belenzinho','ermelino matarazzo','itaquera','mooca','penha de franca','penha','quarta parada','sao mateus','sao miguel paulista','tatuape','vila alpina','vila campanela','vila formosa','vila gomes cardim','vila matilde','vila prudente','vila regente feijo','cidade nitro operaria','colonia zona leste','jardim helena','jardim belem','jardim pedro jose nunes','jardim santa terezinha','jardim santa terezinha, zona leste','vila iolanda/lajeado','vila carmosina','guaianases','itaim paulista','aricanduva'],
+    'ABC': ['santo andre','sao bernardo do campo','sao bernardo','sao caetano do sul','sao caetano','diadema','maua','ribeirao pires'],
+    'Grande SP': ['aruja','barueri','cabreuva','caieiras','cajamar','carapicuiba','cotia','ferraz de vasconcelos','franco da rocha','guararema','guarulhos','itapecerica da serra','itapevi','itaquaquecetuba','itupeva','jandira','osasco','suzano','taboao da serra','mogi das cruzes','santa isabel']
+  };
+  var ZONA_DE = {}; Object.keys(ZONAS).forEach(function(z){ ZONAS[z].forEach(function(b){ ZONA_DE[M.norm(b)] = z; }); });
+  var OPS = [['Alice',/\balice\b/],['Hapvida',/hapvida|notredame|intermedica|gndi/],['SulAmérica Saúde',/sul ?america/],['MedSênior',/med ?senior/],['Amil',/\bamil\b/],['Bradesco Saúde',/bradesco/],['Porto Saúde',/\bporto\b/],['MedTour Saúde',/med ?tour/],['Transmontano Saúde',/transmontano/],['Prevent Sênior',/prevent/],['São Miguel Saúde',/sao miguel saude/],['São Cristóvão Saúde',/sao cristovao/]];
+  var SIGLAS = { H:'internação', PS:'pronto-socorro', PA:'pronto-atendimento', M:'maternidade', AMB:'ambulatório', LAB:'laboratório' };
+
+  function localDe(nome){
+    var m = nome.match(/\(([^()]+)\)\s*$/), l = m ? m[1] : (nome.indexOf(' - ') !== -1 ? nome.split(' - ').pop() : '');
+    return M.norm(l);
+  }
+  function zonaDe(nome){
+    var l = localDe(nome);
+    if(l && ZONA_DE[l]) return ZONA_DE[l];
+    var n = ' ' + M.norm(nome) + ' ', achou = null;
+    Object.keys(ZONA_DE).forEach(function(b){ if(!achou && b.length > 4 && n.indexOf(' ' + b + ' ') !== -1) achou = ZONA_DE[b]; });
+    return achou;
+  }
+  function siglasTxt(s){
+    if(!s) return '';
+    var t = String(s).split(',').map(function(x){ var k = x.replace(/[¹²³\s]/g,''); return SIGLAS[k] ? SIGLAS[k] + (/[¹²³]/.test(x) ? ' (com restrições)' : '') : ''; }).filter(Boolean);
+    return t.length ? ' — ' + t.join(', ') : '';
+  }
+
+  function q0(t){ return M.norm(t); }
+  function hospitaisPorRegiao(q, c){
+    var op = null; OPS.forEach(function(o){ if(!op && o[1].test(q)) op = o[0]; });
+    var zona = null;
+    var mz = q.match(/zona (sul|norte|leste|oeste)/); if(mz) zona = 'Zona ' + mz[1].charAt(0).toUpperCase() + mz[1].slice(1);
+    else if(/\bcentro\b|regiao central/.test(q)) zona = 'Centro';
+    else if(/\babc\b/.test(q)) zona = 'ABC';
+    else if(/grande (sp|sao paulo)/.test(q)) zona = 'Grande SP';
+    var bairro = null;
+    if(!zona){ Object.keys(ZONA_DE).sort(function(a,b){ return b.length - a.length; }).forEach(function(b){ if(!bairro && b.length > 3 && b !== 'centro' && b !== 'se' && (' ' + q + ' ').indexOf(' ' + b + ' ') !== -1) bairro = b; }); }
+    var pedeLista = /quais|lista|onde|hospita|perto|proximo|regiao|bairro|unidade|pronto socorro|maternidade|clinica|atende/.test(q);
+    if(!pedeLista || (!op && !zona && !bairro)) return null;
+    // só o bairro (sem zona nem operadora): exige pedido de lista, para não atrapalhar "o hospital X atende?"
+    if(bairro && !zona && !op && !/quais|lista|hospitais|perto|proximo|regiao|bairro|unidades|tem (algum )?hospital (em|no|na)/.test(q)) return null;
+    if(!op && !zona && !bairro) return null;
+    // sem operadora: usa as operadoras da cotação atual
+    var opsAlvo = op ? [op] : ((c.todos || c.planos || []).map(function(p){ return p.opLabel; }).filter(function(x, i, a){ return x && a.indexOf(x) === i; }));
+    var todasOps = !opsAlvo.length;
+    if(todasOps) opsAlvo = OPS.map(function(o){ return o[0]; });
+    var lista = [];
+    Object.keys(HOSPITAL_DB).forEach(function(k){
+      var h = HOSPITAL_DB[k];
+      var es = h.entries.filter(function(e){ return opsAlvo.indexOf(e.operatorLabel) !== -1; });
+      if(!es.length) return;
+      if(zona && zonaDe(h.display) !== zona) return;
+      if(bairro){ var lc = localDe(h.display); if(lc ? lc.indexOf(bairro) === -1 : M.norm(h.display).indexOf(bairro) === -1) return; }
+      var chave = M.norm(h.display.replace(/\s*\([^()]*\)\s*$/, ''));
+      var ja = lista.filter(function(x){ return x.chave === chave; })[0];
+      if(ja) es.forEach(function(e){ ja.es.push(e); }); else lista.push({ chave:chave, nome:h.display, es:es.slice() });
+    });
+    var onde = zona ? 'na ' + zona.replace('Centro','região central').replace('ABC','região do ABC').replace('Grande SP','Grande São Paulo') : bairro ? 'em ' + bairro.replace(/\b\w/g, function(l){ return l.toUpperCase(); }) : '';
+    if(zona === 'Centro') onde = 'no Centro'; if(zona === 'ABC') onde = 'no ABC'; if(zona === 'Grande SP') onde = 'na Grande São Paulo';
+    if(!lista.length){
+      return { t:'Não encontrei hospitais ' + (op ? 'da ' + op + ' ' : 'das operadoras cotadas ') + onde + ' na rede que tenho cadastrada. Posso mandar sua pergunta para o Rhuann confirmar:', zap:true };
+    }
+    lista.sort(function(a,b){ return a.nome.localeCompare(b.nome); });
+    var MAX = 15, linhas;
+    if(op){
+      var planosOp = {}; Object.keys(HOSPITAL_DB).forEach(function(k){ HOSPITAL_DB[k].entries.forEach(function(e){ if(e.operatorLabel === op) planosOp[e.planLabel] = 1; }); });
+      var nPlanos = Object.keys(planosOp).length, cumul = op === 'Alice' || op === 'Hapvida';
+      linhas = lista.slice(0, MAX).map(function(x){
+        var pl = x.es.map(function(e){ return e.planLabel; });
+        var obs = cumul ? (pl.length && !/^(Equil|200 SP)/i.test(pl[0]) ? ' (a partir do plano ' + pl[0] + ')' : '') : (pl.length < nPlanos ? ' (só em alguns planos)' : '');
+        return '• ' + x.nome + siglasTxt(x.es[0].siglas) + obs;
+      });
+    } else {
+      linhas = lista.slice(0, MAX).map(function(x){
+        var ops = x.es.map(function(e){ return e.operatorLabel; }).filter(function(v, i, a){ return a.indexOf(v) === i; });
+        return '• ' + x.nome + ': ' + ops.join(', ');
+      });
+    }
+    var titulo = op ? 'Hospitais e unidades da ' + op + ' ' + (onde || 'em São Paulo') : 'Hospitais e unidades ' + onde + (todasOps ? ' por operadora' : ' nas operadoras que apareceram na sua cotação');
+    var fim = lista.length > MAX ? '\n…e mais ' + (lista.length - MAX) + '. Para ver todos, abra a operadora na lista de planos e toque em "Ver a rede de hospitais".' : '';
+    if(op && !(c.todos || []).some(function(p){ return p.opLabel === op; }) && (c.todos || []).length) fim += '\nObs.: a ' + op + ' não aparece na sua cotação atual (pode não atender esse tipo de plano ou essas idades).';
+    return titulo + ' (' + lista.length + '):\n' + linhas.join('\n') + fim + '\nA rede pode mudar; o Rhuann confirma antes de contratar.';
+  }
+
   var STOP = ' o a os as um uma de do da dos das no na nos nas em e é tem ter atende atendem atendido aceita hospital hospitais clinica laboratorio lab rede plano planos esse este essa esta meu minha voces voce qual quais pelo pela para pra com sim nao por favor? ';
   function termoHospital(q){
     return q.split(' ').filter(function(w){ return w.length > 1 && STOP.indexOf(' '+w+' ') === -1; }).join(' ');
@@ -14,12 +102,23 @@
   function responder(c, pergunta){
     var planos = c.planos, hosp = c.hosp || [], atual = c.atual || null, P = { m: c.modo };
     var todos0 = c.todos || planos;
+    var porRegiao = hospitaisPorRegiao(q0(pergunta), c);
+    if(porRegiao) return porRegiao;
     var q = M.norm(pergunta);
     var tem = function(re){ return re.test(q); };
 
     // hospital citado pelo nome (só responde se achar o hospital de verdade)
     var termo = termoHospital(q);
-    if(termo && termo.split(' ').length <= 5){
+    if(termo && termo.split(' ').length <= 5 && !todos0.length){
+      var achadoDb = null;
+      Object.keys(HOSPITAL_DB).forEach(function(k){ if(!achadoDb && (M.redeTem([{ name:HOSPITAL_DB[k].display }], termo) || []).length) achadoDb = HOSPITAL_DB[k]; });
+      if(achadoDb){
+        var base = M.norm(achadoDb.display.replace(/\s*\([^()]*\)\s*$/, '')), opsH = [];
+        Object.keys(HOSPITAL_DB).forEach(function(k){ var h = HOSPITAL_DB[k]; if(M.norm(h.display.replace(/\s*\([^()]*\)\s*$/, '')) === base) h.entries.forEach(function(e){ if(opsH.indexOf(e.operatorLabel) === -1) opsH.push(e.operatorLabel); }); });
+        return 'Encontrei "' + achadoDb.display + '" na rede de: ' + listaNomes(opsH) + '. Nem todo plano dessas operadoras inclui esse hospital: digite as idades lá em cima e coloque o nome dele no campo de hospital para ver só os planos que atendem.';
+      }
+    }
+    if(termo && termo.split(' ').length <= 5 && todos0.length){
       var achou = todos0.map(function(p){ return { p:p, h:M.redeTem(p.rede, termo) }; });
       var sim = achou.filter(function(x){ return x.h && x.h.length; });
       var semRede = achou.filter(function(x){ return !x.p.rede; });
@@ -232,11 +331,14 @@
     var NAO_SEI = 'Essa eu não sei responder com segurança. Posso mandar sua pergunta para o Rhuann agora:';
     function obterResposta(texto, aoEscrever, ligacao){
       if(opts.aoPerguntar) opts.aoPerguntar(texto);
-      var c = opts.ctx();
-      if(!c || !c.planos || !c.planos.length) return Promise.resolve({ texto:'Primeiro digite as idades lá em cima para eu ver os planos e os preços. Depois é só perguntar.', zap:false });
+      var c = opts.ctx(), semCotacao = !c || !c.planos || !c.planos.length;
+      if(semCotacao) c = { planos:[], todos:[], modo:'pme', hosp:[] };
+      var PEDE_IDADES = 'Para eu falar de preços e comparar planos, digite as idades lá em cima. Sobre carência, coparticipação, regras da ANS ou a rede de uma operadora, já pode perguntar.';
       return IA.perguntar(texto, historico, opts.contexto(), aoEscrever, ligacao).then(function(r){
         if(r){ historico.push({ role:'user', content:texto }, { role:'assistant', content:r }); return { texto:r, zap:false }; }
-        var l = responder(c, texto);
+        var l = null;
+        try{ l = responder(c, texto); }catch(e){ l = null; }
+        if(semCotacao && !l) return { texto:PEDE_IDADES, zap:false };
         historico.push({ role:'user', content:texto }, { role:'assistant', content:(l && (l.t || l)) || 'sem resposta' });
         if(l && l.zap) return { texto:l.t, zap:true };
         if(l) return { texto:l, zap:false };
