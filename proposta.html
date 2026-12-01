@@ -291,6 +291,58 @@
       }
     }
 
+    // ---- assuntos específicos (vêm antes dos gerais) ----
+    if(tem(/recem.?nascid|\bbebe\b|vai nascer|nascimento|gravida.*(filho|bebe)/)){
+      return 'No plano com obstetrícia, o bebê tem cobertura nos primeiros 30 dias após o parto pelo plano do titular. Se for incluído como dependente em até 30 dias do nascimento (ou da adoção), ele entra sem carência. O parto em si tem carência máxima de 300 dias pela ANS.';
+    }
+    if(tem(/novidade|o que mudou|mudanca|nova regra|novo rol|atualizacao do rol|novas coberturas/)){
+      return 'Principais novidades de 2026: o reajuste máximo dos planos individuais ficou em 5,11%; desde outubro o Rol passou a cobrir o DIU hormonal para endometriose e outros tratamentos; em dezembro entraram regras novas para pênfigo e cirurgia de glaucoma; e a partir de fevereiro de 2027 os planos terão de cobrir um painel genético e um remédio oral para alguns casos de câncer de pulmão. Mudanças em portabilidade, reembolso e coparticipação ainda estão em debate na ANS e não valem por enquanto.';
+    }
+    if(tem(/atras|nao pag|inadimpl|boleto vencido|deixar de pagar|esquec.*pagar/)){
+      return 'Pela regra da ANS (RN 593), o plano só pode ser suspenso ou cancelado por falta de pagamento se houver pelo menos duas mensalidades em aberto, seguidas ou não, nos últimos 12 meses, e a operadora precisa avisar você de forma comprovada até o 50º dia de atraso. A mensalidade paga com atraso pode ter multa e juros.';
+    }
+    if(tem(/descredenci|sair da rede|saiu da rede|tirar(am)? o hospital|hospital (sair|saiu)|mudar a rede|trocar o hospital/)){
+      return 'Se a operadora tirar ou trocar um hospital da rede, ela precisa avisar com 30 dias de antecedência, e mudanças na sua cidade devem ser comunicadas individualmente (SMS, e-mail, aplicativo ou carta). Se um hospital sair, você pode fazer portabilidade de carências em até 180 dias, sem precisar cumprir o tempo mínimo no plano (RN 585 da ANS).';
+    }
+    if(tem(/quanto tempo|prazo|demora|agendar|marcar (consulta|exame)|esperar/) && tem(/consulta|exame|cirurgia|internac|terapia|marcar|agendar/)){
+      return 'A ANS define prazos máximos de atendimento (RN 566), em dias úteis, depois da carência: urgência e emergência é imediato; consulta com pediatra, clínico, cirurgião geral ou ginecologista em até 7; outras especialidades em até 14; psicologia, fono, nutrição, terapia ocupacional e fisioterapia em até 10; exames de laboratório em até 3; cirurgias agendadas e procedimentos de alta complexidade em até 21. Se não conseguir na rede nesse prazo, a operadora tem que garantir em outro lugar ou reembolsar. Sempre peça o número de protocolo.';
+    }
+    if(tem(/urgencia|emergencia|pronto.?socorro|acidente|infarto|passar mal/)){
+      return 'Urgência e emergência têm carência máxima de 24 horas. Emergência é risco imediato de vida ou de lesão grave; urgência é acidente pessoal ou complicação na gravidez. Se não for possível usar a rede, há reembolso nos limites do contrato. Durante a carência, algumas regras podem limitar o atendimento, então confirme no contrato.';
+    }
+    if(tem(/fora do rol|nao (esta|ta|consta) no rol|negou|negaram|negativa|recusou|stf/)){
+      return 'O Rol da ANS é a cobertura mínima. Para cobrir algo fora dele, o STF decidiu em setembro de 2025 que precisam valer cinco condições juntas: prescrição do médico ou dentista, não ter negativa expressa da ANS nem análise pendente, não existir alternativa no Rol, ter comprovação científica de eficácia e segurança, e ter registro na Anvisa. Em caso de negativa, peça a recusa por escrito com o motivo e registre reclamação na ANS (0800 701 9656 ou gov.br/ans). O Rhuann pode te orientar.';
+    }
+    if(tem(/autis|\btea\b|\baba\b|fono|psicolog|terapia ocupacional|fisioterap|sessoes|sessao/)){
+      return 'Psicologia, fonoaudiologia, terapia ocupacional e fisioterapia previstas no Rol não têm mais limite de número de sessões. Para autismo (TEA) e outros transtornos do desenvolvimento, o plano cobre o método ou técnica indicado pelo médico. Em planos com coparticipação parcial, pode haver um valor por sessão; o Rhuann te mostra a tabela.';
+    }
+    if(tem(/cancer|quimio|radioterap|oncolog|tumor/)){
+      return 'Quimioterapia, radioterapia, cirurgias e os remédios orais contra o câncer que estão no Rol são cobertos, inclusive os de uso em casa. E a partir de fevereiro de 2027 os planos também terão de cobrir um painel genético e um medicamento oral para alguns casos de câncer de pulmão avançado.';
+    }
+    if(tem(/telemedicina|teleconsulta|consulta online|por video|on.?line/)){
+      return 'Consultas por telemedicina são válidas e podem ser oferecidas pela operadora (Lei 14.510/2022). Muitos planos têm pronto-atendimento digital 24 horas; o Rhuann confirma como funciona em cada operadora desta proposta.';
+    }
+    if(tem(/home care|internacao domiciliar|atendimento em casa|cuidar em casa/)){
+      return 'Home care não é obrigatório pelo Rol como regra. Quando o contrato prevê, ou quando substitui uma internação indicada pelo médico, costuma ser exigível. Cada caso é analisado; o Rhuann confirma com a operadora.';
+    }
+    if(tem(/preexist|ja tenho (uma )?doenca|doenca que (eu )?ja tenho|declaracao de saude|\bcpt\b|diabet|pressao alta|hipertens/)){
+      return 'Na contratação você preenche a declaração de saúde. Para doença que você já tem e declara, pode haver cobertura parcial temporária de até 24 meses, só para cirurgias, UTI e procedimentos de alta complexidade ligados a ela; consultas, exames e o resto seguem normais. Em plano empresarial com 30 vidas ou mais isso não se aplica. Nunca omita uma doença conhecida: isso pode virar processo de fraude.';
+    }
+    if(tem(/estetic|plastica|inseminac|fertiliz|o que (o plano )?nao cobre|nao cobre|exclus/)){
+      return 'Pela Lei 9.656, o plano não é obrigado a cobrir: tratamentos experimentais, procedimentos estéticos, inseminação artificial, tratamentos de emagrecimento ou rejuvenescimento com finalidade estética, remédios importados não nacionalizados, remédios de uso em casa (exceto os contra o câncer) e próteses que não sejam ligadas a uma cirurgia. Cirurgia plástica reparadora tem cobertura.';
+    }
+    if(tem(/demiti|aposentad|sair da empresa|mandaram embora|perdi o emprego/)){
+      return 'Quem contribuía para o plano da empresa pode continuar nele pagando o valor integral: o demitido sem justa causa, por um terço do tempo em que contribuiu (mínimo 6 e máximo 24 meses); o aposentado com 10 anos ou mais de contribuição, por tempo indeterminado (arts. 30 e 31 da Lei 9.656).';
+    }
+    if(tem(/cancelar|cancelamento|desistir do plano|sair do plano/)){
+      return 'O titular pode pedir o cancelamento a qualquer momento: o pedido vale na hora e a operadora deve dar comprovante. No plano empresarial, a operadora só pode rescindir o contrato sem motivo depois de 12 meses, avisando com 60 dias de antecedência.';
+    }
+    if(tem(/\brol\b|\bdut\b|diretriz/)){
+      return 'O Rol é a lista mínima de procedimentos que todo plano regulamentado precisa cobrir (RN 465 da ANS, atualizada várias vezes por ano). A DUT, Diretriz de Utilização, define as condições em que alguns itens do Rol são obrigatórios, como a bariátrica, que tem critérios de IMC. Para saber de um procedimento específico, a consulta oficial é no site da ANS, em "Verificar cobertura de plano".';
+    }
+    if(tem(/reclam|ouvidoria|denunci|procon/)){
+      return 'Primeiro reclame na operadora e anote o protocolo. Se não resolver, registre na ANS pelo site gov.br/ans ou no 0800 701 9656; a ANS faz a mediação, e a operadora tem prazo para responder. O Rhuann também ajuda a resolver.';
+    }
     if(tem(/carencia|quando (posso|vou|da pra|consigo) (usar|comecar)|comeca a valer|prazo para usar/)){
       return 'Pelas regras da ANS, os prazos máximos de carência são: 24 horas para urgência e emergência, 300 dias para parto, 180 dias para os demais atendimentos (consultas, exames, internações e cirurgias) e até 24 meses de cobertura parcial para doenças ou lesões que você já tem e declarar.\n\nMuitas operadoras reduzem esses prazos. Em plano empresarial com 30 vidas ou mais, quem entra no prazo certo pode não ter carência. E se você já tem plano, a portabilidade pode aproveitar as carências já cumpridas. O Rhuann confirma os prazos exatos do plano que você escolher.';
     }
@@ -306,8 +358,8 @@
       return t.trim() || 'A coparticipação destes planos precisa ser confirmada com o Rhuann.';
     }
     if(tem(/reajuste|aumento|aumenta|vai subir/)){
-      return 'Existem dois reajustes: o anual e o por mudança de faixa etária (as faixas de idade desta tabela). ' +
-        (P.m === 'pf' ? 'No plano individual/familiar, o reajuste anual é limitado ao índice autorizado pela ANS.' :
+      return 'Existem dois reajustes: o anual e o por mudança de faixa etária (as faixas desta tabela; depois dos 59 anos não há aumento por idade). ' +
+        (P.m === 'pf' ? 'No plano individual/familiar, o reajuste anual é limitado pela ANS: o teto de 2026 é de 5,11%, válido de maio de 2026 a abril de 2027.' :
          'No plano empresarial, o reajuste anual é definido pela operadora; contratos com menos de 30 vidas entram num agrupamento com o mesmo percentual para todos.');
     }
     if(tem(/reembolso|reembolsa|medico particular|livre escolha/)){
