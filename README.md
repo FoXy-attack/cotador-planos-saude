@@ -4,14 +4,14 @@ Cotador online de planos de saúde (PME, MEI e pessoa física) para **São Paulo
 o cliente cota sozinho, vê a rede de hospitais, escolhe os planos, tira dúvidas com uma IA (até por voz, em modo "ligação")
 e chega para o corretor com tudo resumido.
 
-**Site:** https://cotador-rhuann.netlify.app  ·  **Painel do corretor:** https://cotador-rhuann.netlify.app/painel.html (com senha)
+**Site:** https://cotador-rhuann.netlify.app  ·  **Painel do corretor:** https://cotador-rhuann.netlify.app/painel.html
 
 ## Páginas
 | Arquivo | Para quem | O que faz |
 |---|---|---|
 | `index.html` | Cliente | Cotação por idades, operadoras com logo, rede de hospitais, busca "meu hospital atende?", escolha de até 4 planos e formulário de contato |
 | `proposta.html` | Cliente | Proposta com comparativo (inclusive com o plano atual), resumo de cada plano, rede, QR code, PDF e assistente de dúvidas com IA, voz e modo ligação |
-| `painel.html` | Corretor (com senha) | Cotação rápida, comparativo com plano atual, montagem e envio de propostas pelo WhatsApp |
+| `painel.html` | Corretor | Cotação rápida, comparativo com plano atual, montagem e envio de propostas pelo WhatsApp |
 
 ## Arquivos de apoio
 - `dados.js` — tabelas de preço por faixa etária e redes hospitalares das operadoras

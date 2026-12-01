@@ -117,7 +117,7 @@
       <a class="zap" id="zap-topo" href="#" target="_blank" rel="noopener">Falar no WhatsApp</a>
     </div>
     <h1>Seu plano de saúde cotado em 30 segundos, com o preço real por idade</h1>
-    <p class="lead">Compare Alice, Amil, Bradesco, Hapvida, Porto, SulAmérica e outras. Veja se o seu hospital atende e receba uma proposta completa, com um assistente que tira suas dúvidas até por áudio.</p>
+    <p class="lead">Compare Alice, Amil, Bradesco, Hapvida, Porto, SulAmérica e outras. Veja se o seu hospital atende e tire suas dúvidas aqui mesmo com um assistente, por texto ou por áudio.</p>
     <div class="provas"><span>Grátis e sem compromisso</span><span>Planos para empresa (PME e MEI) e para você e sua família</span><span>Atendimento de um corretor de verdade</span></div>
     <div class="logos" id="logos" aria-label="Operadoras"></div>
   </div>
@@ -127,10 +127,10 @@
   <section class="form" aria-labelledby="t-form">
     <h2 id="t-form">Faça sua cotação</h2>
     <div class="row">
-      <div class="f" style="flex:1 1 260px;display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600;color:var(--txt2)">O plano é para
+      <div class="f" style="flex:1 1 260px;display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600;color:var(--txt2)">Para quem é o plano
         <div class="seg" role="group" aria-label="Tipo de plano">
-          <button type="button" data-mode="pme" aria-pressed="true">Minha empresa (CNPJ)</button>
-          <button type="button" data-mode="pf" aria-pressed="false">Mim e minha família</button>
+          <button type="button" data-mode="pme" aria-pressed="true">Para minha empresa (CNPJ)</button>
+          <button type="button" data-mode="pf" aria-pressed="false">Para mim e minha família</button>
         </div>
       </div>
       <div class="f" id="wrap-ct" style="flex:1 1 220px;display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600;color:var(--txt2)">Tipo de empresa
@@ -154,7 +154,7 @@
   </section>
 
   <section class="sec" id="resultados-sec" aria-labelledby="t-res" hidden>
-    <div class="topo-res"><h2 id="t-res">Planos que atendem você</h2><span class="hint" id="res-sub"></span></div>
+    <div class="topo-res"><div><h2 id="t-res">Planos que atendem você</h2><span class="hint" id="res-sub"></span></div><a class="btn sec" href="#assistente-sec" id="b-ir-ia">💬 Tirar dúvidas com o assistente</a></div>
     <div class="filtros">
       <select id="f-acom" aria-label="Acomodação"><option value="">Enfermaria e apartamento</option><option>Enfermaria</option><option>Apartamento</option></select>
       <select id="f-cop" aria-label="Coparticipação"><option value="">Com e sem coparticipação</option><option value="sem">Sem coparticipação</option><option value="parcial">Coparticipação parcial</option></select>
@@ -164,12 +164,14 @@
     <div id="fora"></div>
   </section>
 
+  <section class="sec form" id="assistente-sec" style="margin-top:26px" aria-label="Assistente de dúvidas"></section>
+
   <section class="sec" aria-labelledby="t-como">
     <h2 id="t-como" style="font-size:22px">Como funciona</h2>
     <div class="passos">
       <div class="passo"><span class="num">1</span><b>Cote em segundos</b>Digite as idades e veja os preços reais de cada operadora, por faixa etária.</div>
       <div class="passo"><span class="num">2</span><b>Escolha até 4 planos</b>Abra cada operadora, veja a rede de hospitais e marque os que gostou.</div>
-      <div class="passo"><span class="num">3</span><b>Receba sua proposta</b>Comparativo lado a lado e um assistente que responde suas dúvidas, até numa "ligação".</div>
+      <div class="passo"><span class="num">3</span><b>Tire suas dúvidas</b>Pergunte ao assistente aqui mesmo, por texto, áudio ou numa "ligação", e receba sua proposta com o comparativo.</div>
       <div class="passo"><span class="num">4</span><b>Contrate com apoio</b>Eu cuido da papelada e acompanho você na contratação, sem custo a mais.</div>
     </div>
   </section>
@@ -233,7 +235,7 @@
     <h3 id="t-priv">Política de privacidade</h3>
     <p>Este cotador coleta só o necessário para funcionar e para eu entrar em contato com você, se você pedir.</p>
     <p><b>O que coletamos:</b> dados de navegação anônimos (Google Analytics, sem nome nem telefone) e, se você preencher o formulário, seu nome, WhatsApp, empresa e um resumo da cotação.</p>
-    <p><b>Para que usamos:</b> enviar sua proposta e falar com você sobre ela. As perguntas feitas ao assistente da proposta são processadas por um serviço de inteligência artificial (Anthropic) só para gerar a resposta. Na contratação, seus dados vão para a operadora escolhida.</p>
+    <p><b>Para que usamos:</b> enviar sua proposta e falar com você sobre ela. As perguntas feitas ao assistente são processadas por um serviço de inteligência artificial (Anthropic) só para gerar a resposta. Na contratação, seus dados vão para a operadora escolhida.</p>
     <p><b>Compartilhamento:</b> não vendemos nem compartilhamos seus dados para marketing.</p>
     <p><b>Seus direitos:</b> peça a correção ou exclusão dos seus dados a qualquer momento pelo WhatsApp (11) 98609-4177.</p>
     <button class="btn" type="button" id="p-fechar" style="width:100%">Entendi</button>
@@ -242,6 +244,9 @@
 
 <script src="dados.js"></script>
 <script src="motor.js"></script>
+<script src="conhecimento.js"></script>
+<script src="ia.js"></script>
+<script src="assistente.js"></script>
 <script>
 (function(){
   'use strict';
@@ -318,7 +323,7 @@
     $('resultados').innerHTML = html || '<div class="vazio">Nenhum plano com esses filtros'+(hosp?' que atenda "'+M.esc(hosp)+'"':'')+'. Tente outro hospital ou limpe os filtros, ou <a href="'+zapPadrao+'" target="_blank" rel="noopener">fale comigo no WhatsApp</a>.</div>';
     $('res-sub').textContent = nOps + (nOps===1?' operadora':' operadoras') + ' · ' + nPl + (nPl===1?' plano':' planos') + ' · ' + total + (total===1?' pessoa':' pessoas');
     $('fora').innerHTML = r.fora.length ? '<div class="fora"><b>Não aparecem nesta cotação:</b><br>'+r.fora.map(function(f){ return M.esc(f.label)+': '+M.esc(f.motivo); }).join('<br>')+'</div>' : '';
-    ultimo = { counts:counts, idades:p.idades };
+    ultimo = { counts:counts, idades:p.idades, grupos:grupos };
     S.sel = S.sel.filter(function(k){ return grupos.some(function(g){ return g.vis.some(function(x){ return x.key === k; }); }); });
     renderBarra();
   }
@@ -358,13 +363,13 @@
       '\nPlanos escolhidos:\n' + ps.map(function(p){ return '- ' + p.nome + ': ' + M.fmt(p.total) + '/mês'; }).join('\n') +
       ($('hosp').value.trim() ? '\nHospital desejado: ' + $('hosp').value.trim() : '') +
       ($('l-atual').value.trim() ? '\nPlano atual: ' + $('l-atual').value.trim() : '') +
-      '\nProposta: ' + linkFinal;
+      '\nProposta: ' + linkFinal + duvidasFeitas();
     $('l-enviar').disabled = true; st.style.color = '#6B7A8E'; st.textContent = 'Preparando sua proposta…';
     var pronto = function(){
       $('l-enviar').disabled = false;
       $('f-lead').hidden = true; $('l-intro').hidden = true; $('l-pronto').hidden = false;
       $('l-abrir').href = linkFinal;
-      $('l-zap').href = M.waLink('Olá, Rhuann! Sou ' + nome + ' e fiz uma cotação no seu site. Quero ajuda com a minha proposta: ' + linkFinal);
+      $('l-zap').href = M.waLink('Olá, Rhuann! Sou ' + nome + ' e fiz uma cotação no seu site. Quero ajuda com a minha proposta: ' + linkFinal + duvidasFeitas());
       evento('lead_enviado', { modo:S.mode, vidas:ultimo.idades.length, planos:ps.length });
     };
     fetch('https://api.web3forms.com/submit', {
@@ -389,6 +394,42 @@
   document.addEventListener('keydown', function(e){ if(e.key === 'Escape'){ fecharModal('m-priv'); fecharModal('m-lead'); } });
   var tm; document.addEventListener('input', function(e){ if(e.target.matches('#idades,#hosp')){ clearTimeout(tm); tm = setTimeout(render, 200); } });
   document.addEventListener('change', function(e){ if(e.target.matches('select')) render(); });
+
+  /* ---------- assistente na mesma página ---------- */
+  function ctxIA(){
+    if(!ultimo || !ultimo.grupos || !ultimo.grupos.length) return null;
+    var todos = [];
+    ultimo.grupos.forEach(function(g){ g.vis.forEach(function(pl){ var a = M.acharPlano(S.mode, S.ct, pl.key, ultimo.counts); if(a) todos.push(a); }); });
+    var esc = S.sel.map(function(k){ return M.acharPlano(S.mode, S.ct, k, ultimo.counts); }).filter(Boolean);
+    var base = esc.length ? esc : ultimo.grupos.map(function(g){ var m = g.vis.slice().sort(function(a,b){ return a.total - b.total; })[0]; return M.acharPlano(S.mode, S.ct, m.key, ultimo.counts); }).filter(Boolean);
+    var h = $('hosp').value.trim();
+    return { planos:base, todos:todos, modo:S.mode, hosp:h ? [h] : [], atual:null, escolhidos:esc.length };
+  }
+  function contextoIA(){
+    var c = ctxIA(); if(!c) return 'O cliente ainda não digitou as idades; não há planos cotados.';
+    var l = [];
+    l.push('Cotação feita pelo próprio cliente no site. ' + (S.mode === 'pme' ? 'Plano empresarial PME (' + (S.ct === 'mei' ? 'MEI' : 'LTDA/outras') + ')' : 'Plano individual/familiar (PF)') + '. ' +
+      ultimo.idades.length + (ultimo.idades.length === 1 ? ' pessoa' : ' pessoas') + ', idades: ' + ultimo.idades.join(', ') + '. Tabelas e rede: ' + M.TABELAS_REGIAO + '.');
+    if(c.hosp.length) l.push('Hospital que o cliente quer manter: ' + c.hosp[0] + '.');
+    l.push(c.escolhidos ? 'Planos que o cliente marcou como escolhidos: ' + c.planos.map(function(p){ return p.nome; }).join('; ') + '.' : 'O cliente ainda não escolheu planos; abaixo estão todas as opções na tela.');
+    c.todos.forEach(function(p){
+      var detalhe = c.planos.some(function(x){ return x.nome === p.nome; }) || c.todos.length <= 12;
+      l.push('- ' + p.nome + ' | ' + M.fmt(p.total) + '/mês | ' + p.acomodacao + ' | ' + M.copartLabel(p.copart) + ' | ' +
+        (p.rede ? p.rede.length + ' hospitais e unidades' + (detalhe ? ': ' + p.rede.map(function(x){ return x.name; }).join('; ') : '') : 'rede a confirmar'));
+    });
+    return l.join('\n').slice(0, 15500);
+  }
+  var assist = Assistente.montar({
+    raiz: $('assistente-sec'), ctx: ctxIA, contexto: contextoIA,
+    sugestoes: ['Tem carência?', 'O hospital que eu uso atende?', 'Qual plano vale mais a pena?', 'O que é coparticipação?', 'O plano cobre terapias?', 'Como faço para contratar?'],
+    boasVindas: 'Olá! Sou o assistente do Rhuann. Depois de ver os preços e os hospitais, pergunte o que quiser: se um hospital atende, carência, coparticipação, Rol da ANS ou qual plano vale mais a pena.',
+    aoPerguntar: function(){ evento('pergunta_assistente'); }
+  });
+  // leva para o WhatsApp as dúvidas que o cliente já tirou
+  function duvidasFeitas(){
+    var q = assist.historico.filter(function(m){ return m.role === 'user'; }).map(function(m){ return '- ' + m.content; });
+    return q.length ? '\n\nDúvidas que tirei com o assistente:\n' + q.slice(-6).join('\n') : '';
+  }
 
   restaurar(); render();
 })();
