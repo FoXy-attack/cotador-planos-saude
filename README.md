@@ -1,30 +1,37 @@
-# Simulador de Planos de Saúde
+# Cotador de Planos de Saúde · Rhuann Carvalho
 
-Cotador online de planos de saúde para **empresas (PME, MEI e LTDA)** e **pessoa física**, feito por Rhuann Carvalho, corretor de planos de saúde em São Paulo.
+Cotador online de planos de saúde (PME, MEI e pessoa física) para **São Paulo capital**, feito para atrair clientes:
+o cliente cota sozinho, vê a rede de hospitais, escolhe os planos, tira dúvidas com uma IA (até por voz, em modo "ligação")
+e chega para o corretor com tudo resumido.
 
-🔗 **Site no ar:** https://cotadordeplanosdesaude.netlify.app
+**Site:** _link do Netlify_ (atualizado na publicação)
 
-## O que ele faz
+## Páginas
+| Arquivo | Para quem | O que faz |
+|---|---|---|
+| `index.html` | Cliente | Cotação por idades, operadoras com logo, rede de hospitais, busca "meu hospital atende?", escolha de até 4 planos e formulário de contato |
+| `proposta.html` | Cliente | Proposta com comparativo (inclusive com o plano atual), resumo de cada plano, rede, QR code, PDF e assistente de dúvidas com IA, voz e modo ligação |
+| `painel.html` | Corretor (com senha) | Cotação rápida, comparativo com plano atual, montagem e envio de propostas pelo WhatsApp |
 
-- Calcula o valor na hora pela **distribuição de vidas por faixa etária** (00–18 até 59+), sem botão de calcular
-- Mostra só as operadoras que aceitam aquela quantidade de vidas (ex.: Amil a partir de 2 vidas; Bradesco, Porto e SulAmérica a partir de 3)
-- Separa planos **com e sem coparticipação**
-- **Busca por hospital**: o cliente digita o hospital preferido e vê quais planos e categorias atendem
-- Regras por operadora (idade mínima, planos sênior só com todas as vidas 44+, MEI x LTDA)
-- Dois botões de WhatsApp com a cotação pronta: **tirar dúvidas** e **contratar o plano**
-- Google Analytics 4 e política de privacidade (LGPD)
+## Arquivos de apoio
+- `dados.js` — tabelas de preço por faixa etária e redes hospitalares das operadoras
+- `motor.js` — regras de cotação, elegibilidade (vidas mínimas, MEI, idade), comparativo e resumo
+- `conhecimento.js` — base de regras da IA (Lei 9.656, Rol, DUT, STF/ADI 7265, carências, RN 566, portabilidade, reajustes…)
+- `ia.js` — conexão com a IA, microfone e voz
+- `netlify/functions/assistente.js` — função que chama a API do Claude (a chave fica só no Netlify)
+- `netlify/edge-functions/senha.js` — senha do painel
 
-## Operadoras
+## Variáveis no Netlify
+| Variável | Para quê |
+|---|---|
+| `ANTHROPIC_API_KEY` | Chave da API do Claude (console.anthropic.com), com limite de gasto |
+| `PAINEL_SENHA` / `PAINEL_USUARIO` | Acesso ao painel do corretor |
+| `IA_ORIGENS` | Endereço do site, para só ele usar a IA |
 
-**PME:** Alice, Amil, Bradesco Saúde, Hapvida, MedSênior, Porto Saúde, SulAmérica, São Miguel, São Cristóvão, Transmontano
-**PF:** Hapvida, Prevent Sênior, São Cristóvão, São Miguel, Transmontano, MedTour
+Sem a chave, a proposta funciona com respostas prontas.
 
-## Tecnologia
-
-Página única em HTML, CSS e JavaScript puro, sem framework e sem back-end. Hospedada no Netlify.
+## Privacidade (LGPD)
+Coleta só idades para cotar; contato só com autorização. Google Analytics recebe apenas eventos, sem dados pessoais. Política de privacidade no rodapé.
 
 ## Contato
-
-WhatsApp: (11) 98609-4177
-
-> Os valores são referenciais e podem mudar conforme a operadora. A proposta final depende de análise da operadora.
+Rhuann Carvalho · WhatsApp (11) 98609-4177

@@ -1,0 +1,514 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Sua proposta de plano de saúde · Rhuann Carvalho</title>
+<script src="qrcode.js"></script>
+<style>
+  :root{
+    --accent:#2E9BE6; --accent-dark:#1573B8; --accent-bg:#E6F4FF; --green:#0B7A55; --green-bg:#E7F7F0;
+    --warn:#9A5200; --warn-bg:#FFF4E0; --text:#0F1B2D; --text2:#4A5A6E; --muted:#6B7A8E; --border:#E1E9F1; --bg:#F3F8FC;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.5}
+  .wrap{max-width:1080px;margin:0 auto;padding:24px 20px 60px;display:flex;flex-direction:column;gap:18px}
+  .card{background:#fff;border:1px solid var(--border);border-radius:16px;padding:20px 22px}
+  h1{margin:0;font-size:26px;color:var(--accent-dark)}
+  h2{margin:0 0 12px;font-size:19px}
+  .muted{color:var(--muted);font-size:13px}
+  .hero{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:flex-start;background:linear-gradient(110deg,#1573B8 0%,#2E9BE6 55%,#1EC29B 100%);color:#fff;border:0;box-shadow:0 8px 28px rgba(21,115,184,.28)}
+  .hero h1{color:#fff;font-size:30px}
+  .hero .muted,.hero .sub{color:#E6F4FF}
+  .hero .chip{background:rgba(255,255,255,.18);color:#fff}
+  .hero .btn.sec{background:#fff;color:#1573B8;border-color:#fff}
+  .hero .btn{background:#0F5E99;border-color:#0F5E99}
+  .card{box-shadow:0 2px 12px rgba(20,60,100,.06)}
+  .plan{box-shadow:0 2px 10px rgba(20,60,100,.05);border-top-width:4px}
+  .plan .head{display:flex;gap:12px;align-items:center}
+  thead th .th{display:flex;gap:10px;align-items:center}
+  .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+  .chip{font-size:12px;background:var(--accent-bg);color:var(--accent-dark);border-radius:999px;padding:3px 10px;font-weight:600}
+  .tablebox{overflow-x:auto}
+  table{border-collapse:collapse;width:100%;min-width:560px;font-size:14px}
+  th,td{border-bottom:1px solid var(--border);padding:10px 12px;text-align:left;vertical-align:top}
+  thead th{background:#F8FBFD;font-size:13px}
+  tbody th{font-weight:600;color:var(--text2);width:190px}
+  td.ok{color:var(--green);font-weight:600}
+  td.no{color:var(--warn);font-weight:600}
+  .plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px}
+  .plan{border:1px solid var(--border);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:10px}
+  .plan .op{font-size:13px;color:var(--text2);font-weight:600}
+  .plan .nm{font-size:18px;font-weight:700}
+  .plan .pr{font-size:26px;font-weight:800}
+  .plan ul{margin:0;padding-left:18px;font-size:14px}
+  .plan li.alert{color:var(--warn)}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:1px solid var(--accent);background:var(--accent);color:#fff;border-radius:10px;padding:0 16px;min-height:44px;font:inherit;font-size:15px;font-weight:600;cursor:pointer;text-decoration:none}
+  .btn.sec{background:#fff;color:var(--accent-dark)}
+  .btn.small{min-height:36px;font-size:13px;padding:0 12px}
+  details summary{cursor:pointer;color:var(--accent-dark);font-weight:600;font-size:14px;min-height:32px}
+  .rede{font-size:13px;color:var(--text2);columns:2 200px;column-gap:18px;margin-top:8px}
+  .rede div{break-inside:avoid}
+  .chat{display:flex;flex-direction:column;gap:10px;max-height:460px;overflow:auto;padding:4px 2px}
+  .msg{max-width:88%;padding:10px 14px;border-radius:14px;font-size:15px;white-space:pre-line}
+  .msg.bot{background:#F1F6FA;align-self:flex-start;border-top-left-radius:4px}
+  .msg.user{background:var(--accent);color:#fff;align-self:flex-end;border-top-right-radius:4px}
+  .msg .ouvir{margin-top:6px}
+  .sug{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+  .sug button{border:1px solid #C5D4E1;background:#fff;border-radius:999px;padding:0 14px;min-height:40px;font:inherit;font-size:14px;cursor:pointer;color:var(--text)}
+  .ask{display:flex;gap:8px;flex-wrap:wrap}
+  .ask input{flex:1 1 240px;font:inherit;font-size:15px;border:1px solid #C5D4E1;border-radius:10px;padding:0 14px;min-height:46px}
+  .ask input:focus{outline:2px solid var(--accent);border-color:var(--accent)}
+  .toggle{display:flex;align-items:center;gap:8px;font-size:14px;margin-top:10px}
+  .toggle input{width:20px;height:20px}
+  .qr{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+  .qr svg{width:150px;height:150px;background:#fff;padding:6px;border:1px solid var(--border);border-radius:10px}
+  .erro{background:#FFF1EE;color:#8A2B1E;border-radius:12px;padding:16px}
+  footer{font-size:12px;color:var(--muted)}
+  .lig{position:fixed;inset:0;z-index:50;background:linear-gradient(160deg,#0F3C66 0%,#1573B8 50%,#14907A 100%);display:flex;align-items:center;justify-content:center;padding:20px;color:#fff}
+  .lig[hidden]{display:none}
+  .lig-box{width:100%;max-width:440px;display:flex;flex-direction:column;align-items:center;gap:16px;text-align:center}
+  .lig-top{font-size:13px;opacity:.85}
+  .lig-av{width:132px;height:132px;border-radius:50%;background:rgba(255,255,255,.16);display:flex;align-items:center;justify-content:center;position:relative;margin:10px 0}
+  .lig-av span{width:96px;height:96px;border-radius:50%;background:#fff;color:#1573B8;font-weight:800;font-size:34px;display:flex;align-items:center;justify-content:center}
+  .lig-av::before,.lig-av::after{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid rgba(255,255,255,.55);opacity:0}
+  .lig[data-estado="ouvindo"] .lig-av::before{animation:onda 1.6s ease-out infinite}
+  .lig[data-estado="falando"] .lig-av::before,.lig[data-estado="falando"] .lig-av::after{animation:onda 1s ease-out infinite}
+  .lig[data-estado="falando"] .lig-av::after{animation-delay:.5s}
+  .lig[data-estado="pensando"] .lig-av span{animation:pulso 1s ease-in-out infinite}
+  @keyframes onda{from{transform:scale(1);opacity:.9}to{transform:scale(1.5);opacity:0}}
+  @keyframes pulso{50%{transform:scale(.92)}}
+  .lig-est{font-size:20px;font-weight:700;min-height:28px}
+  .lig-fala{width:100%;background:rgba(255,255,255,.12);border-radius:14px;padding:10px 14px;text-align:left;min-height:52px}
+  .lig-fala small{display:block;font-size:11px;opacity:.75;text-transform:none}
+  .lig-fala div{font-size:15px;line-height:1.45}
+  .lig-fala.ia{background:rgba(255,255,255,.2)}
+  .lig-falar{background:#fff;color:#1573B8;border-color:#fff;min-width:220px}
+  .lig-fim{background:#D93B30;color:#fff;border:0;border-radius:999px;min-height:56px;padding:0 28px;font:inherit;font-size:16px;font-weight:700;cursor:pointer}
+  .lig-nota{font-size:11px;opacity:.75}
+  @media (prefers-reduced-motion:reduce){.lig *{animation:none !important}}
+  @media print{
+    body{background:#fff}
+    .noprint{display:none !important}
+    .card{border:0;padding:0 0 12px;break-inside:avoid}
+    .plan{break-inside:avoid}
+    .wrap{padding:0}
+    .rede{columns:3}
+    details{display:block}
+    details > *{display:block}
+  }
+</style>
+</head>
+<body>
+<div class="lig" id="ligacao" hidden role="dialog" aria-modal="true" aria-label="Ligação com o assistente">
+  <div class="lig-box">
+    <div class="lig-top">Ligação com o assistente · Rhuann Carvalho Planos de Saúde</div>
+    <div class="lig-av" aria-hidden="true"><span>RC</span></div>
+    <div class="lig-est" id="lg-estado" aria-live="polite">Conectando…</div>
+    <div class="lig-fala"><small>Você</small><div id="lg-voce"></div></div>
+    <div class="lig-fala ia"><small>Assistente</small><div id="lg-ia"></div></div>
+    <button class="btn lig-falar" id="lg-falar" type="button" style="display:none">🎤 Toque para falar</button>
+    <button class="lig-fim" id="lg-fim" type="button">Encerrar ligação</button>
+    <div class="lig-nota">Respostas por inteligência artificial com base na sua proposta e nas regras da ANS.</div>
+  </div>
+</div>
+<div class="wrap" id="app">
+  <div class="card"><b>Carregando sua proposta…</b></div>
+</div>
+
+<script src="dados.js"></script>
+<script src="motor.js"></script>
+<script src="conhecimento.js"></script>
+<script src="ia.js"></script>
+<script>
+(function(){
+  'use strict';
+  var M = Motor, app = document.getElementById('app');
+  var P, counts, planos, atual, hosp;
+
+  function erro(t){ app.innerHTML = '<div class="erro"><b>Não consegui abrir esta proposta.</b><br>'+M.esc(t)+'<br><br><a class="btn" href="'+M.waLink('Olá! Não consegui abrir minha proposta de plano de saúde, pode me reenviar?')+'">Falar com o Rhuann no WhatsApp</a></div>'; }
+
+  try{
+    P = M.decodePayload(location.hash.slice(1));
+    if(!P || !P.i || !P.i.length || !P.p || !P.p.length) throw new Error('Link incompleto.');
+  }catch(e){ erro('O link parece estar incompleto ou foi cortado.'); return; }
+
+  counts = M.countsFromAges(P.i);
+  planos = P.p.map(function(k){ return M.acharPlano(P.m, P.t, k, counts); }).filter(Boolean);
+  if(!planos.length){ erro('Os planos desta proposta não estão mais nas tabelas.'); return; }
+  atual = P.a ? M.planoAtualInfo({ ref:P.a.r, nome:P.a.n, valor:P.a.v }) : null;
+  hosp = P.h || [];
+  var vidas = P.i.length;
+  var dataBR = P.d ? P.d.split('-').reverse().join('/') : '';
+  var modalidade = P.m === 'pme' ? 'Plano empresarial (PME' + (P.t === 'mei' ? ' · MEI' : '') + ')' : 'Plano individual/familiar (PF)';
+  var resumos = planos.map(function(p){ return M.resumo(p, atual, hosp); });
+
+  /* ---------- tela ---------- */
+  function faixasChips(){
+    return BANDS.map(function(b,i){ return counts[i] ? '<span class="chip">'+b.label+' anos: '+counts[i]+'</span>' : ''; }).join('');
+  }
+
+  function tabela(){
+    var cols = planos.map(function(p){ return '<th scope="col"><div class="th">'+M.logoHtml(p.opId, 34, p.opLabel)+'<div>'+M.esc(p.opLabel)+'<br><span style="font-weight:400">'+M.esc(p.subLabel)+'</span></div></div></th>'; }).join('');
+    var temAtual = atual && (atual.valor || atual.nome);
+    var ca = temAtual ? '<th scope="col">Plano atual<br><span style="font-weight:400">'+M.esc(atual.nome || 'informado')+'</span></th>' : '';
+    function linha(rot, f, fa){ return '<tr><th scope="row">'+rot+'</th>'+(temAtual ? '<td>'+(fa||'—')+'</td>' : '')+planos.map(f).join('')+'</tr>'; }
+    var rows = '';
+    rows += linha('Mensalidade', function(p){ return '<td><b>'+M.fmt(p.total)+'</b></td>'; }, atual && atual.valor ? M.fmt(atual.valor) : '');
+    rows += linha('Média por pessoa', function(p){ return '<td>'+M.fmt(p.porVida)+'</td>'; }, atual && atual.valor ? M.fmt(atual.valor / vidas) : '');
+    if(atual && atual.valor) rows += linha('Diferença por mês', function(p){ var d = atual.valor - p.total; return '<td class="'+(d>=0?'ok':'no')+'">'+(d>=0?'Economiza ':'Custa a mais ')+M.fmt(Math.abs(d))+'</td>'; }, '');
+    rows += linha('Acomodação', function(p){ return '<td>'+p.acomodacao+'</td>'; }, atual && atual.acomodacao);
+    rows += linha('Coparticipação', function(p){ return '<td>'+M.copartLabel(p.copart)+'</td>'; }, atual && atual.copart ? M.copartLabel(atual.copart) : '');
+    rows += linha('Hospitais e unidades na rede', function(p){ return '<td>'+(p.rede ? p.rede.length : 'A confirmar')+'</td>'; }, atual && atual.rede ? String(atual.rede.length) : '');
+    hosp.forEach(function(h){
+      rows += linha(M.esc(h), function(p){ var a = M.redeTem(p.rede, h); return a && a.length ? '<td class="ok">Atende</td>' : (p.rede ? '<td class="no">Não atende</td>' : '<td>A confirmar</td>'); },
+        atual && atual.rede ? ((M.redeTem(atual.rede, h)||[]).length ? 'Atende' : 'Não atende') : '');
+    });
+    return '<div class="tablebox"><table><thead><tr><th scope="col"></th>'+ca+cols+'</tr></thead><tbody>'+rows+'</tbody></table></div>';
+  }
+
+  function cards(){
+    return planos.map(function(p, i){
+      var r = resumos[i];
+      var msg = 'Olá, Rhuann! Gostei do plano ' + p.nome + ' (' + M.fmt(p.total) + '/mês) da minha proposta. Como faço para contratar?';
+      return '<div class="plan" style="border-top-color:'+M.corMarca(p.opId)+'"><div class="head">'+M.logoHtml(p.opId, 52, p.opLabel)+'<div><div class="op">'+M.esc(p.opLabel)+'</div><div class="nm">'+M.esc(p.subLabel)+'</div></div></div>'+
+        '<div class="pr">'+M.fmt(p.total)+'<span class="muted" style="font-size:14px;font-weight:400"> /mês</span></div>'+
+        '<ul>'+r.pontos.map(function(t){ return '<li>'+M.esc(t)+'</li>'; }).join('')+r.alertas.map(function(t){ return '<li class="alert">'+M.esc(t)+'</li>'; }).join('')+'</ul>'+
+        '<div class="muted">'+p.linhas.map(function(l){ return l.faixa+' anos: '+l.vidas+' × '+M.fmt(l.unit); }).join(' · ')+'</div>'+
+        (p.rede ? '<details><summary>Ver os '+p.rede.length+' hospitais e unidades da rede</summary><div class="rede">'+p.rede.map(function(h){ return '<div>'+M.esc(h.name)+'</div>'; }).join('')+'</div></details>' : '')+
+        '<a class="btn noprint quero" data-msg="'+M.esc(msg)+'" href="'+M.waLink(msg)+'" target="_blank" rel="noopener">Quero este plano</a></div>';
+    }).join('');
+  }
+
+  var url = location.href;
+  app.innerHTML =
+    '<div class="card hero"><div><div class="muted">Proposta de plano de saúde'+(dataBR?' · '+dataBR:'')+'</div>'+
+      '<h1>'+(P.c ? 'Olá, '+M.esc(P.c)+'!' : 'Sua proposta')+'</h1>'+
+      '<div class="sub" style="font-size:15px;margin-top:4px">'+M.esc(modalidade)+' · '+vidas+(vidas===1?' pessoa':' pessoas')+' · '+planos.length+(planos.length===1?' opção escolhida':' opções escolhidas')+' para você</div>'+
+      '<div class="chips">'+faixasChips()+'</div></div>'+
+      '<div class="noprint" style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn sec" id="b-pdf">Salvar em PDF</button>'+
+      '<a class="btn" href="'+M.waLink('Olá, Rhuann! Vi minha proposta de plano de saúde e quero conversar.')+'" target="_blank" rel="noopener">Falar com o Rhuann</a></div></div>'+
+    '<div class="card"><h2>Comparativo lado a lado</h2>'+tabela()+'</div>'+
+    '<div class="card"><h2>Cada opção, em resumo</h2><div class="plans">'+cards()+'</div></div>'+
+    '<div class="card noprint" id="assistente"><div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap"><h2 style="margin:0">Tire suas dúvidas</h2>'+
+      '<button class="btn" id="b-ligar" type="button" style="background:#12A876;border-color:#12A876">📞 Ligar para o assistente</button></div>'+
+      '<div class="muted">Pergunte por texto ou pelo microfone. As respostas são geradas por inteligência artificial a partir desta proposta e das regras da ANS; para decidir, confirme com o Rhuann.</div>'+
+      '<div class="sug" id="sug"></div>'+
+      '<div class="chat" id="chat" aria-live="polite"></div>'+
+      '<form class="ask" id="ask" style="margin-top:12px"><label class="sr" for="perg" style="position:absolute;left:-9999px">Sua pergunta</label>'+
+        '<input id="perg" placeholder="Ex.: O Hospital São Camilo atende?" autocomplete="off">'+
+        '<button class="btn sec" type="button" id="mic" aria-label="Perguntar por voz">🎤 Falar</button>'+
+        '<button class="btn" type="submit">Perguntar</button></form>'+
+      '<label class="toggle"><input type="checkbox" id="auto-voz"> Ler as respostas em voz alta</label></div>'+
+    '<div class="card qr"><div id="qr" aria-label="QR code desta proposta"></div><div><b>Tire dúvidas pelo celular, até por áudio</b><br>'+
+      '<span class="muted">Aponte a câmera para o QR code para abrir esta proposta com o assistente.<br>Ou fale direto com '+M.esc(M.CORRETOR.nome)+': '+M.esc(M.CORRETOR.telefone)+' (WhatsApp)</span></div></div>'+
+    '<footer>Valores calculados com as tabelas vigentes na data da proposta, por faixa etária. Sujeitos a análise, aceitação e regras da operadora, e a reajustes. Rede hospitalar cadastrada para '+M.TABELAS_REGIAO+': confirme antes de contratar. Todos os planos cobrem, no mínimo, o Rol de Procedimentos da ANS de acordo com a sua segmentação.</footer>';
+
+  try{
+    var qr = qrcode(0, 'M'); qr.addData(url); qr.make();
+    document.getElementById('qr').innerHTML = qr.createSvgTag({ cellSize:3, margin:0, scalable:true });
+  }catch(e){ document.getElementById('qr').innerHTML = '<span class="muted">QR code indisponível</span>'; }
+  document.getElementById('b-pdf').onclick = function(){ window.print(); };
+
+  /* ---------- assistente ---------- */
+  var chat = document.getElementById('chat');
+  var autoVoz = document.getElementById('auto-voz');
+  var historico = [];
+  IA.iniciar();
+
+  // Tudo o que a IA pode usar sobre esta proposta (só dados, sem instruções).
+  function contextoProposta(){
+    var l = [];
+    l.push('Cliente: ' + (P.c || 'não informado') + '. ' + modalidade + '. ' + vidas + (vidas===1?' pessoa':' pessoas') + ' (' +
+      BANDS.map(function(b,i){ return counts[i] ? counts[i] + ' de ' + b.label + ' anos' : ''; }).filter(Boolean).join(', ') + '). Proposta de ' + (dataBR || 'hoje') + '.');
+    l.push('Tabelas e rede cadastradas: ' + M.TABELAS_REGIAO + '.');
+    if(atual) l.push('Plano atual do cliente: ' + (atual.nome || 'não informado') + (atual.valor ? ', paga ' + M.fmt(atual.valor) + ' por mês' : '') +
+      (atual.acomodacao ? ', ' + atual.acomodacao.toLowerCase() : '') + (atual.rede ? ', rede com ' + atual.rede.length + ' hospitais: ' + atual.rede.map(function(h){ return h.name; }).slice(0,80).join('; ') : '') + '.');
+    if(hosp.length) l.push('Hospitais que o cliente quer manter: ' + hosp.join(', ') + '.');
+    planos.forEach(function(p, i){
+      var r = resumos[i];
+      l.push('');
+      l.push('PLANO ' + (i+1) + ': ' + p.nome + ' | mensalidade total ' + M.fmt(p.total) + ' | média por pessoa ' + M.fmt(p.porVida) +
+        ' | ' + p.acomodacao + ' | ' + M.copartLabel(p.copart) + ' | por faixa: ' + p.linhas.map(function(x){ return x.vidas + ' de ' + x.faixa + ' anos a ' + M.fmt(x.unit); }).join(', '));
+      l.push('Resumo: ' + r.pontos.concat(r.alertas).join(' '));
+      l.push('Rede (' + (p.rede ? p.rede.length : 0) + '): ' + (p.rede ? p.rede.map(function(h){ return h.name + (h.siglas ? ' [' + h.siglas + ']' : ''); }).join('; ') : 'não cadastrada, confirmar com o corretor'));
+    });
+    l.push('');
+    l.push('Siglas da rede: H = internação/hospital, PS = pronto-socorro, PA = pronto-atendimento, M = maternidade, AMB = ambulatório, LAB = laboratório (¹ = com restrições).');
+    return l.join('\n').slice(0, 15500);
+  }
+
+  function falar(texto){ IA.falar(texto); }
+
+  function botaoOuvir(el, texto){
+    if(!IA.temVoz()) return;
+    var b = document.createElement('button'); b.className = 'btn sec small ouvir'; b.type = 'button'; b.textContent = '🔊 Ouvir';
+    b.onclick = function(){ falar(texto); };
+    el.appendChild(document.createElement('br')); el.appendChild(b);
+  }
+
+  function addMsg(texto, quem, extraHtml){
+    var d = document.createElement('div');
+    d.className = 'msg ' + quem;
+    var t = document.createElement('span'); t.textContent = texto; d.appendChild(t);
+    if(quem === 'bot'){
+      botaoOuvir(d, texto);
+      if(extraHtml){ var w = document.createElement('div'); w.style.marginTop = '8px'; w.innerHTML = extraHtml; d.appendChild(w); }
+    }
+    chat.appendChild(d); chat.scrollTop = chat.scrollHeight;
+    if(quem === 'bot' && autoVoz.checked) falar(texto);
+    return d;
+  }
+
+  var STOP = ' o a os as um uma de do da dos das no na nos nas em e é tem ter atende atendem atendido aceita hospital hospitais clinica laboratorio lab rede plano planos esse este essa esta meu minha voces voce qual quais pelo pela para pra com sim nao por favor? ';
+  function termoHospital(q){
+    return q.split(' ').filter(function(w){ return w.length > 1 && STOP.indexOf(' '+w+' ') === -1; }).join(' ');
+  }
+  function listaNomes(arr){ return arr.length <= 1 ? arr.join('') : arr.slice(0,-1).join(', ') + ' e ' + arr[arr.length-1]; }
+  function maisBarato(){ return planos.slice().sort(function(a,b){ return a.total - b.total; })[0]; }
+  function maiorRede(){ return planos.filter(function(p){ return p.rede; }).sort(function(a,b){ return b.rede.length - a.rede.length; })[0]; }
+
+  function responder(pergunta){
+    var q = M.norm(pergunta);
+    var tem = function(re){ return re.test(q); };
+
+    // hospital citado pelo nome (só responde se achar o hospital de verdade)
+    var termo = termoHospital(q);
+    if(termo && termo.split(' ').length <= 5){
+      var achou = planos.map(function(p){ return { p:p, h:M.redeTem(p.rede, termo) }; });
+      var sim = achou.filter(function(x){ return x.h && x.h.length; });
+      var semRede = achou.filter(function(x){ return !x.p.rede; });
+      if(sim.length){
+        return 'Encontrei "' + sim[0].h[0].name + '" na rede de: ' + listaNomes(sim.map(function(x){ return x.p.nome; })) + '.' +
+          (sim.length < planos.length ? '\nNão encontrei em: ' + listaNomes(achou.filter(function(x){ return x.p.rede && !(x.h && x.h.length); }).map(function(x){ return x.p.nome; })) + '.' : '') +
+          (semRede.length ? '\nRede a confirmar: ' + listaNomes(semRede.map(function(x){ return x.p.nome; })) + '.' : '');
+      }
+      var existe = Object.keys(HOSPITAL_DB).map(function(k){ return { name: HOSPITAL_DB[k].display }; });
+      var noCadastro = M.redeTem(existe, termo);
+      if(noCadastro && noCadastro.length){
+        return '"' + noCadastro[0].name + '" não está na rede destas opções da sua proposta. Se esse hospital for importante, peça ao Rhuann planos que o atendam.';
+      }
+    }
+
+    if(tem(/carencia|quando (posso|vou|da pra|consigo) (usar|comecar)|comeca a valer|prazo para usar/)){
+      return 'Pelas regras da ANS, os prazos máximos de carência são: 24 horas para urgência e emergência, 300 dias para parto, 180 dias para os demais atendimentos (consultas, exames, internações e cirurgias) e até 24 meses de cobertura parcial para doenças ou lesões que você já tem e declarar.\n\nMuitas operadoras reduzem esses prazos. Em plano empresarial com 30 vidas ou mais, quem entra no prazo certo pode não ter carência. E se você já tem plano, a portabilidade pode aproveitar as carências já cumpridas. O Rhuann confirma os prazos exatos do plano que você escolher.';
+    }
+    if(tem(/portabilidade|ja tenho plano|trocar de plano|mudar de plano|aproveitar.*carencia/)){
+      return 'Com a portabilidade de carências você troca de plano sem cumprir carências de novo. Pelas regras da ANS, na primeira vez você precisa estar no plano atual há pelo menos 2 anos (3 anos se cumpriu cobertura parcial temporária), estar com as mensalidades em dia e escolher um plano compatível. O Rhuann verifica se o seu caso se encaixa.';
+    }
+    if(tem(/copart|coparticip|pago a mais|pagar a mais|taxa por uso|franquia|pago quando uso/)){
+      var sem = planos.filter(function(p){ return p.copart === 'sem'; }).map(function(p){ return p.nome; });
+      var par = planos.filter(function(p){ return p.copart === 'parcial'; }).map(function(p){ return p.nome; });
+      var t = '';
+      if(sem.length) t += 'Sem coparticipação (você paga só a mensalidade): ' + listaNomes(sem) + '.\n';
+      if(par.length) t += 'Com coparticipação parcial: ' + listaNomes(par) + '. Nesses, além da mensalidade, você paga um valor extra quando usa alguns serviços, como terapias. A tabela de valores por uso vem no contrato, e o Rhuann te envia.';
+      return t.trim() || 'A coparticipação destes planos precisa ser confirmada com o Rhuann.';
+    }
+    if(tem(/reajuste|aumento|aumenta|vai subir/)){
+      return 'Existem dois reajustes: o anual e o por mudança de faixa etária (as faixas de idade desta tabela). ' +
+        (P.m === 'pf' ? 'No plano individual/familiar, o reajuste anual é limitado ao índice autorizado pela ANS.' :
+         'No plano empresarial, o reajuste anual é definido pela operadora; contratos com menos de 30 vidas entram num agrupamento com o mesmo percentual para todos.');
+    }
+    if(tem(/reembolso|reembolsa|medico particular|livre escolha/)){
+      return 'Ainda não tenho as regras de reembolso destes planos cadastradas, então não vou chutar. O Rhuann te passa quais planos têm reembolso e os valores.';
+    }
+    if(tem(/enfermaria|apartamento|quarto|acomodacao|acompanhante/)){
+      return 'Enfermaria é quarto coletivo; apartamento é quarto individual com direito a acompanhante. Nesta proposta: ' +
+        planos.map(function(p){ return p.nome + ' é ' + p.acomodacao.toLowerCase(); }).join('; ') + '.';
+    }
+    if(tem(/documento|como (faco|faço) para contratar|como contrato|contratar|assinar|preciso enviar|quero fechar/)){
+      return (P.m === 'pme'
+        ? 'Para o plano empresarial, normalmente pedimos: cartão CNPJ, contrato social ou CCMEI, documento com foto e CPF de cada pessoa, comprovante de vínculo (funcionários ou sócios) e comprovante de endereço. Há também uma declaração de saúde.'
+        : 'Para o plano individual/familiar, normalmente pedimos: documento com foto e CPF de cada pessoa, comprovante de endereço e certidão de casamento ou nascimento para dependentes. Há também uma declaração de saúde.') +
+        '\nCada operadora pode pedir algo a mais. Quer fechar? Toque em "Quero este plano" no plano escolhido e o Rhuann te guia.';
+    }
+    if(tem(/dependente|incluir|filh|esposa|marido|conjuge|companheir|pai|mae|bebe/)){
+      return 'Normalmente podem entrar cônjuge ou companheiro(a) e filhos; cada operadora tem as suas regras de parentesco e idade. Cada pessoa nova muda o valor conforme a faixa de idade. Peça ao Rhuann uma nova cotação com as idades.';
+    }
+    if(tem(/parto|gravid|gestante|obstetr|maternidade/)){
+      return 'Parto é coberto quando o plano inclui obstetrícia, e a carência máxima pela ANS é de 300 dias. Confirme com o Rhuann se o plano escolhido tem obstetrícia e quais maternidades estão na rede.';
+    }
+    if(tem(/cobre|cobertura|exame|cirurgia|terapia|consulta|rol|tratamento|internacao/)){
+      return 'Todo plano regulamentado cobre, no mínimo, o Rol de Procedimentos da ANS dentro da sua segmentação: consultas, exames, terapias, internações e cirurgias. Por isso a diferença entre os planos está na rede de hospitais, na acomodação, na coparticipação e no preço. Quer saber de um hospital específico? É só perguntar o nome.';
+    }
+    if(tem(/melhor|diferenca|compar|qual (escolher|eu escolho|vale)|vale a pena|indica|recomenda|qual (o |e o )?plano|qual deles|qual (e|seria) (o )?ideal|vai (me )?atender|me atende|o que (voce|vc) sugere|qual pegar/)){
+      var b = maisBarato(), r = maiorRede();
+      var t2 = 'O mais em conta é o ' + b.nome + ', por ' + M.fmt(b.total) + ' por mês.';
+      if(r && r !== b) t2 += ' A maior rede é a do ' + r.nome + ', com ' + r.rede.length + ' hospitais e unidades.';
+      else if(r && planos.length > 1) t2 += ' Ele também tem a maior rede, com ' + r.rede.length + ' hospitais e unidades.';
+      if(hosp.length){
+        var todos = planos.filter(function(p){ return hosp.every(function(h){ var a = M.redeTem(p.rede, h); return a && a.length; }); });
+        t2 += todos.length ? ' Atendem todos os hospitais que você pediu: ' + listaNomes(todos.map(function(p){ return p.nome; })) + '.' : ' Nenhuma opção atende todos os hospitais que você pediu ao mesmo tempo.';
+      }
+      return t2 + '\nA escolha é sua; se quiser, o Rhuann te ajuda a decidir.';
+    }
+    if(tem(/preco|valor|quanto|custa|mensalidade|por pessoa|por vida|caro|barato/)){
+      return planos.map(function(p){ return p.nome + ': ' + M.fmt(p.total) + ' por mês (' + p.linhas.map(function(l){ return l.vidas + ' de ' + l.faixa + ' anos a ' + M.fmt(l.unit); }).join(', ') + ').'; }).join('\n') +
+        (atual && atual.valor ? '\nHoje você paga ' + M.fmt(atual.valor) + '.' : '');
+    }
+    if(tem(/outra cidade|viagem|viajar|nacional|abrangencia|fora de sao paulo|outro estado/)){
+      return 'A rede que tenho cadastrada é de ' + M.TABELAS_REGIAO + '. Atendimento em outras cidades e estados depende da abrangência de cada plano; o Rhuann confirma isso para você.';
+    }
+    // hospital pedido explicitamente, mas não achado em lugar nenhum
+    var termo2 = termoHospital(q);
+    if(termo2 && termo2.split(' ').length <= 4 && /hospital|clinica|laboratorio|maternidade|pronto socorro/.test(q)){
+      return { t: 'Não encontrei "' + termo2 + '" na rede cadastrada destas opções. Pode ser outro nome ou a unidade de outro bairro. Posso mandar sua pergunta para o Rhuann:', zap: true };
+    }
+    return null;
+  }
+
+  var ocupado = false;
+  function linkDuvida(texto){
+    return '<a class="btn small" target="_blank" rel="noopener" href="'+M.waLink('Olá, Rhuann! Estou vendo minha proposta de plano de saúde e tenho uma dúvida: ' + texto)+'">Enviar dúvida no WhatsApp</a>';
+  }
+  var NAO_SEI = 'Essa eu não sei responder com segurança. Posso mandar sua pergunta para o Rhuann agora:';
+
+  // Busca a resposta: IA primeiro; sem IA, respostas prontas. Devolve {texto, zap}.
+  function obterResposta(texto, aoEscrever, ligacao){
+    return IA.perguntar(texto, historico, contextoProposta(), aoEscrever, ligacao).then(function(r){
+      if(r){ historico.push({ role:'user', content:texto }, { role:'assistant', content:r }); return { texto:r, zap:false }; }
+      var l = responder(texto);
+      historico.push({ role:'user', content:texto }, { role:'assistant', content:(l && (l.t || l)) || 'sem resposta' });
+      if(l && l.zap) return { texto:l.t, zap:true };
+      if(l) return { texto:l, zap:false };
+      return { texto:NAO_SEI, zap:true };
+    }, function(){ return { texto:'Não consegui responder agora. Tente de novo ou fale com o Rhuann.', zap:true }; });
+  }
+
+  function bolhaBot(){
+    var bolha = document.createElement('div'); bolha.className = 'msg bot';
+    var corpo = document.createElement('span'); corpo.textContent = 'Pensando…'; bolha.appendChild(corpo);
+    chat.appendChild(bolha); chat.scrollTop = chat.scrollHeight;
+    return { bolha:bolha, corpo:corpo };
+  }
+  function fecharBolha(b, res, pergunta){
+    b.corpo.textContent = res.texto;
+    if(res.zap){ var w = document.createElement('div'); w.style.marginTop = '8px'; w.innerHTML = linkDuvida(pergunta); b.bolha.appendChild(w); }
+    else botaoOuvir(b.bolha, res.texto);
+    chat.scrollTop = chat.scrollHeight;
+  }
+
+  function perguntar(texto){
+    texto = String(texto || '').trim(); if(!texto || ocupado) return;
+    ocupado = true;
+    addMsg(texto, 'user');
+    var b = bolhaBot();
+    obterResposta(texto, function(parcial){ b.corpo.textContent = parcial; chat.scrollTop = chat.scrollHeight; }, false)
+      .then(function(res){ fecharBolha(b, res, texto); if(autoVoz.checked && !res.zap) falar(res.texto); })
+      .then(function(){ ocupado = false; });
+  }
+
+  /* ---------- modo ligação ---------- */
+  var tela = document.getElementById('ligacao');
+  var lgEstado = document.getElementById('lg-estado'), lgVoce = document.getElementById('lg-voce'), lgIa = document.getElementById('lg-ia');
+  var lgFalar = document.getElementById('lg-falar');
+  var naLigacao = false, silencios = 0;
+
+  function estadoLigacao(e){
+    tela.dataset.estado = e;
+    lgEstado.textContent = { ouvindo:'Ouvindo… pode falar', pensando:'Pensando…', falando:'Falando…', pausa:'Toque no botão para falar' }[e] || '';
+    lgFalar.style.display = e === 'pausa' ? '' : 'none';
+  }
+
+  function abrirLigacao(){
+    if(naLigacao) return;
+    naLigacao = true; silencios = 0;
+    tela.hidden = false; document.body.style.overflow = 'hidden';
+    lgVoce.textContent = ''; lgIa.textContent = '';
+    var oi = 'Olá' + (P.c ? ', ' + P.c : '') + '! Aqui é o assistente da sua proposta. Pode me perguntar o que quiser sobre os planos.';
+    lgIa.textContent = oi;
+    estadoLigacao('falando');
+    IA.falar(oi).then(function(){ if(naLigacao) ouvirLigacao(); });
+  }
+
+  function encerrarLigacao(){
+    naLigacao = false;
+    IA.pararFala();
+    if(IA.ouvirUmaVez.parar) IA.ouvirUmaVez.parar();
+    tela.hidden = true; document.body.style.overflow = '';
+    document.getElementById('b-ligar').focus();
+  }
+
+  function ouvirLigacao(){
+    if(!naLigacao) return;
+    estadoLigacao('ouvindo');
+    var inicio = Date.now();
+    IA.ouvirUmaVez().then(function(texto){
+      if(!naLigacao) return;
+      if(!texto){
+        // microfone recusado ou sem gesto: passa para "toque para falar"
+        if(Date.now() - inicio < 700){ estadoLigacao('pausa'); return; }
+        silencios++;
+        if(silencios === 3){
+          estadoLigacao('falando');
+          var m = 'Ainda está aí? Se quiser, pode perguntar. Ou toque em encerrar.';
+          lgIa.textContent = m;
+          IA.falar(m).then(ouvirLigacao); return;
+        }
+        if(silencios >= 5){ estadoLigacao('pausa'); return; }
+        return ouvirLigacao();
+      }
+      silencios = 0;
+      lgVoce.textContent = texto; lgIa.textContent = '';
+      addMsg(texto, 'user');
+      var b = bolhaBot();
+      estadoLigacao('pensando');
+      obterResposta(texto, function(parcial){ b.corpo.textContent = parcial; }, true).then(function(res){
+        fecharBolha(b, res, texto);
+        if(!naLigacao) return;
+        var fala = res.zap ? 'Essa eu prefiro não responder sem ter certeza. Deixei um botão aqui na conversa para você mandar a pergunta para o Rhuann no WhatsApp. Quer perguntar mais alguma coisa?' : res.texto;
+        lgIa.textContent = fala;
+        estadoLigacao('falando');
+        IA.falar(fala).then(ouvirLigacao);
+      });
+    });
+  }
+
+  document.getElementById('b-ligar').onclick = abrirLigacao;
+  document.getElementById('lg-fim').onclick = encerrarLigacao;
+  lgFalar.onclick = function(){ silencios = 0; ouvirLigacao(); };
+  document.addEventListener('keydown', function(e){ if(e.key === 'Escape' && naLigacao) encerrarLigacao(); });
+
+  ['Tem carência?', 'O hospital que eu uso atende?', 'Tem coparticipação?', 'Qual a diferença entre eles?', 'O plano cobre terapias?', 'Como faço para contratar?']
+    .forEach(function(s){
+      var b = document.createElement('button'); b.type = 'button'; b.textContent = s;
+      b.onclick = function(){
+        if(/hospital que eu uso/.test(s)){ document.getElementById('perg').value = 'O hospital '; document.getElementById('perg').focus(); return; }
+        perguntar(s);
+      };
+      document.getElementById('sug').appendChild(b);
+    });
+
+  addMsg('Olá' + (P.c ? ', ' + P.c : '') + '! Sou o assistente da sua proposta. Pode perguntar qualquer coisa sobre estes planos, carência, Rol da ANS, coparticipação ou se um hospital atende.', 'bot');
+
+  document.getElementById('ask').addEventListener('submit', function(e){
+    e.preventDefault(); var i = document.getElementById('perg'); perguntar(i.value); i.value = '';
+  });
+
+  var mic = document.getElementById('mic');
+  var pararMic = null;
+  function ajustarMic(){ var ok = IA.temMicrofone(); mic.style.display = ok ? '' : 'none'; document.getElementById('b-ligar').style.display = ok ? '' : 'none'; }
+  ajustarMic(); IA.iniciar().then(ajustarMic);
+  mic.onclick = function(){
+    if(pararMic){ pararMic(); pararMic = null; return; }
+    pararMic = IA.ouvir(function(texto){ autoVoz.checked = true; perguntar(texto); }, function(estado){
+      if(estado === 'ouvindo'){ mic.textContent = '⏹ Parar'; }
+      else { mic.textContent = '🎤 Falar'; pararMic = null; }
+      if(estado === 'erro') addMsg('Não consegui usar o microfone. Verifique a permissão ou digite sua pergunta.', 'bot');
+    });
+  };
+  if('speechSynthesis' in window) speechSynthesis.getVoices();
+  // Leva para o WhatsApp do corretor o resumo das dúvidas que o cliente fez ao assistente.
+  function duvidasFeitas(){
+    var q = historico.filter(function(m){ return m.role === 'user'; }).map(function(m){ return '- ' + m.content; });
+    return q.length ? '\n\nDúvidas que tirei com o assistente:\n' + q.slice(-6).join('\n') : '';
+  }
+  document.addEventListener('click', function(e){
+    var a = e.target.closest('a.quero'); if(!a) return;
+    a.href = M.waLink(a.dataset.msg + '\n\nMinha proposta: ' + location.href + duvidasFeitas());
+  }, true);
+})();
+</script>
+</body>
+</html>

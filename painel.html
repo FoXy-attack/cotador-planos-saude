@@ -1,0 +1,380 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Painel do Corretor · Rhuann Carvalho</title>
+<style>
+  :root{
+    --accent:#2E9BE6; --accent-dark:#1573B8; --accent-bg:#E6F4FF; --green:#12A876; --green-bg:#E7F7F0;
+    --warn:#B25E00; --warn-bg:#FFF4E0; --red:#B9432F; --red-bg:#FFF1EE;
+    --text:#0F1B2D; --text2:#4A5A6E; --muted:#6B7A8E; --border:#E1E9F1; --surface:#FFFFFF; --bg:#F3F8FC;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.45}
+  header{background:linear-gradient(100deg,#1573B8 0%,#2E9BE6 55%,#1EC29B 100%);color:#fff;padding:14px 24px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;position:sticky;top:0;z-index:5;box-shadow:0 4px 18px rgba(21,115,184,.25)}
+  header h1{margin:0;font-size:21px;color:#fff;letter-spacing:-.2px}
+  header .sub{font-size:13px;color:#E6F4FF}
+  header .btn.sec{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.6);color:#fff}
+  .logos{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+  .logos img,.logos span{box-shadow:0 1px 3px rgba(0,0,0,.08)}
+  .layout{max-width:1360px;margin:0 auto;padding:20px 24px 60px;display:flex;gap:20px;align-items:flex-start;flex-wrap:wrap}
+  .main{flex:999 1 620px;min-width:0;display:flex;flex-direction:column;gap:16px}
+  .side{flex:1 1 340px;max-width:440px;position:sticky;top:72px;display:flex;flex-direction:column;gap:12px;max-height:calc(100vh - 90px);overflow:auto}
+  .card{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:18px 20px;box-shadow:0 2px 10px rgba(20,60,100,.05)}
+  .card h2{margin:0 0 12px;font-size:16px}
+  .row{display:flex;gap:12px;flex-wrap:wrap;align-items:flex-end}
+  label.f{display:flex;flex-direction:column;gap:5px;font-size:12px;font-weight:600;color:var(--text2);flex:1 1 180px}
+  input,select,textarea{font:inherit;font-size:14px;color:var(--text);border:1px solid #C5D4E1;border-radius:8px;padding:10px 12px;background:#fff;min-height:44px}
+  textarea{resize:vertical;min-height:44px}
+  input:focus,select:focus,textarea:focus{outline:2px solid var(--accent);outline-offset:0;border-color:var(--accent)}
+  .seg{display:inline-flex;border:1px solid #C5D4E1;border-radius:10px;overflow:hidden}
+  .seg button{border:0;background:#fff;padding:0 16px;min-height:44px;font:inherit;font-size:14px;font-weight:600;color:var(--text);cursor:pointer}
+  .seg button[aria-pressed="true"]{background:var(--accent);color:#fff}
+  .btn{border:1px solid var(--accent);background:var(--accent);color:#fff;border-radius:8px;padding:0 16px;min-height:44px;font:inherit;font-size:14px;font-weight:600;cursor:pointer}
+  .btn.sec{background:#fff;color:var(--accent-dark)}
+  .btn.small{min-height:36px;padding:0 12px;font-size:13px}
+  .btn:disabled{opacity:.45;cursor:not-allowed}
+  .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+  .chip{font-size:12px;background:var(--accent-bg);color:var(--accent-dark);border-radius:999px;padding:3px 10px;font-weight:600}
+  .chip.err{background:var(--red-bg);color:var(--red)}
+  .hint{font-size:12px;color:var(--muted);margin-top:6px}
+  .summary{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}
+  .summary b{font-size:17px}
+  .op{background:var(--surface);border:1px solid var(--border);border-radius:14px;overflow:hidden;box-shadow:0 2px 10px rgba(20,60,100,.05);transition:box-shadow .15s}
+  .op:hover{box-shadow:0 6px 20px rgba(20,60,100,.10)}
+  .op-head{width:100%;background:#fff;border:0;padding:14px 16px;display:flex;align-items:center;gap:14px;text-align:left;cursor:pointer;font:inherit;color:var(--text)}
+  .op-head img,.op-head .ini{width:44px;height:44px;border-radius:10px;object-fit:contain;flex:none;background:#fff;border:1px solid var(--border)}
+  .op-head .ini{display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;border:0}
+  .op-head .t{flex:1;display:flex;flex-direction:column}
+  .op-head .t b{font-size:16px}
+  .op-head .t span{font-size:13px;color:var(--text2)}
+  .op-head .act{font-size:13px;font-weight:700;color:var(--accent-dark)}
+  .plans{border-top:1px solid var(--border);padding:4px 16px 10px}
+  .plan{display:flex;align-items:center;gap:14px;padding:12px 0;border-bottom:1px solid #EEF3F7;flex-wrap:wrap}
+  .plan:last-child{border-bottom:0}
+  .plan .info{flex:1 1 240px;display:flex;flex-direction:column;gap:3px}
+  .plan .info b{font-size:15px}
+  .tags{display:flex;gap:6px;flex-wrap:wrap}
+  .tag{font-size:11px;font-weight:600;border-radius:6px;padding:2px 8px;background:#EEF3F7;color:var(--text2)}
+  .tag.ok{background:var(--green-bg);color:#0B7A55}
+  .tag.warn{background:var(--warn-bg);color:var(--warn)}
+  .price{text-align:right;min-width:130px}
+  .price b{font-size:17px;display:block}
+  .price span{font-size:11px;color:var(--muted)}
+  .rede{background:#F8FBFD;border-radius:8px;padding:10px 12px;font-size:12px;color:var(--text2);flex-basis:100%;columns:2 220px;column-gap:20px}
+  .rede div{break-inside:avoid;padding:1px 0}
+  .linkbtn{background:none;border:0;color:var(--accent-dark);font:inherit;font-size:13px;font-weight:600;cursor:pointer;padding:6px 0;min-height:32px;text-align:left}
+  .fora{background:#F8FBFD;border:1px dashed #C5D4E1;border-radius:12px;padding:14px 16px;font-size:13px;color:var(--text2)}
+  .fora b{color:var(--text)}
+  .sel{border:1px solid var(--border);border-radius:10px;padding:10px 12px;display:flex;flex-direction:column;gap:6px}
+  .sel .top{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}
+  .sel .top b{font-size:14px}
+  .sel ul{margin:0;padding-left:18px;font-size:12.5px}
+  .sel li.alert{color:var(--warn)}
+  .x{width:36px;height:36px;border:1px solid var(--border);border-radius:8px;background:#fff;color:var(--red);font-size:18px;cursor:pointer;flex:none}
+  .empty{border:1px dashed #C5D4E1;border-radius:10px;padding:16px;text-align:center;font-size:13px;color:var(--muted)}
+  details.card summary{cursor:pointer;font-weight:700;font-size:16px;list-style:none;min-height:28px}
+  details.card summary::after{content:" +";color:var(--accent-dark)}
+  details.card[open] summary::after{content:" −"}
+  .toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#0F1B2D;color:#fff;padding:10px 18px;border-radius:10px;font-size:14px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:20}
+  .toast.on{opacity:1}
+  .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+  @media (max-width:760px){ .side{position:static;max-height:none;max-width:none} header{position:static} }
+</style>
+</head>
+<body>
+<header>
+  <div><h1>Painel do Corretor</h1><div class="sub">Rhuann Carvalho · tabelas de <span id="regiao"></span></div></div>
+  <div class="logos" id="logos-topo" aria-label="Operadoras cadastradas"></div>
+  <a class="btn sec small" href="./" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;text-decoration:none">Abrir cotador público</a>
+</header>
+
+<div class="layout">
+<div class="main">
+
+  <section class="card" aria-labelledby="t-cot">
+    <h2 id="t-cot">Cotação rápida</h2>
+    <div class="row">
+      <label class="f" style="flex:2 1 220px">Nome do cliente ou empresa
+        <input id="cliente" placeholder="Ex.: Maria Souza ou Padaria Boa Massa" autocomplete="off">
+      </label>
+      <div class="f" style="flex:0 0 auto">Modalidade
+        <div class="seg" role="group" aria-label="Modalidade">
+          <button type="button" data-mode="pme" aria-pressed="true">PME</button>
+          <button type="button" data-mode="pf" aria-pressed="false">PF</button>
+        </div>
+      </div>
+      <div class="f" id="wrap-empresa" style="flex:0 0 auto">Tipo de empresa
+        <div class="seg" role="group" aria-label="Tipo de empresa">
+          <button type="button" data-ct="ltda" aria-pressed="true">LTDA / outras</button>
+          <button type="button" data-ct="mei" aria-pressed="false">MEI</button>
+        </div>
+      </div>
+    </div>
+    <div class="row" style="margin-top:12px">
+      <label class="f" style="flex:1 1 100%">Idades de todas as pessoas (titulares e dependentes)
+        <textarea id="idades" rows="2" placeholder="Ex.: 39, 48   ou   30x5, 42, 8 (30x5 = cinco pessoas de 30 anos)"></textarea>
+      </label>
+    </div>
+    <div class="chips" id="faixas" aria-live="polite"></div>
+  </section>
+
+  <details class="card" id="box-atual">
+    <summary>Plano atual do cliente e hospitais que ele usa (para o comparativo)</summary>
+    <div class="row" style="margin-top:12px">
+      <label class="f" style="flex:2 1 280px">Plano atual (se estiver nas suas tabelas)
+        <select id="atual-ref"><option value="">Não informado / outro plano</option></select>
+      </label>
+      <label class="f">Nome do plano atual (se for outro)
+        <input id="atual-nome" placeholder="Ex.: Unimed Nacional" autocomplete="off">
+      </label>
+      <label class="f" style="flex:0 1 180px">Paga hoje por mês (R$)
+        <input id="atual-valor" inputmode="decimal" placeholder="Ex.: 1850,00" autocomplete="off">
+      </label>
+    </div>
+    <div class="row" style="margin-top:12px">
+      <label class="f" style="flex:1 1 100%">Hospitais que o cliente não quer perder (separe por vírgula)
+        <input id="hosp-cliente" list="lista-hosp" placeholder="Ex.: Sírio Libanês, São Camilo Pompéia" autocomplete="off">
+      </label>
+      <datalist id="lista-hosp"></datalist>
+    </div>
+  </details>
+
+  <section class="card" aria-labelledby="t-fil">
+    <h2 id="t-fil">Filtros</h2>
+    <div class="row">
+      <label class="f" style="flex:0 1 170px">Acomodação
+        <select id="f-acom"><option value="">Todas</option><option>Enfermaria</option><option>Apartamento</option></select>
+      </label>
+      <label class="f" style="flex:0 1 220px">Coparticipação
+        <select id="f-cop"><option value="">Todas</option><option value="sem">Sem coparticipação</option><option value="parcial">Coparticipação parcial</option></select>
+      </label>
+      <label class="f" style="flex:0 1 170px">Valor máximo mensal (R$)
+        <input id="f-max" inputmode="decimal" placeholder="Sem limite" autocomplete="off">
+      </label>
+      <label class="f">Só planos com o hospital
+        <input id="f-hosp" list="lista-hosp" placeholder="Ex.: Hospital BP" autocomplete="off">
+      </label>
+    </div>
+  </section>
+
+  <div class="summary"><b id="resumo-topo">Informe as idades para cotar</b><span class="hint" id="resumo-sub"></span></div>
+  <div id="resultados" style="display:flex;flex-direction:column;gap:12px"></div>
+  <div id="fora"></div>
+</div>
+
+<aside class="side">
+  <section class="card" aria-labelledby="t-prop">
+    <h2 id="t-prop">Proposta</h2>
+    <div class="hint" id="contador" style="margin:0 0 10px">0 de 4 planos escolhidos</div>
+    <div id="selecionados" style="display:flex;flex-direction:column;gap:10px"></div>
+    <div style="display:flex;flex-direction:column;gap:8px;margin-top:14px">
+      <button class="btn" id="b-abrir" disabled>Abrir proposta do cliente</button>
+      <button class="btn sec" id="b-link" disabled>Copiar link da proposta</button>
+      <button class="btn sec" id="b-msg" disabled>Copiar mensagem para WhatsApp</button>
+      <label class="f">WhatsApp do cliente (opcional)
+        <input id="tel-cliente" inputmode="tel" placeholder="(11) 90000-0000" autocomplete="off">
+      </label>
+      <button class="btn sec" id="b-wa" disabled>Enviar proposta no WhatsApp do cliente</button>
+    </div>
+  </section>
+  <p class="hint">Valores das suas tabelas cadastradas. Sujeito à análise e aceitação da operadora.</p>
+</aside>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script src="dados.js"></script>
+<script src="motor.js"></script>
+<script>
+(function(){
+  'use strict';
+  var M = Motor, $ = function(id){ return document.getElementById(id); };
+  var S = { mode:'pme', ct:'ltda', aberta:null, redeAberta:null, sel:[] };
+  var ultimo = null;
+
+  $('regiao').textContent = M.TABELAS_REGIAO;
+
+  // catálogo de plano atual + lista de hospitais
+  M.catalogoPlanos().forEach(function(c){ var o = document.createElement('option'); o.value = c.value; o.textContent = c.label; $('atual-ref').appendChild(o); });
+  Object.keys(HOSPITAL_DB).map(function(k){ return HOSPITAL_DB[k].display; }).sort().forEach(function(n){ var o = document.createElement('option'); o.value = n; $('lista-hosp').appendChild(o); });
+
+  function salvar(){
+    try{ localStorage.setItem('painel_corretor', JSON.stringify({ S:S, f: campos() })); }catch(e){}
+  }
+  function campos(){
+    return { cliente:$('cliente').value, idades:$('idades').value, atualRef:$('atual-ref').value, atualNome:$('atual-nome').value,
+      atualValor:$('atual-valor').value, hosp:$('hosp-cliente').value, acom:$('f-acom').value, cop:$('f-cop').value,
+      max:$('f-max').value, fhosp:$('f-hosp').value, tel:$('tel-cliente').value };
+  }
+  function restaurar(){
+    try{
+      var d = JSON.parse(localStorage.getItem('painel_corretor') || 'null'); if(!d) return;
+      S.mode = d.S.mode || 'pme'; S.ct = d.S.ct || 'ltda'; S.sel = d.S.sel || [];
+      var f = d.f || {};
+      $('cliente').value = f.cliente || ''; $('idades').value = f.idades || ''; $('atual-ref').value = f.atualRef || '';
+      $('atual-nome').value = f.atualNome || ''; $('atual-valor').value = f.atualValor || ''; $('hosp-cliente').value = f.hosp || '';
+      $('f-acom').value = f.acom || ''; $('f-cop').value = f.cop || ''; $('f-max').value = f.max || ''; $('f-hosp').value = f.fhosp || '';
+      $('tel-cliente').value = f.tel || '';
+    }catch(e){}
+  }
+
+  function numero(v){ var s = String(v||'').replace(/[^\d,.-]/g,''); if(s.indexOf(',') !== -1) s = s.replace(/\./g,'').replace(',', '.'); var n = parseFloat(s); return isNaN(n) ? 0 : n; }
+  function lista(v){ return String(v||'').split(/[,;\n]/).map(function(x){ return x.trim(); }).filter(Boolean); }
+
+  function atual(){
+    return M.planoAtualInfo({ ref:$('atual-ref').value, nome:$('atual-nome').value.trim(), valor:numero($('atual-valor').value) });
+  }
+
+  function logo(op){ return M.logoHtml(op.id, 44, op.label); }
+  (function(){
+    var vistos = {}, h = '';
+    OPERATORS.pme.concat(OPERATORS.pf).forEach(function(op){ if(vistos[op.label]) return; vistos[op.label] = 1; h += M.logoHtml(op.id, 30, op.label); });
+    $('logos-topo').innerHTML = h;
+  })();
+
+  function render(){
+    document.querySelectorAll('[data-mode]').forEach(function(b){ b.setAttribute('aria-pressed', String(b.dataset.mode === S.mode)); });
+    document.querySelectorAll('[data-ct]').forEach(function(b){ b.setAttribute('aria-pressed', String(b.dataset.ct === S.ct)); });
+    $('wrap-empresa').style.display = S.mode === 'pme' ? '' : 'none';
+
+    var p = M.parseAges($('idades').value);
+    var counts = M.countsFromAges(p.idades);
+    var total = p.idades.length;
+    var chips = BANDS.map(function(b,i){ return counts[i] ? '<span class="chip">'+b.label+': '+counts[i]+'</span>' : ''; }).join('');
+    if(p.erros.length) chips += '<span class="chip err">Não entendi: '+M.esc(p.erros.join(' '))+'</span>';
+    $('faixas').innerHTML = total ? '<span class="chip">'+total+(total===1?' vida':' vidas')+'</span>'+chips : chips;
+
+    if(!total){
+      $('resumo-topo').textContent = 'Informe as idades para cotar';
+      $('resumo-sub').textContent = '';
+      $('resultados').innerHTML = ''; $('fora').innerHTML = '';
+      ultimo = null; renderSel(); salvar(); return;
+    }
+
+    var q = { mode:S.mode, companyType:S.ct, counts:counts };
+    var r = M.cotar(q);
+    var at = atual();
+    var hospCli = lista($('hosp-cliente').value);
+    var fAcom = $('f-acom').value, fCop = $('f-cop').value, fMax = numero($('f-max').value), fHosp = $('f-hosp').value.trim();
+    var nPlanos = 0, nOps = 0, filtrados = 0;
+    var html = r.grupos.map(function(g){
+      var vis = g.planos.filter(function(pl){
+        var ok = (!fAcom || pl.acomodacao === fAcom) && (!fCop || pl.copart === fCop) && (!fMax || pl.total <= fMax);
+        if(ok && fHosp){ var a = M.redeTem(pl.rede, fHosp); ok = !!(a && a.length); }
+        if(!ok) filtrados++;
+        return ok;
+      });
+      if(!vis.length) return '';
+      nOps++; nPlanos += vis.length;
+      var aberta = S.aberta === g.op.id;
+      var min = vis[0].total;
+      var out = '<div class="op"><button class="op-head" data-op="'+g.op.id+'" aria-expanded="'+aberta+'">'+logo(g.op)+
+        '<span class="t"><b>'+M.esc(g.op.label)+'</b><span>'+vis.length+(vis.length===1?' plano':' planos')+' · a partir de '+M.fmt(min)+' · '+M.esc(M.copartLabel(vis[0].copart))+'</span></span>'+
+        '<span class="act">'+(aberta?'Fechar':'Ver planos')+'</span></button>';
+      if(aberta){
+        out += '<div class="plans">' + vis.map(function(pl){
+          var on = S.sel.indexOf(pl.key) !== -1;
+          var cmp = M.comparar(pl, at, hospCli);
+          var tags = '<span class="tag">'+pl.acomodacao+'</span><span class="tag '+(pl.copart==='sem'?'ok':'warn')+'">'+M.copartLabel(pl.copart)+'</span>' +
+            '<span class="tag">'+(pl.rede ? pl.rede.length+' na rede' : 'rede não cadastrada')+'</span>';
+          if(cmp.economia !== null) tags += '<span class="tag '+(cmp.economia>0?'ok':'warn')+'">'+(cmp.economia>0?'Economiza ':'Custa a mais ')+M.fmt(Math.abs(cmp.economia))+'/mês</span>';
+          if(cmp.clienteSim.length) tags += '<span class="tag ok">Tem: '+M.esc(cmp.clienteSim.map(function(x){return x.busca;}).join(', '))+'</span>';
+          if(cmp.clienteNao.length) tags += '<span class="tag warn">Sem: '+M.esc(cmp.clienteNao.join(', '))+'</span>';
+          if(cmp.perdidos.length) tags += '<span class="tag warn">Perde '+cmp.perdidos.length+' do plano atual</span>';
+          var redeAberta = S.redeAberta === pl.key;
+          var detalhe = pl.linhas.map(function(l){ return l.faixa+': '+l.vidas+' × '+M.fmt(l.unit); }).join(' · ');
+          return '<div class="plan"><div class="info"><b>'+M.esc(pl.subLabel)+'</b><div class="tags">'+tags+'</div>'+
+            '<span class="hint" style="margin:0">'+M.esc(detalhe)+'</span>'+
+            (pl.rede ? '<button class="linkbtn" data-rede="'+pl.key+'" aria-expanded="'+redeAberta+'">'+(redeAberta?'Esconder rede':'Ver rede hospitalar')+'</button>' : '')+
+            '</div><div class="price"><b>'+M.fmt(pl.total)+'</b><span>por mês · '+M.fmt(pl.porVida)+' por vida</span></div>'+
+            '<button class="btn '+(on?'sec':'')+'" data-add="'+pl.key+'" style="min-width:122px" '+(!on && S.sel.length>=M.MAX_PLANOS?'disabled':'')+'>'+(on?'Adicionado ✓':'Adicionar')+'</button>'+
+            (redeAberta ? '<div class="rede">'+pl.rede.map(function(h){ return '<div>'+M.esc(h.name)+(h.siglas?' <span style="color:#8494A8">('+M.esc(h.siglas)+')</span>':'')+'</div>'; }).join('')+'</div>' : '')+
+            '</div>';
+        }).join('') + '</div>';
+      }
+      return out + '</div>';
+    }).join('');
+
+    $('resultados').innerHTML = html || '<div class="empty">Nenhum plano com esses filtros. Tente limpar acomodação, coparticipação, valor ou hospital.</div>';
+    $('resumo-topo').textContent = nOps + (nOps===1?' operadora atende':' operadoras atendem') + ' · ' + nPlanos + (nPlanos===1?' plano':' planos');
+    $('resumo-sub').textContent = (S.mode==='pme'?'PME '+(S.ct==='mei'?'MEI':'LTDA'):'Pessoa física') + ' · ' + total + (total===1?' vida':' vidas') + (filtrados ? ' · '+filtrados+' escondidos pelos filtros' : '');
+    $('fora').innerHTML = r.fora.length ? '<div class="fora"><b>Não aparecem nesta cotação (e por quê)</b><br>' + r.fora.map(function(f){ return M.esc(f.label)+': '+M.esc(f.motivo); }).join('<br>') + '</div>' : '';
+
+    ultimo = { q:q, counts:counts, idades:p.idades, at:at, hospCli:hospCli };
+    // tira da seleção planos que não existem mais nessa cotação
+    S.sel = S.sel.filter(function(k){ return !!M.acharPlano(S.mode, S.ct, k, counts) && M.elegibilidade(S.mode, S.ct, counts).liberadas.some(function(o){ return o.id === k.split(':')[0]; }); });
+    renderSel(); salvar();
+  }
+
+  function planosSel(){
+    if(!ultimo) return [];
+    return S.sel.map(function(k){ return M.acharPlano(S.mode, S.ct, k, ultimo.counts); }).filter(Boolean);
+  }
+
+  function renderSel(){
+    var ps = planosSel();
+    $('contador').textContent = ps.length + ' de ' + M.MAX_PLANOS + ' planos escolhidos';
+    $('selecionados').innerHTML = ps.length ? ps.map(function(pl){
+      var rs = M.resumo(pl, ultimo.at, ultimo.hospCli);
+      return '<div class="sel" style="border-top:3px solid '+M.corMarca(pl.opId)+'"><div class="top">'+M.logoHtml(pl.opId, 36, pl.opLabel)+'<div style="flex:1"><span class="hint" style="margin:0">'+M.esc(pl.opLabel)+'</span><br><b>'+M.esc(pl.subLabel)+'</b><br>'+M.fmt(pl.total)+'/mês</div>'+
+        '<button class="x" data-rm="'+pl.key+'" aria-label="Remover '+M.esc(pl.nome)+'">×</button></div>'+
+        '<ul>'+rs.pontos.map(function(t){ return '<li>'+M.esc(t)+'</li>'; }).join('')+rs.alertas.map(function(t){ return '<li class="alert">'+M.esc(t)+'</li>'; }).join('')+'</ul></div>';
+    }).join('') : '<div class="empty">Abra uma operadora e clique em "Adicionar".<br>Você escolhe até 4 planos.</div>';
+    var on = ps.length > 0;
+    ['b-abrir','b-link','b-msg','b-wa'].forEach(function(id){ $(id).disabled = !on; });
+  }
+
+  function payload(){
+    var f = campos();
+    return { v:1, d:new Date().toISOString().slice(0,10), c:f.cliente.trim(), m:S.mode, t:S.ct, i:ultimo.idades, p:S.sel.slice(),
+      a: (f.atualRef || f.atualNome || f.atualValor) ? { r:f.atualRef, n:f.atualNome.trim(), v:numero(f.atualValor) } : null,
+      h: lista(f.hosp) };
+  }
+  function linkProposta(){
+    var base = location.href.replace(/[^\/]*([?#].*)?$/, '');
+    return base + 'proposta.html#' + M.encodePayload(payload());
+  }
+  function mensagem(){
+    var ps = planosSel(); var nome = $('cliente').value.trim();
+    var linhas = ['Olá' + (nome ? ', ' + nome : '') + '! Tudo bem?', '', 'Preparei sua cotação de plano de saúde com ' + ps.length + (ps.length===1?' opção':' opções') + ':', ''];
+    ps.forEach(function(pl, i){ linhas.push((i+1) + ') ' + pl.nome + ': ' + M.fmt(pl.total) + '/mês (' + pl.acomodacao.toLowerCase() + ', ' + M.copartLabel(pl.copart).toLowerCase() + ')'); });
+    linhas.push('', 'Na proposta você vê o comparativo, a rede de hospitais e pode tirar dúvidas, inclusive por áudio:', linkProposta(), '', 'Qualquer dúvida, é só me chamar.', M.CORRETOR.nome, M.CORRETOR.telefone);
+    return linhas.join('\n');
+  }
+
+  function toast(t){ var el = $('toast'); el.textContent = t; el.classList.add('on'); clearTimeout(toast._t); toast._t = setTimeout(function(){ el.classList.remove('on'); }, 2200); }
+  function copiar(txt, ok){
+    if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(txt).then(function(){ toast(ok); }, function(){ fallback(); }); }
+    else fallback();
+    function fallback(){ var ta = document.createElement('textarea'); ta.value = txt; document.body.appendChild(ta); ta.select(); try{ document.execCommand('copy'); toast(ok); }catch(e){ prompt('Copie:', txt); } ta.remove(); }
+  }
+
+  document.addEventListener('click', function(e){
+    var t = e.target.closest('button'); if(!t) return;
+    if(t.dataset.mode){ S.mode = t.dataset.mode; S.sel = []; S.aberta = null; render(); }
+    else if(t.dataset.ct){ S.ct = t.dataset.ct; S.sel = []; render(); }
+    else if(t.dataset.op){ S.aberta = S.aberta === t.dataset.op ? null : t.dataset.op; S.redeAberta = null; render(); }
+    else if(t.dataset.rede){ S.redeAberta = S.redeAberta === t.dataset.rede ? null : t.dataset.rede; render(); }
+    else if(t.dataset.add){ var k = t.dataset.add, i = S.sel.indexOf(k); if(i !== -1) S.sel.splice(i,1); else if(S.sel.length < M.MAX_PLANOS) S.sel.push(k); render(); }
+    else if(t.dataset.rm){ S.sel = S.sel.filter(function(k){ return k !== t.dataset.rm; }); render(); }
+    else if(t.id === 'b-abrir'){ var lk = linkProposta(), w = null; try{ w = window.open(lk, '_blank'); }catch(err){} if(!w) location.href = lk; }
+    else if(t.id === 'b-link'){ copiar(linkProposta(), 'Link da proposta copiado'); }
+    else if(t.id === 'b-msg'){ copiar(mensagem(), 'Mensagem copiada'); }
+    else if(t.id === 'b-wa'){
+      var tel = $('tel-cliente').value.replace(/\D/g,'');
+      if(tel && tel.length <= 11) tel = '55' + tel;
+      window.open('https://wa.me/' + tel + '?text=' + encodeURIComponent(mensagem()), '_blank', 'noopener');
+    }
+  });
+  var tmr;
+  document.addEventListener('input', function(e){ if(e.target.matches('input,textarea,select')){ clearTimeout(tmr); tmr = setTimeout(render, 150); } });
+  document.addEventListener('change', function(e){ if(e.target.matches('select')) render(); });
+
+  restaurar();
+  render();
+})();
+</script>
+</body>
+</html>
