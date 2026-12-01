@@ -1,13 +1,10 @@
-// Protege o painel do corretor com usuário e senha (o navegador pede antes de abrir).
+// Protege o painel do corretor com usuário e senha, SE a variável PAINEL_SENHA existir no Netlify.
 // A senha fica nas variáveis de ambiente do Netlify: PAINEL_USUARIO e PAINEL_SENHA.
 export default async (request, context) => {
   const usuario = Netlify.env.get('PAINEL_USUARIO') || 'rhuann';
   const senha = Netlify.env.get('PAINEL_SENHA');
-  if (!senha) {
-    return new Response('Painel bloqueado: defina PAINEL_SENHA nas variáveis de ambiente do Netlify.', {
-      status: 503, headers: { 'content-type': 'text/plain; charset=utf-8' },
-    });
-  }
+  // Sem PAINEL_SENHA cadastrada, o painel abre sem senha. Para proteger, é só criar a variável no Netlify.
+  if (!senha) return context.next();
   const auth = request.headers.get('authorization') || '';
   if (auth.startsWith('Basic ')) {
     try {
