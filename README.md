@@ -4,7 +4,7 @@ Cotador online de planos de saúde (PME, MEI e pessoa física) para **São Paulo
 o cliente cota sozinho, vê a rede de hospitais, escolhe os planos, tira dúvidas com uma IA (até por voz, em modo "ligação")
 e chega para o corretor com tudo resumido.
 
-**Site:** _link do Netlify_ (atualizado na publicação)
+**Site:** https://cotador-rhuann.netlify.app  ·  **Painel do corretor:** https://cotador-rhuann.netlify.app/painel.html (com senha)
 
 ## Páginas
 | Arquivo | Para quem | O que faz |
