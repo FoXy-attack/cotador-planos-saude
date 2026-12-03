@@ -8,150 +8,264 @@
 <meta property="og:title" content="Cotador de Planos de Saúde · Rhuann Carvalho">
 <meta property="og:description" content="Veja preços reais por idade, compare operadoras e descubra se o seu hospital atende. Grátis e sem compromisso.">
 <meta property="og:type" content="website">
-<meta name="theme-color" content="#1573B8">
+<meta property="og:image" content="https://cotador-rhuann.netlify.app/og.png">
+<meta property="og:url" content="https://cotador-rhuann.netlify.app/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#12302C">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icone.png">
+<link rel="apple-touch-icon" href="icone.png">
 <!-- Google Analytics (só eventos; nenhum dado pessoal é enviado) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-WRE1Y16N98"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-WRE1Y16N98');</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Schibsted+Grotesk:wght@600;700;800&display=swap" rel="stylesheet">
 <style>
   :root{
-    --azul:#1573B8; --azul2:#2E9BE6; --verde:#12A876; --verde2:#1EC29B; --bg:#F3F8FC; --txt:#0F1B2D; --txt2:#4A5A6E; --muted:#6B7A8E;
-    --borda:#E1E9F1; --ok:#0B7A55; --okbg:#E7F7F0; --warn:#9A5200; --warnbg:#FFF4E0;
+    --tinta:#12302C; --tinta2:#1D4A44; --papel:#F5F8F6; --menta:#DCEFE6; --menta2:#EEF7F2; --esm:#0A8A64; --esm2:#087454;
+    --grifo:#FFE066; --linha:#D5E2DC; --txt:#12302C; --txt2:#45605A; --muted:#6A817B;
+    --ok:#0A7350; --okbg:#E2F4EA; --warn:#8A4B00; --warnbg:#FFF1D6; --erro:#9B2C1F; --errobg:#FDEDEA;
+    --titulo:"Schibsted Grotesk",ui-sans-serif,system-ui,sans-serif; --corpo:"Atkinson Hyperlegible",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
   }
   *{box-sizing:border-box;min-width:0}
-  body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--txt);line-height:1.5;overflow-x:clip}
-  a{color:var(--azul)}
-  .wrap{max-width:1120px;margin:0 auto;padding:0 18px}
+  body{margin:0;font-family:var(--corpo);font-size:16px;background:var(--papel);color:var(--txt);line-height:1.55;overflow-x:clip;-webkit-font-smoothing:antialiased}
+  h1,h2,h3{font-family:var(--titulo);letter-spacing:-.01em;line-height:1.12}
+  a{color:var(--esm2)}
+  :focus-visible{outline:3px solid #2F7DF6;outline-offset:2px}
+  .wrap{max-width:1140px;margin:0 auto;padding:0 20px}
+  .tnum{font-variant-numeric:tabular-nums}
+
   /* topo */
-  .hero{background:linear-gradient(115deg,#0F5E99 0%,var(--azul2) 55%,var(--verde2) 100%);color:#fff;padding:28px 0 96px}
-  .nav{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
-  .marca{font-weight:800;font-size:18px;letter-spacing:-.2px}
-  .marca small{display:block;font-weight:500;font-size:12px;opacity:.85}
-  .nav a.zap{background:#fff;color:var(--azul);text-decoration:none;font-weight:700;border-radius:999px;padding:10px 16px;font-size:14px;min-height:44px;display:inline-flex;align-items:center}
-  .hero h1{font-size:clamp(28px,5vw,46px);line-height:1.08;margin:28px 0 10px;max-width:760px;text-wrap:balance}
-  .hero p.lead{font-size:clamp(16px,2.2vw,19px);max-width:640px;margin:0;color:#E6F4FF}
-  .provas{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:16px;font-size:14px;color:#E6F4FF}
-  .provas span::before{content:"✓ ";font-weight:800;color:#fff}
-  .logos{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
-  .logos img,.logos span{box-shadow:0 2px 8px rgba(0,0,0,.12)}
-  /* cartão do formulário */
-  .form{background:#fff;border-radius:20px;box-shadow:0 14px 40px rgba(15,60,110,.16);padding:22px;margin-top:-70px;position:relative}
-  .form h2{margin:0 0 14px;font-size:20px}
+  .topo{border-bottom:1px solid var(--linha);background:rgba(245,248,246,.92);backdrop-filter:saturate(1.4) blur(8px);position:sticky;top:0;z-index:30}
+  .nav{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:64px}
+  .marca{display:flex;align-items:center;gap:10px;font-family:var(--titulo);font-weight:700;font-size:17px;line-height:1.15}
+  .marca i{font-style:normal;display:inline-flex;width:38px;height:38px;border-radius:12px;background:var(--tinta);color:#fff;align-items:center;justify-content:center;font-size:15px}
+  .foto-topo{width:40px;height:40px;border-radius:50%;object-fit:cover;object-position:50% 20%;flex:none;border:2px solid var(--menta)}
+  .marca small{display:block;font-family:var(--corpo);font-weight:400;font-size:12.5px;color:var(--muted)}
+  .nav a.zap{background:#fff;border:1px solid var(--linha);color:var(--tinta);text-decoration:none;font-weight:700;border-radius:999px;padding:0 16px;font-size:14px;min-height:44px;display:inline-flex;align-items:center;gap:8px}
+  .nav a.zap::before{content:"";width:9px;height:9px;border-radius:50%;background:#25D366}
+
+  /* hero com a cotação */
+  .hero{display:grid;grid-template-columns:1.05fr 1fr;gap:44px;align-items:start;padding-top:44px;padding-bottom:34px}
+  .hero h1{font-size:clamp(32px,4.6vw,54px);font-weight:800;margin:0 0 16px;max-width:15ch;text-wrap:balance}
+  .hero p.lead{font-size:clamp(17px,1.6vw,19px);color:var(--txt2);margin:0;max-width:46ch}
+  .provas{list-style:none;padding:0;margin:22px 0 0;display:grid;gap:10px;font-size:15.5px}
+  .provas li{display:flex;gap:10px;align-items:flex-start}
+  .provas li::before{content:"";flex:none;width:20px;height:20px;margin-top:2px;border-radius:50%;background:var(--menta) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5.5 10.5l3 3 6-7' fill='none' stroke='%230A8A64' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/20px no-repeat}
+  .logos{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}
+  .logos img,.logos span{border:1px solid var(--linha);background:#fff}
+  .logos-tit{font-size:13px;color:var(--muted);margin:26px 0 0}
+  .logos-tit + .logos{margin-top:10px}
+
+  /* o cartão de cotação, estilo carteirinha */
+  .form{background:var(--tinta);color:#fff;border-radius:26px;padding:26px;position:relative;overflow:hidden;box-shadow:0 24px 60px -20px rgba(18,48,44,.55)}
+  .form::after{content:"";position:absolute;right:-60px;top:-60px;width:220px;height:220px;border-radius:50%;border:34px solid rgba(220,239,230,.07);pointer-events:none}
+  .form h2{margin:0 0 4px;font-size:24px;color:#fff}
+  .form .sub{margin:0 0 18px;color:#B9D3CB;font-size:14.5px}
   .row{display:flex;gap:14px;flex-wrap:wrap;align-items:flex-end}
-  label.f{display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600;color:var(--txt2);flex:1 1 220px}
-  input,select,textarea{font:inherit;font-size:16px;color:var(--txt);border:1px solid #C5D4E1;border-radius:10px;padding:11px 12px;background:#fff;min-height:48px;width:100%}
-  input:focus,select:focus,textarea:focus{outline:2px solid var(--azul2);border-color:var(--azul2)}
-  .seg{display:flex;border:1px solid #C5D4E1;border-radius:12px;overflow:hidden}
-  .seg button{flex:1;border:0;background:#fff;padding:0 14px;min-height:48px;font:inherit;font-size:15px;font-weight:600;color:var(--txt);cursor:pointer}
-  .seg button[aria-pressed="true"]{background:var(--azul2);color:#fff}
-  .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
-  .chip{font-size:12px;background:#E6F4FF;color:var(--azul);border-radius:999px;padding:3px 10px;font-weight:600}
-  .chip.err{background:#FFF1EE;color:#8A2B1E}
-  .hint{font-size:13px;color:var(--muted)}
-  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid var(--azul2);background:var(--azul2);color:#fff;border-radius:12px;padding:0 18px;min-height:48px;font:inherit;font-size:15px;font-weight:700;cursor:pointer;text-decoration:none}
-  .btn.sec{background:#fff;color:var(--azul)}
-  .btn.verde{background:var(--verde);border-color:var(--verde)}
-  .btn:disabled{opacity:.5;cursor:not-allowed}
+  .row + .row{margin-top:14px}
+  label.f,.f{display:flex;flex-direction:column;gap:7px;font-size:14px;font-weight:700;flex:1 1 220px}
+  .form label.f,.form .f{color:#DCEFE6}
+  input,select,textarea{font:inherit;font-size:16px;color:var(--txt);border:1.5px solid var(--linha);border-radius:12px;padding:11px 14px;background:#fff;min-height:50px;width:100%}
+  .form input{border-color:transparent}
+  input:focus,select:focus,textarea:focus{outline:3px solid #7FD3B5;outline-offset:0;border-color:transparent}
+  .seg{display:flex;background:rgba(255,255,255,.08);border-radius:14px;padding:4px;gap:4px}
+  .seg button{flex:1;border:0;background:transparent;padding:6px 12px;min-height:44px;border-radius:10px;font:inherit;font-size:15px;font-weight:700;color:#DCEFE6;cursor:pointer;line-height:1.2}
+  .seg button[aria-pressed="true"]{background:#fff;color:var(--tinta)}
+  .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+  .chip{font-size:12.5px;background:var(--menta);color:var(--tinta);border-radius:999px;padding:3px 11px;font-weight:700}
+  .form .chip{background:rgba(220,239,230,.16);color:#fff}
+  .chip.err{background:var(--errobg);color:var(--erro)}
+  .hint{font-size:13.5px;color:var(--muted)}
+  .form .hint{color:#9DBDB3}
+
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1.5px solid var(--esm);background:var(--esm);color:#fff;border-radius:12px;padding:0 18px;min-height:48px;font:inherit;font-size:15.5px;font-weight:700;cursor:pointer;text-decoration:none;transition:background .15s}
+  .btn:hover{background:var(--esm2);border-color:var(--esm2)}
+  .btn.sec{background:#fff;color:var(--tinta);border-color:var(--linha)}
+  .btn.sec:hover{border-color:var(--tinta)}
+  .btn.verde{background:var(--esm);border-color:var(--esm)}
+  .btn:disabled{opacity:.45;cursor:not-allowed}
+
   /* resultados */
-  .sec{margin:26px 0}
-  .topo-res{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap;margin-bottom:12px}
-  .topo-res h2{margin:0;font-size:22px}
-  .filtros{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0 16px}
-  .filtros select,.filtros input{width:auto;min-width:170px;flex:1 1 170px}
-  .op{background:#fff;border:1px solid var(--borda);border-radius:16px;margin-bottom:12px;overflow:hidden;box-shadow:0 2px 10px rgba(20,60,100,.05)}
-  .op-head{width:100%;border:0;background:#fff;padding:14px 16px;display:flex;align-items:center;gap:14px;text-align:left;cursor:pointer;font:inherit;color:var(--txt);border-left:5px solid var(--cor,#2E9BE6)}
+  section.sec{margin:36px 0}
+  section.sec > h2{font-size:clamp(24px,2.6vw,30px);margin:0 0 14px}
+  .topo-res{display:flex;justify-content:space-between;align-items:flex-end;gap:14px;flex-wrap:wrap;margin-bottom:14px}
+  .topo-res h2{margin:0 0 2px;font-size:clamp(24px,2.6vw,30px)}
+  .filtros{display:flex;gap:10px;flex-wrap:wrap;margin:6px 0 16px}
+  .filtros select{width:auto;min-width:170px;flex:1 1 170px;min-height:44px;font-size:15px}
+  .op{background:#fff;border:1px solid var(--linha);border-radius:18px;margin-bottom:10px;overflow:hidden}
+  .op-head{width:100%;border:0;background:#fff;padding:16px 18px;display:flex;align-items:center;gap:16px;text-align:left;cursor:pointer;font:inherit;color:var(--txt);position:relative}
+  .op-head::before{content:"";position:absolute;left:0;top:14px;bottom:14px;width:4px;border-radius:0 4px 4px 0;background:var(--cor,#0A8A64)}
+  .op-head[aria-expanded="true"]{background:var(--menta2)}
   .op-head .t{flex:1;display:flex;flex-direction:column}
-  .op-head b{font-size:17px}
-  .op-head .t span{font-size:13px;color:var(--txt2)}
-  .op-head .de{text-align:right;font-size:12px;color:var(--muted);white-space:nowrap}
-  .op-head .de b{display:block;font-size:18px;color:var(--txt)}
-  .plans{border-top:1px solid var(--borda);padding:2px 16px 8px}
-  .plan{display:flex;gap:12px;align-items:center;flex-wrap:wrap;padding:12px 0;border-bottom:1px solid #EEF3F7}
+  .op-head b{font-family:var(--titulo);font-size:19px;font-weight:700}
+  .op-head .t span{font-size:14px;color:var(--txt2)}
+  .op-head .de{text-align:right;font-size:12.5px;color:var(--muted);white-space:nowrap;display:flex;flex-direction:column;align-items:flex-end}
+  .op-head .de b{display:inline-block;font-size:22px;color:var(--txt);font-variant-numeric:tabular-nums;background:linear-gradient(transparent 58%,var(--grifo) 58%,var(--grifo) 92%,transparent 92%);padding:0 3px;margin:1px 0}
+  .op-head .de b + br{display:none}
+  .plans{border-top:1px solid var(--linha);padding:0 18px 6px}
+  .plan{display:flex;gap:14px;align-items:center;flex-wrap:wrap;padding:14px 0;border-bottom:1px solid #E7EFEB}
   .plan:last-child{border-bottom:0}
-  .plan .i{flex:1 1 230px;display:flex;flex-direction:column;gap:4px}
-  .plan .i b{font-size:15px}
+  .plan .i{flex:1 1 240px;display:flex;flex-direction:column;gap:6px}
+  .plan .i b{font-size:16px}
   .tags{display:flex;gap:6px;flex-wrap:wrap}
-  .tag{font-size:11.5px;font-weight:600;border-radius:6px;padding:2px 8px;background:#EEF3F7;color:var(--txt2)}
+  .tag{font-size:12.5px;font-weight:700;border-radius:8px;padding:3px 9px;background:#EDF2F0;color:var(--txt2)}
   .tag.ok{background:var(--okbg);color:var(--ok)} .tag.warn{background:var(--warnbg);color:var(--warn)}
-  .preco{text-align:right;min-width:120px}
-  .preco b{font-size:18px;display:block;white-space:nowrap}
-  .preco span{font-size:11.5px;color:var(--muted)}
-  .lk{background:none;border:0;padding:4px 0;color:var(--azul);font:inherit;font-size:13px;font-weight:600;cursor:pointer;text-align:left;min-height:32px}
-  .rede{flex-basis:100%;background:#F8FBFD;border-radius:10px;padding:10px 12px;font-size:13px;color:var(--txt2);columns:2 220px;column-gap:18px}
-  .rede div{break-inside:avoid}
-  .fora{background:#fff;border:1px dashed #C5D4E1;border-radius:14px;padding:14px 16px;font-size:14px;color:var(--txt2)}
-  .vazio{background:#fff;border:1px dashed #C5D4E1;border-radius:14px;padding:22px;text-align:center;color:var(--muted)}
+  .preco{text-align:right;min-width:130px}
+  .preco b{font-family:var(--titulo);font-size:21px;display:block;white-space:nowrap;font-variant-numeric:tabular-nums}
+  .preco span{font-size:12.5px;color:var(--muted)}
+  .lk{background:none;border:0;padding:4px 0;color:var(--esm2);font:inherit;font-size:14px;font-weight:700;cursor:pointer;text-align:left;min-height:34px;text-decoration:underline;text-underline-offset:3px}
+  .rede{flex-basis:100%;background:var(--menta2);border-radius:12px;padding:12px 14px;font-size:14px;color:var(--txt2);columns:2 240px;column-gap:20px}
+  .rede div{break-inside:avoid;padding:2px 0}
+  .fora{background:transparent;border:1.5px dashed var(--linha);border-radius:16px;padding:14px 18px;font-size:14.5px;color:var(--txt2)}
+  .vazio{background:#fff;border:1.5px dashed var(--linha);border-radius:16px;padding:24px;text-align:center;color:var(--txt2)}
+  .plan [data-add]{min-width:132px}
+  .plan [data-add].sec{background:var(--menta);border-color:var(--menta);color:var(--tinta)}
+
   /* barra de escolhidos */
-  .barra{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--borda);box-shadow:0 -8px 24px rgba(15,60,110,.12);padding:12px 18px;z-index:20;display:none}
+  .barra{position:fixed;left:0;right:0;bottom:0;background:var(--tinta);color:#fff;padding:12px 18px;z-index:20;display:none;box-shadow:0 -10px 30px rgba(18,48,44,.25)}
   .barra.on{display:block}
   .barra .wrap{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:0}
-  .barra .esc{display:flex;gap:6px;align-items:center;flex-wrap:wrap;font-size:14px}
+  .barra .esc{display:flex;gap:6px;align-items:center;flex-wrap:wrap;font-size:15px}
+  .barra .hint{color:#9DBDB3}
+  .barra .btn{background:var(--grifo);border-color:var(--grifo);color:var(--tinta)}
+
+  /* assistente */
+  #assistente-sec{background:#fff;border:1px solid var(--linha);border-radius:24px;padding:24px}
+
   /* como funciona / faq */
-  .passos{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
-  .passo{background:#fff;border:1px solid var(--borda);border-radius:16px;padding:18px}
-  .passo b{display:block;font-size:16px;margin-bottom:4px}
-  .num{display:inline-flex;width:30px;height:30px;border-radius:50%;background:#E6F4FF;color:var(--azul);font-weight:800;align-items:center;justify-content:center;margin-bottom:8px}
-  details.q{background:#fff;border:1px solid var(--borda);border-radius:12px;padding:12px 16px;margin-bottom:8px}
-  details.q summary{cursor:pointer;font-weight:700;min-height:28px}
-  footer{padding:30px 0 120px;font-size:13px;color:var(--muted)}
-  /* modal */
-  .modal{position:fixed;inset:0;background:rgba(15,27,45,.55);z-index:40;display:flex;align-items:flex-end;justify-content:center;padding:0}
+  .passos{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:0;border-top:1px solid var(--linha)}
+  .passo{padding:18px 20px 18px 0;border-bottom:1px solid var(--linha)}
+  .passo b{display:block;font-family:var(--titulo);font-size:18px;margin-bottom:4px}
+  .num{display:inline-flex;font-family:var(--titulo);font-weight:800;font-size:15px;color:var(--esm);margin-bottom:6px}
+  details.q{border-bottom:1px solid var(--linha);padding:14px 0}
+  details.q summary{cursor:pointer;font-weight:700;font-size:16.5px;min-height:28px;list-style:none;display:flex;justify-content:space-between;gap:12px}
+  details.q summary::after{content:"+";font-family:var(--titulo);font-size:22px;line-height:1;color:var(--esm)}
+  details.q[open] summary::after{content:"–"}
+  details.q p{color:var(--txt2);margin:8px 0 0;max-width:72ch}
+  footer{padding:34px 0 130px;font-size:13.5px;color:var(--muted);border-top:1px solid var(--linha);margin-top:20px}
+
+  .preco .faixas-p{display:block;font-size:12.5px;color:var(--muted);line-height:1.4;margin-top:4px}
+  /* selos */
+  .selos{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 6px}
+  .selo{font-size:12px;font-weight:700;border-radius:999px;padding:2px 10px;background:var(--grifo);color:var(--tinta)}
+  .selo.verde{background:var(--esm);color:#fff}
+  /* comparar */
+  .barra .acoes{display:flex;gap:8px;flex-wrap:wrap}
+  .barra .btn.cmp{background:transparent;border-color:#9DBDB3;color:#fff}
+  .cmp-tab{width:100%;border-collapse:collapse;font-size:14.5px}
+  .cmp-tab th,.cmp-tab td{padding:10px 8px;border-bottom:1px solid var(--linha);text-align:left;vertical-align:top}
+  .cmp-tab th{font-weight:700;color:var(--txt2);width:30%}
+  .cmp-tab td.melhor{background:var(--menta2);font-weight:700}
+  .cmp-rol{overflow-x:auto;margin:10px 0 16px}
+  .caixa.larga{max-width:860px}
+  details.mais{margin:0 0 10px} details.mais summary{cursor:pointer;color:var(--esm2);font-weight:700;font-size:14px;padding:6px 0}
+  /* letra maior */
+  .nav .dir{display:flex;gap:8px;align-items:center}
+  .b-letra{border:1px solid var(--linha);background:#fff;color:var(--tinta);border-radius:999px;min-height:44px;min-width:44px;padding:0 12px;font:inherit;font-weight:700;font-size:15px;cursor:pointer}
+  .b-letra[aria-pressed="true"]{background:var(--tinta);color:#fff}
+  body.grande main,body.grande .barra,body.grande .modal{zoom:1.15}
+  @page{size:A4;margin:14mm 12mm}
+  @media print{
+    html:has(body.pdf-cmp),body.pdf-cmp{background:#fff !important}
+    body.pdf-cmp > *:not(#m-cmp){display:none !important}
+    body.pdf-cmp #m-cmp{position:static;background:#fff;display:block;padding:0}
+    body.pdf-cmp #m-cmp .caixa{max-width:none;max-height:none;overflow:visible;border-radius:0;padding:0}
+    body.pdf-cmp #m-cmp .noprint{display:none !important}
+    body.pdf-cmp #cmp-rodape{display:block !important}
+    body{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  }
+  /* quem sou eu */
+  section.sobre{display:grid;grid-template-columns:132px 1fr;gap:26px;align-items:center;background:#fff;border:1px solid var(--linha);border-radius:24px;padding:26px}
+  section.sobre img{width:132px;height:132px;border-radius:50%;object-fit:cover;object-position:50% 20%;border:4px solid var(--menta)}
+  section.sobre h2{margin-top:0}
+  section.sobre p{max-width:62ch}
+  @media(max-width:600px){section.sobre{grid-template-columns:1fr;text-align:left;padding:20px}section.sobre img{width:96px;height:96px}}
+  /* botão fixo de cotar no celular */
+  .cotar-fixo{position:fixed;left:16px;bottom:16px;z-index:16;display:none;background:var(--grifo);color:var(--tinta);border:0;border-radius:999px;min-height:52px;padding:0 20px;font:inherit;font-weight:800;font-size:16px;box-shadow:0 10px 24px rgba(18,48,44,.22);cursor:pointer}
+  @media(max-width:760px){.cotar-fixo.on{display:inline-flex;align-items:center}}
+  /* modais */
+  .modal{position:fixed;inset:0;background:rgba(18,48,44,.55);z-index:40;display:flex;align-items:flex-end;justify-content:center;padding:0}
   .modal[hidden]{display:none}
-  .caixa{background:#fff;width:100%;max-width:520px;border-radius:20px 20px 0 0;padding:22px;max-height:92vh;overflow:auto}
-  @media(min-width:640px){.modal{align-items:center;padding:20px}.caixa{border-radius:20px}}
-  .caixa h3{margin:0 0 6px;font-size:20px}
-  .consent{display:flex;gap:10px;align-items:flex-start;font-size:13px;color:var(--txt2);margin:12px 0}
-  .consent input{width:22px;height:22px;min-height:0;flex:none;margin-top:2px}
+  .caixa{background:#fff;width:100%;max-width:520px;border-radius:24px 24px 0 0;padding:24px;max-height:92vh;overflow:auto}
+  @media(min-width:640px){.modal{align-items:center;padding:20px}.caixa{border-radius:24px}}
+  .caixa h3{margin:0 0 6px;font-size:22px}
+  .caixa label.f{color:var(--txt2)}
+  .consent{display:flex;gap:10px;align-items:flex-start;font-size:14px;color:var(--txt2);margin:12px 0}
+  .consent input{width:22px;height:22px;min-height:0;flex:none;margin-top:2px;accent-color:var(--esm)}
   .status{font-size:14px;margin-top:10px;min-height:20px}
-  .flutua{position:fixed;right:16px;bottom:16px;z-index:15;background:#25D366;color:#fff;border-radius:999px;padding:0 18px;min-height:52px;display:inline-flex;align-items:center;gap:8px;font-weight:700;text-decoration:none;box-shadow:0 8px 20px rgba(0,0,0,.2)}
-  .barra.on ~ .flutua{bottom:88px}
+  .flutua{position:fixed;right:16px;bottom:16px;z-index:15;background:#25D366;color:#073B23;border-radius:999px;padding:0 18px;min-height:52px;display:inline-flex;align-items:center;gap:8px;font-weight:700;text-decoration:none;box-shadow:0 10px 24px rgba(0,0,0,.18)}
+  .barra.on ~ .flutua{bottom:92px}
   .sr{position:absolute;left:-9999px}
-  @media(max-width:600px){.op-head .de{display:none}.form{padding:18px}}
+  @media(max-width:900px){.hero{grid-template-columns:1fr;gap:26px;padding-top:28px}.hero h1{max-width:none}}
+  @media(max-width:900px){.hero .provas,.hero .logos-tit,.hero .logos{display:none}.hero p.lead{font-size:16.5px}}
+  @media(max-width:600px){.form{padding:20px;border-radius:22px}.marca small{display:none}.so-pc{display:none}.op-head{gap:10px;padding:14px 12px 14px 16px}.op-head .t span{font-size:13px}.op-head .de b{font-size:18px}.op-head .de{font-size:11.5px}.op-head img,.op-head .t + span img{max-width:40px}#assistente-sec{padding:16px;border-radius:20px}.preco{text-align:left}}
+  @media (prefers-reduced-motion:reduce){*{transition:none !important;animation:none !important}}
 </style>
 </head>
 <body>
 
-<header class="hero">
-  <div class="wrap">
-    <div class="nav">
-      <div class="marca">Rhuann Carvalho<small>Corretor de planos de saúde · São Paulo</small></div>
-      <a class="zap" id="zap-topo" href="#" target="_blank" rel="noopener">Falar no WhatsApp</a>
-    </div>
-    <h1>Seu plano de saúde cotado em 30 segundos, com o preço real por idade</h1>
-    <p class="lead">Compare Alice, Amil, Bradesco, Hapvida, Porto, SulAmérica e outras. Veja se o seu hospital atende e tire suas dúvidas aqui mesmo com um assistente, por texto ou por áudio.</p>
-    <div class="provas"><span>Grátis e sem compromisso</span><span>Planos para empresa (PME e MEI) e para você e sua família</span><span>Atendimento de um corretor de verdade</span></div>
-    <div class="logos" id="logos" aria-label="Operadoras"></div>
+<header class="topo">
+  <div class="wrap nav">
+    <div class="marca"><img class="foto-topo" src="foto.jpg" alt="" width="40" height="40"><span>Rhuann Carvalho<small>Corretor de planos de saúde em São Paulo</small></span></div>
+    <span class="dir"><button class="b-letra" id="b-letra" type="button" aria-pressed="false" title="Aumentar a letra">A+</button>
+    <a class="zap" id="zap-topo" href="#" target="_blank" rel="noopener"><span><span class="so-pc">Falar no </span>WhatsApp</span></a></span>
   </div>
 </header>
 
 <main class="wrap">
+  <div class="hero">
+    <div>
+      <h1>Veja quanto custa o seu plano de saúde agora</h1>
+      <p class="lead">Digite as idades e compare os preços reais das operadoras, os hospitais de cada plano e tire suas dúvidas com o assistente, por texto ou por áudio.</p>
+      <ul class="provas">
+        <li>Grátis e sem compromisso</li>
+        <li>Planos para empresa (PME e MEI) e para você e sua família</li>
+        <li>Um corretor de verdade cuida da contratação, sem custo a mais</li>
+      </ul>
+      <p class="logos-tit">Operadoras que você pode comparar</p>
+      <div class="logos" id="logos" aria-label="Operadoras"></div>
+    </div>
   <section class="form" aria-labelledby="t-form">
-    <h2 id="t-form">Faça sua cotação</h2>
-    <div class="row">
-      <div class="f" style="flex:1 1 260px;display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600;color:var(--txt2)">Para quem é o plano
-        <div class="seg" role="group" aria-label="Tipo de plano">
-          <button type="button" data-mode="pme" aria-pressed="true">Para minha empresa (CNPJ)</button>
-          <button type="button" data-mode="pf" aria-pressed="false">Para mim e minha família</button>
+      <h2 id="t-form">Cotação de plano de saúde</h2>
+      <p class="sub">Preços das tabelas de São Paulo capital, por idade.</p>
+      <div class="row">
+        <div class="f" style="flex:1 1 260px">Para quem é o plano
+          <div class="seg" role="group" aria-label="Tipo de plano">
+            <button type="button" data-mode="pme" aria-pressed="true">Para minha empresa (CNPJ)</button>
+            <button type="button" data-mode="pf" aria-pressed="false">Para mim e minha família</button>
+          </div>
+        </div>
+        <div class="f" id="wrap-ct" style="flex:1 1 220px">Tipo de empresa
+          <div class="seg" role="group" aria-label="Tipo de empresa">
+            <button type="button" data-ct="ltda" aria-pressed="true">LTDA / outras</button>
+            <button type="button" data-ct="mei" aria-pressed="false">MEI</button>
+          </div>
         </div>
       </div>
-      <div class="f" id="wrap-ct" style="flex:1 1 220px;display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600;color:var(--txt2)">Tipo de empresa
-        <div class="seg" role="group" aria-label="Tipo de empresa">
-          <button type="button" data-ct="ltda" aria-pressed="true">LTDA / outras</button>
-          <button type="button" data-ct="mei" aria-pressed="false">MEI</button>
-        </div>
+      <div class="row">
+        <label class="f" style="flex:2 1 300px">Idade de cada pessoa (separe por vírgula)
+          <input id="idades" inputmode="numeric" placeholder="Ex.: 34, 32, 5" autocomplete="off">
+        </label>
+        <label class="f">Hospital que você não quer perder (opcional)
+          <input id="hosp" list="lista-hosp" placeholder="Ex.: São Camilo Pompéia" autocomplete="off">
+        </label>
+        <datalist id="lista-hosp"></datalist>
       </div>
-    </div>
-    <div class="row" style="margin-top:14px">
-      <label class="f" style="flex:2 1 300px">Idade de cada pessoa (separe por vírgula)
-        <input id="idades" inputmode="numeric" placeholder="Ex.: 34, 32, 5" autocomplete="off">
-      </label>
-      <label class="f">Hospital que você não quer perder (opcional)
-        <input id="hosp" list="lista-hosp" placeholder="Ex.: São Camilo Pompéia" autocomplete="off">
-      </label>
-      <datalist id="lista-hosp"></datalist>
-    </div>
-    <div class="chips" id="faixas" aria-live="polite"></div>
-    <p class="hint" style="margin:10px 0 0">Valores das tabelas vigentes para São Paulo capital. Para muitas pessoas, use "30x5" (cinco pessoas de 30 anos).</p>
-  </section>
+      <div class="row">
+        <label class="f" style="flex:1 1 300px">Onde vocês moram
+          <select id="cidade">
+            <option value="sp">São Paulo (capital)</option>
+            <option value="gsp">Grande SP (ABC, Guarulhos, Osasco e região)</option>
+            <option value="int">Interior ou litoral de SP</option>
+            <option value="out">Outro estado</option>
+          </select>
+        </label>
+      </div>
+      <div class="chips" id="faixas" aria-live="polite"></div>
+      <p class="hint" style="margin:12px 0 0">Para muitas pessoas da mesma idade, escreva assim: 30x5 (cinco pessoas de 30 anos).</p>
+    </section>
+  </div>
 
   <section class="sec" id="resultados-sec" aria-labelledby="t-res" hidden>
     <div class="topo-res"><div><h2 id="t-res">Planos que atendem você</h2><span class="hint" id="res-sub"></span></div><a class="btn sec" href="#assistente-sec" id="b-ir-ia">💬 Tirar dúvidas com o assistente</a></div>
@@ -164,10 +278,20 @@
     <div id="fora"></div>
   </section>
 
-  <section class="sec form" id="assistente-sec" style="margin-top:26px" aria-label="Assistente de dúvidas"></section>
+  <section class="sec" id="assistente-sec" style="margin-top:26px" aria-label="Assistente de dúvidas"></section>
+
+  <section class="sec sobre" aria-labelledby="t-sobre">
+    <img src="foto.jpg" alt="Rhuann Carvalho" width="132" height="132" loading="lazy">
+    <div>
+      <h2 id="t-sobre">Quem vai cuidar do seu plano</h2>
+      <p><b>Rhuann Carvalho</b>, corretor de planos de saúde há 3 anos em São Paulo. Atendo empresas, do MEI às equipes com dezenas de funcionários, e famílias que querem pagar menos sem perder o hospital de confiança.</p>
+      <p>Comparo as operadoras com você, explico as regras sem complicação e acompanho a contratação até o plano começar a valer. Você não paga nada a mais por isso.</p>
+      <a class="btn verde" id="sobre-zap" href="#" target="_blank" rel="noopener">Falar comigo no WhatsApp</a>
+    </div>
+  </section>
 
   <section class="sec" aria-labelledby="t-como">
-    <h2 id="t-como" style="font-size:22px">Como funciona</h2>
+    <h2 id="t-como">Como funciona</h2>
     <div class="passos">
       <div class="passo"><span class="num">1</span><b>Cote em segundos</b>Digite as idades e veja os preços reais de cada operadora, por faixa etária.</div>
       <div class="passo"><span class="num">2</span><b>Escolha até 4 planos</b>Abra cada operadora, veja a rede de hospitais e marque os que gostou.</div>
@@ -177,7 +301,7 @@
   </section>
 
   <section class="sec" aria-labelledby="t-faq">
-    <h2 id="t-faq" style="font-size:22px">Perguntas frequentes</h2>
+    <h2 id="t-faq">Perguntas frequentes</h2>
     <details class="q"><summary>Pagar por um corretor deixa o plano mais caro?</summary><p>Não. O valor do plano é o mesmo da tabela da operadora; a comissão do corretor é paga pela operadora.</p></details>
     <details class="q"><summary>Tem carência?</summary><p>Pelas regras da ANS, os prazos máximos são de 24 horas para urgência e emergência, 300 dias para parto e 180 dias para os demais casos. Muitas operadoras reduzem esses prazos, e empresas com 30 vidas ou mais podem não ter carência. Quem já tem plano pode usar a portabilidade.</p></details>
     <details class="q"><summary>MEI pode ter plano empresarial?</summary><p>Sim, várias operadoras aceitam MEI, cada uma com suas regras de aceitação. O cotador já mostra só as que atendem MEI.</p></details>
@@ -190,10 +314,13 @@
   </footer>
 </main>
 
+<button class="cotar-fixo" id="cotar-fixo" type="button">Cotar agora</button>
+
 <div class="barra" id="barra" role="region" aria-label="Planos escolhidos">
   <div class="wrap">
     <div class="esc" id="esc-txt"></div>
-    <button class="btn verde" id="b-proposta" type="button">Receber minha proposta completa</button>
+    <div class="acoes"><button class="btn cmp" id="b-comparar" type="button" hidden>Comparar lado a lado</button>
+    <button class="btn verde" id="b-proposta" type="button">Receber minha proposta completa</button></div>
   </div>
 </div>
 <a class="flutua" id="zap-flut" href="#" target="_blank" rel="noopener" aria-label="Falar no WhatsApp">💬 WhatsApp</a>
@@ -208,10 +335,12 @@
         <input id="l-nome" autocomplete="name" required maxlength="80"></label>
       <label class="f" style="margin-bottom:10px">WhatsApp com DDD
         <input id="l-tel" inputmode="tel" autocomplete="tel" placeholder="(11) 90000-0000" required maxlength="20"></label>
-      <label class="f" id="w-emp" style="margin-bottom:10px">Nome da empresa (opcional)
+      <details class="mais"><summary>Adicionar empresa ou plano atual (opcional)</summary>
+      <label class="f" id="w-emp" style="margin:8px 0 10px">Nome da empresa
         <input id="l-emp" autocomplete="organization" maxlength="100"></label>
-      <label class="f" style="margin-bottom:10px">Plano que tem hoje e quanto paga (opcional)
+      <label class="f" style="margin-bottom:10px">Plano que tem hoje e quanto paga
         <input id="l-atual" placeholder="Ex.: Unimed, R$ 1.800" maxlength="120"></label>
+      </details>
       <input type="checkbox" name="botcheck" class="sr" tabindex="-1" autocomplete="off" aria-hidden="true">
       <label class="consent"><input type="checkbox" id="l-ok"> <span>Aceito que Rhuann Carvalho entre em contato sobre esta cotação e li a <a href="#" id="b-priv2">política de privacidade</a>.</span></label>
       <div style="display:flex;gap:10px;flex-wrap:wrap">
@@ -225,7 +354,22 @@
       <div style="display:flex;flex-direction:column;gap:10px">
         <a class="btn verde" id="l-abrir" href="#">Abrir minha proposta</a>
         <a class="btn sec" id="l-zap" href="#" target="_blank" rel="noopener">Falar agora com o Rhuann no WhatsApp</a>
+        <button class="btn sec" type="button" id="l-docs">Ver os documentos para contratar</button>
       </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal" id="m-cmp" hidden role="dialog" aria-modal="true" aria-labelledby="t-cmp">
+  <div class="caixa larga">
+    <h3 id="t-cmp">Seus planos lado a lado</h3>
+    <p class="hint" style="margin:0">Em destaque, o melhor de cada linha.</p>
+    <div class="cmp-rol" id="cmp-corpo"></div>
+    <p class="hint" id="cmp-rodape" hidden style="display:none">Rhuann Carvalho · Corretor de planos de saúde · WhatsApp (11) 98609-4177 · cotador-rhuann.netlify.app<br>Valores de tabela, sujeitos a análise e aceitação da operadora.</p>
+    <div class="noprint" style="display:flex;gap:10px;flex-wrap:wrap">
+      <button class="btn verde" type="button" id="cmp-prop" style="flex:1 1 200px">Receber minha proposta completa</button>
+      <button class="btn sec" type="button" id="cmp-pdf">Baixar em PDF</button>
+      <button class="btn sec" type="button" id="cmp-fechar">Voltar</button>
     </div>
   </div>
 </div>
@@ -236,6 +380,7 @@
     <p>Este cotador coleta só o necessário para funcionar e para eu entrar em contato com você, se você pedir.</p>
     <p><b>O que coletamos:</b> dados de navegação anônimos (Google Analytics, sem nome nem telefone) e, se você preencher o formulário, seu nome, WhatsApp, empresa e um resumo da cotação.</p>
     <p><b>Para que usamos:</b> enviar sua proposta e falar com você sobre ela. As perguntas feitas ao assistente são processadas por um serviço de inteligência artificial (Anthropic) só para gerar a resposta. Na contratação, seus dados vão para a operadora escolhida.</p>
+    <p><b>Perguntas sem resposta:</b> quando o assistente não sabe responder, a pergunta (sem telefone, e-mail ou números de documento) é enviada por e-mail ao Rhuann, sem o seu nome, para melhorar as respostas.</p>
     <p><b>Compartilhamento:</b> não vendemos nem compartilhamos seus dados para marketing.</p>
     <p><b>Seus direitos:</b> peça a correção ou exclusão dos seus dados a qualquer momento pelo WhatsApp (11) 98609-4177.</p>
     <button class="btn" type="button" id="p-fechar" style="width:100%">Entendi</button>
@@ -246,13 +391,16 @@
 <script src="motor.js"></script>
 <script src="conhecimento.js"></script>
 <script src="ia.js"></script>
+<script src="regras.js"></script>
 <script src="assistente.js"></script>
+<script src="extras.js"></script>
 <script>
 (function(){
   'use strict';
   var M = Motor, $ = function(id){ return document.getElementById(id); };
+  var enviadasSemResp = 0;
   var WEB3FORMS_KEY = 'cfee591b-15ec-45cb-bc4c-5af9ac53f976'; // chave pública do Web3Forms (pode ficar no site)
-  var S = { mode:'pme', ct:'ltda', aberta:null, rede:null, sel:[] };
+  var S = { mode:'pme', ct:'ltda', aberta:null, rede:null, sel:[], cidade:'sp', pref:null, atual:null, copart:null };
   var ultimo = null, linkFinal = null;
   function evento(n, p){ try{ if(typeof gtag === 'function') gtag('event', n, p || {}); }catch(e){} }
 
@@ -267,8 +415,8 @@
     Object.keys(HOSPITAL_DB).map(function(k){ return HOSPITAL_DB[k].display; }).sort().forEach(function(n){ var o = document.createElement('option'); o.value = n; $('lista-hosp').appendChild(o); });
   })();
 
-  function salvar(){ try{ localStorage.setItem('cotador_v2', JSON.stringify({ m:S.mode, ct:S.ct, i:$('idades').value, h:$('hosp').value })); }catch(e){} }
-  function restaurar(){ try{ var d = JSON.parse(localStorage.getItem('cotador_v2') || 'null'); if(!d) return; S.mode = d.m || 'pme'; S.ct = d.ct || 'ltda'; $('idades').value = d.i || ''; $('hosp').value = d.h || ''; }catch(e){} }
+  function salvar(){ try{ localStorage.setItem('cotador_v2', JSON.stringify({ m:S.mode, ct:S.ct, i:$('idades').value, h:$('hosp').value, c:S.cidade })); }catch(e){} }
+  function restaurar(){ try{ var d = JSON.parse(localStorage.getItem('cotador_v2') || 'null'); if(!d) return; S.mode = d.m || 'pme'; S.ct = d.ct || 'ltda'; $('idades').value = d.i || ''; $('hosp').value = d.h || ''; S.cidade = d.c || 'sp'; $('cidade').value = S.cidade; }catch(e){} }
 
   var jaCotou = false;
   function render(){
@@ -288,20 +436,25 @@
     var r = M.cotar({ mode:S.mode, companyType:S.ct, counts:counts });
     var hosp = $('hosp').value.trim(), fA = $('f-acom').value, fC = $('f-cop').value, ord = $('f-ord').value;
     var nOps = 0, nPl = 0;
+    var foraArea = {};
     var grupos = r.grupos.map(function(g){
-      var vis = g.planos.filter(function(pl){ return (!fA || pl.acomodacao === fA) && (!fC || pl.copart === fC); });
+      var vis = g.planos.filter(function(pl){ var a = Extras.area(g.op.label, pl.subLabel, S.cidade); if(a && a.fora){ foraArea[g.op.label] = a.fora; return false; } return true; });
+      vis = vis.filter(function(pl){ return (!fA || pl.acomodacao === fA) && (!fC || pl.copart === fC); });
       if(hosp) vis = vis.filter(function(pl){ var a = M.redeTem(pl.rede, hosp); return a && a.length; });
       if(ord === 'rede') vis.sort(function(a,b){ return (b.rede ? b.rede.length : 0) - (a.rede ? a.rede.length : 0); });
       return { op:g.op, vis:vis };
     }).filter(function(g){ return g.vis.length; });
     grupos.sort(function(a,b){ return ord === 'rede' ? ((b.vis[0].rede||[]).length - (a.vis[0].rede||[]).length) : (Math.min.apply(null, a.vis.map(function(x){return x.total;})) - Math.min.apply(null, b.vis.map(function(x){return x.total;}))); });
 
+    var todosVis = [].concat.apply([], grupos.map(function(g){ return g.vis; }));
+    var menorPreco = todosVis.length ? Math.min.apply(null, todosVis.map(function(x){ return x.total; })) : 0;
+    var maiorRede = todosVis.length ? Math.max.apply(null, todosVis.map(function(x){ return x.rede ? x.rede.length : 0; })) : 0;
     var html = grupos.map(function(g){
       nOps++; nPl += g.vis.length;
       var aberta = S.aberta === g.op.id;
       var min = Math.min.apply(null, g.vis.map(function(x){ return x.total; }));
       var out = '<div class="op"><button class="op-head" style="--cor:'+M.corMarca(g.op.id)+'" data-op="'+g.op.id+'" aria-expanded="'+aberta+'">'+M.logoHtml(g.op.id, 48, g.op.label)+
-        '<span class="t"><b>'+M.esc(g.op.label)+'</b><span>'+g.vis.length+(g.vis.length===1?' plano':' planos')+' · '+(aberta?'toque para fechar':'toque para ver os planos e a rede')+'</span></span>'+
+        '<span class="t"><b>'+M.esc(g.op.label)+'</b><span>'+g.vis.length+(g.vis.length===1?' plano':' planos')+' · '+(aberta?'fechar':'ver planos e hospitais')+'</span></span>'+
         '<span class="de">a partir de<b>'+M.fmt(min)+'</b>por mês</span></button>';
       if(aberta){
         out += '<div class="plans">'+g.vis.map(function(pl){
@@ -309,9 +462,12 @@
           var tags = '<span class="tag">'+pl.acomodacao+'</span><span class="tag '+(pl.copart==='sem'?'ok':'warn')+'">'+M.copartLabel(pl.copart)+'</span>'+
             '<span class="tag">'+(pl.rede ? pl.rede.length+' hospitais e unidades' : 'rede a confirmar')+'</span>'+
             (hosp ? '<span class="tag ok">Atende '+M.esc(hosp)+'</span>' : '');
-          return '<div class="plan"><div class="i"><b>'+M.esc(pl.subLabel)+'</b><div class="tags">'+tags+'</div>'+
+          var av = Extras.area(g.op.label, pl.subLabel, S.cidade); if(av && av.aviso) tags += '<span class="tag av">'+M.esc(av.aviso)+'</span>';
+          var selos = (pl.total === menorPreco ? '<span class="selo">Mais em conta</span>' : '') +
+            (maiorRede && pl.rede && pl.rede.length === maiorRede ? '<span class="selo verde">Maior rede</span>' : '');
+          return '<div class="plan"><div class="i">'+(selos ? '<div class="selos">'+selos+'</div>' : '')+'<b>'+M.esc(pl.subLabel)+'</b><div class="tags">'+tags+'</div>'+
             (pl.rede ? '<button class="lk" data-rede="'+pl.key+'" aria-expanded="'+ra+'">'+(ra?'Esconder a rede':'Ver a rede de hospitais')+'</button>' : '')+'</div>'+
-            '<div class="preco"><b>'+M.fmt(pl.total)+'</b><span>por mês · '+M.fmt(pl.porVida)+' por pessoa</span></div>'+
+            '<div class="preco"><b>'+M.fmt(pl.total)+'</b><span>por mês</span><span class="faixas-p">'+M.porFaixa(pl, '<br>')+'</span></div>'+
             '<button class="btn '+(on?'sec':'')+'" data-add="'+pl.key+'" style="min-width:130px" '+(!on && S.sel.length>=M.MAX_PLANOS?'disabled':'')+'>'+(on?'Escolhido ✓':'Escolher')+'</button>'+
             (ra ? '<div class="rede">'+pl.rede.map(function(h){ return '<div>'+M.esc(h.name)+'</div>'; }).join('')+'</div>' : '')+'</div>';
         }).join('')+'</div>';
@@ -322,8 +478,10 @@
     $('resultados-sec').hidden = false;
     $('resultados').innerHTML = html || '<div class="vazio">Nenhum plano com esses filtros'+(hosp?' que atenda "'+M.esc(hosp)+'"':'')+'. Tente outro hospital ou limpe os filtros, ou <a href="'+zapPadrao+'" target="_blank" rel="noopener">fale comigo no WhatsApp</a>.</div>';
     $('res-sub').textContent = nOps + (nOps===1?' operadora':' operadoras') + ' · ' + nPl + (nPl===1?' plano':' planos') + ' · ' + total + (total===1?' pessoa':' pessoas');
-    $('fora').innerHTML = r.fora.length ? '<div class="fora"><b>Não aparecem nesta cotação:</b><br>'+r.fora.map(function(f){ return M.esc(f.label)+': '+M.esc(f.motivo); }).join('<br>')+'</div>' : '';
-    ultimo = { counts:counts, idades:p.idades, grupos:grupos };
+    var foraL = r.fora.map(function(f){ return M.esc(f.label)+': '+M.esc(f.motivo); }).concat(Object.keys(foraArea).filter(function(k){ return !grupos.some(function(g){ return g.op.label === k; }); }).map(function(k){ return M.esc(k)+': '+M.esc(foraArea[k]); }));
+    $('fora').innerHTML = foraL.length ? '<div class="fora"><b>Não aparecem nesta cotação:</b><br>'+foraL.join('<br>')+'</div>' : '';
+    var avc = Extras.avisoCidade(S.cidade); $('x-aviso-cid').hidden = !avc; $('x-aviso-cid').textContent = avc;
+    ultimo = { counts:counts, idades:p.idades, grupos:grupos, r:r };
     S.sel = S.sel.filter(function(k){ return grupos.some(function(g){ return g.vis.some(function(x){ return x.key === k; }); }); });
     renderBarra();
   }
@@ -333,6 +491,7 @@
     $('barra').classList.toggle('on', !!on);
     if(!on) return;
     var ps = S.sel.map(function(k){ return M.acharPlano(S.mode, S.ct, k, ultimo.counts); }).filter(Boolean);
+    $('b-comparar').hidden = ps.length < 2;
     $('esc-txt').innerHTML = ps.map(function(p){ return M.logoHtml(p.opId, 28, p.opLabel); }).join('') + ' <b>' + ps.length + (ps.length===1?' plano escolhido':' planos escolhidos') + '</b> <span class="hint">(até 4)</span>';
   }
 
@@ -343,8 +502,25 @@
     var atualTxt = $('l-atual').value.trim(), valor = 0;
     var m = atualTxt.match(/(\d[\d.]*,?\d*)/); if(m){ var s = m[1].indexOf(',') !== -1 ? m[1].replace(/\./g,'').replace(',','.') : m[1].replace(/\./g,''); valor = parseFloat(s) || 0; }
     var payload = { v:1, d:new Date().toISOString().slice(0,10), c:$('l-nome').value.trim().split(' ')[0], m:S.mode, t:S.ct, i:ultimo.idades, p:S.sel.slice(),
-      a: atualTxt ? { r:'', n:atualTxt.replace(/[,;]?\s*R?\$?\s*\d[\d.,]*/,'').trim(), v:valor } : null, h: $('hosp').value.trim() ? [$('hosp').value.trim()] : [] };
+      a: S.atual ? { r:'', n:S.atual.op || 'Plano atual', v:S.atual.valor } : atualTxt ? { r:'', n:atualTxt.replace(/[,;]?\s*R?\$?\s*\d[\d.,]*/,'').trim(), v:valor } : null, h: $('hosp').value.trim() ? [$('hosp').value.trim()] : [] };
     return location.href.replace(/[^\/]*([?#].*)?$/, '') + 'proposta.html#' + M.encodePayload(payload);
+  }
+
+  var NOME_CIDADE = { sp:'São Paulo (capital)', gsp:'Grande SP', int:'interior/litoral de SP', out:'outro estado' };
+  // resumo do lead que vai no e-mail e no WhatsApp, para o Rhuann já chegar sabendo tudo
+  function fichaLead(ps){
+    var l = [];
+    l.push((S.mode === 'pme' ? 'Empresarial PME ' + (S.ct === 'mei' ? 'MEI' : 'LTDA') : 'Pessoa física / família') + ' · ' + ultimo.idades.length + (ultimo.idades.length === 1 ? ' pessoa' : ' pessoas') + ' · idades: ' + ultimo.idades.join(', '));
+    l.push('Mora em: ' + NOME_CIDADE[S.cidade]);
+    if($('l-emp').value.trim()) l.push('Empresa: ' + $('l-emp').value.trim());
+    if($('hosp').value.trim()) l.push('Hospital que não quer perder: ' + $('hosp').value.trim());
+    l.push('Planos escolhidos:');
+    ps.forEach(function(p){ l.push('- ' + p.nome + ': ' + M.fmt(p.total) + '/mês (' + M.porFaixa(p) + ')'); });
+    if(S.atual) l.push('Plano atual: ' + (S.atual.op || 'não informou a operadora') + ', ' + M.fmt(S.atual.valor) + '/mês, ' + $('tr-tempo').selectedOptions[0].textContent.toLowerCase());
+    else if($('l-atual').value.trim()) l.push('Plano atual: ' + $('l-atual').value.trim());
+    if(S.pref) l.push('Preferências: prioridade ' + S.pref.prioridade + '; coparticipação ' + ({ tanto:'tanto faz', sem:'prefere sem', com:'aceita' })[S.pref.copart] + '; quarto ' + (S.pref.acomodacao === 'tanto' ? 'tanto faz' : S.pref.acomodacao.toLowerCase()) + '. O cotador sugeriu: ' + S.pref.sugerido);
+    if(S.copart) l.push('Calculadora de coparticipação: ' + S.copart.resultado);
+    return l.join('\n');
   }
 
   function telValido(t){ var d = t.replace(/\D/g,''); if(d.indexOf('55') === 0 && d.length > 11) d = d.slice(2); return /^[1-9]{2}9?\d{8}$/.test(d) ? d : null; }
@@ -359,17 +535,13 @@
     if(document.querySelector('[name=botcheck]').checked) return;
     var ps = S.sel.map(function(k){ return M.acharPlano(S.mode, S.ct, k, ultimo.counts); }).filter(Boolean);
     linkFinal = montarLink();
-    var resumo = (S.mode === 'pme' ? 'Empresarial PME ' + (S.ct === 'mei' ? 'MEI' : 'LTDA') : 'Pessoa física') + ' · ' + ultimo.idades.length + ' vidas · idades: ' + ultimo.idades.join(', ') +
-      '\nPlanos escolhidos:\n' + ps.map(function(p){ return '- ' + p.nome + ': ' + M.fmt(p.total) + '/mês'; }).join('\n') +
-      ($('hosp').value.trim() ? '\nHospital desejado: ' + $('hosp').value.trim() : '') +
-      ($('l-atual').value.trim() ? '\nPlano atual: ' + $('l-atual').value.trim() : '') +
-      '\nProposta: ' + linkFinal + duvidasFeitas();
+    var resumo = fichaLead(ps) + '\nProposta: ' + linkFinal + duvidasFeitas();
     $('l-enviar').disabled = true; st.style.color = '#6B7A8E'; st.textContent = 'Preparando sua proposta…';
     var pronto = function(){
       $('l-enviar').disabled = false;
       $('f-lead').hidden = true; $('l-intro').hidden = true; $('l-pronto').hidden = false;
       $('l-abrir').href = linkFinal;
-      $('l-zap').href = M.waLink('Olá, Rhuann! Sou ' + nome + ' e fiz uma cotação no seu site. Quero ajuda com a minha proposta: ' + linkFinal + duvidasFeitas());
+      $('l-zap').href = M.waLink('Olá, Rhuann! Sou ' + nome + ' e fiz uma cotação no seu site.\n\n' + fichaLead(ps) + '\n\nMinha proposta: ' + linkFinal + duvidasFeitas());
       evento('lead_enviado', { modo:S.mode, vidas:ultimo.idades.length, planos:ps.length });
     };
     fetch('https://api.web3forms.com/submit', {
@@ -386,14 +558,20 @@
     else if(t.dataset.op){ S.aberta = S.aberta === t.dataset.op ? null : t.dataset.op; S.rede = null; render(); if(S.aberta) evento('abriu_operadora', { operadora:t.dataset.op }); }
     else if(t.dataset.rede){ S.rede = S.rede === t.dataset.rede ? null : t.dataset.rede; render(); }
     else if(t.dataset.add){ var k = t.dataset.add, i = S.sel.indexOf(k); if(i !== -1) S.sel.splice(i,1); else if(S.sel.length < M.MAX_PLANOS){ S.sel.push(k); evento('escolheu_plano', { plano:k }); } render(); }
+    else if(t.id === 'b-comparar'){ montarComparacao(); abrirModal('m-cmp'); evento('comparou_planos'); }
+    else if(t.id === 'cmp-pdf'){ document.body.classList.add('pdf-cmp'); evento('baixou_pdf_comparacao'); window.print(); }
+    else if(t.id === 'cmp-fechar'){ fecharModal('m-cmp'); }
+    else if(t.id === 'cmp-prop'){ fecharModal('m-cmp'); $('b-proposta').click(); }
+    else if(t.id === 'b-letra'){ var g = !document.body.classList.contains('grande'); letra(g); try{ localStorage.setItem('cotador_letra', g ? '1' : ''); }catch(err){} }
     else if(t.id === 'b-proposta'){ $('f-lead').hidden = false; $('l-intro').hidden = false; $('l-pronto').hidden = true; $('l-status').textContent = ''; abrirModal('m-lead'); evento('abriu_formulario'); }
     else if(t.id === 'l-fechar'){ fecharModal('m-lead'); }
+    else if(t.id === 'l-docs'){ fecharModal('m-lead'); $('x-docs').click(); }
     else if(t.id === 'b-priv' || t.id === 'b-priv2'){ e.preventDefault(); abrirModal('m-priv'); }
     else if(t.id === 'p-fechar'){ fecharModal('m-priv'); }
   });
-  document.addEventListener('keydown', function(e){ if(e.key === 'Escape'){ fecharModal('m-priv'); fecharModal('m-lead'); } });
+  document.addEventListener('keydown', function(e){ if(e.key === 'Escape'){ fecharModal('m-priv'); fecharModal('m-lead'); fecharModal('m-cmp'); } });
   var tm; document.addEventListener('input', function(e){ if(e.target.matches('#idades,#hosp')){ clearTimeout(tm); tm = setTimeout(render, 200); } });
-  document.addEventListener('change', function(e){ if(e.target.matches('select')) render(); });
+  document.addEventListener('change', function(e){ if(e.target.id === 'cidade'){ S.cidade = e.target.value; evento('escolheu_cidade', { cidade:S.cidade }); render(); } else if(e.target.matches('#f-acom,#f-cop,#f-ord')) render(); });
 
   /* ---------- assistente na mesma página ---------- */
   function ctxIA(){
@@ -412,6 +590,9 @@
     l.push('Cotação feita pelo próprio cliente no site. ' + (S.mode === 'pme' ? 'Plano empresarial PME (' + (S.ct === 'mei' ? 'MEI' : 'LTDA/outras') + ')' : 'Plano individual/familiar (PF)') + '. ' +
       ultimo.idades.length + (ultimo.idades.length === 1 ? ' pessoa' : ' pessoas') + ', idades: ' + ultimo.idades.join(', ') + '. Tabelas e rede: ' + M.TABELAS_REGIAO + '.');
     if(c.hosp.length) l.push('Hospital que o cliente quer manter: ' + c.hosp[0] + '.');
+    l.push('O cliente mora em: ' + NOME_CIDADE[S.cidade] + '.' + (Extras.avisoCidade(S.cidade) ? ' ' + Extras.avisoCidade(S.cidade) : ''));
+    if(S.atual) l.push('Plano atual do cliente: ' + (S.atual.op || 'operadora não informada') + ', ' + M.fmt(S.atual.valor) + ' por mês, há cerca de ' + S.atual.meses + ' meses.');
+    if(S.pref) l.push('Preferências que o cliente marcou: prioridade ' + S.pref.prioridade + ', coparticipação ' + S.pref.copart + ', quarto ' + S.pref.acomodacao + '.');
     l.push(c.escolhidos ? 'FOCO: o cliente escolheu ' + (c.escolhidos === 1 ? 'este plano' : 'estes planos') + ': ' + c.planos.map(function(p){ return p.nome; }).join('; ') + '. Responda só sobre ' + (c.escolhidos === 1 ? 'ele' : 'eles') + '; não cite outros planos ou operadoras.' : 'O cliente ainda não escolheu planos; abaixo estão todas as opções na tela.');
     c.todos.forEach(function(p){
       var detalhe = c.planos.some(function(x){ return x.nome === p.nome; }) || c.todos.length <= 12;
@@ -425,13 +606,57 @@
     raiz: $('assistente-sec'), ctx: ctxIA, contexto: contextoIA,
     sugestoes: ['Tem carência?', 'O hospital que eu uso atende?', 'Qual plano vale mais a pena?', 'O que é coparticipação?', 'O plano cobre terapias?', 'Como faço para contratar?'],
     boasVindas: 'Olá! Sou o assistente do Rhuann. Depois de ver os preços e os hospitais, pergunte o que quiser: se um hospital atende, carência, coparticipação, Rol da ANS ou qual plano vale mais a pena.',
-    aoPerguntar: function(){ evento('pergunta_assistente'); }
+    aoPerguntar: function(){ evento('pergunta_assistente'); },
+    aoSemResposta: function(t){
+      // no máximo 5 por visita; tira telefone, e-mail e números de documento antes de enviar (LGPD)
+      enviadasSemResp = (enviadasSemResp || 0) + 1; if(enviadasSemResp > 5) return;
+      var limpo = String(t).replace(/\S+@\S+/g, '[e-mail]').replace(/\d[\d .\-\/()]{7,}\d/g, '[número]').slice(0, 400);
+      evento('pergunta_sem_resposta');
+      fetch('https://api.web3forms.com/submit', { method:'POST', headers:{ 'Content-Type':'application/json', Accept:'application/json' },
+        body: JSON.stringify({ access_key:WEB3FORMS_KEY, subject:'Pergunta que a IA do cotador não soube responder', from_name:'Cotador de Planos',
+          message:'Pergunta: ' + limpo + '\n\nContexto: ' + (S.mode === 'pme' ? 'empresa' : 'pessoa física') + ', ' + (ultimo ? ultimo.idades.length + ' pessoas' : 'sem cotação') + ', ' + NOME_CIDADE[S.cidade] + '.\n\nPara a IA aprender, cole esta pergunta no chat do Claude.' }) }).catch(function(){});
+    }
   });
   // leva para o WhatsApp as dúvidas que o cliente já tirou
   function duvidasFeitas(){
     var q = assist.historico.filter(function(m){ return m.role === 'user'; }).map(function(m){ return '- ' + m.content; });
     return q.length ? '\n\nDúvidas que tirei com o assistente:\n' + q.slice(-6).join('\n') : '';
   }
+
+  window.addEventListener('afterprint', function(){ document.body.classList.remove('pdf-cmp'); });
+  function letra(g){ document.body.classList.toggle('grande', g); $('b-letra').setAttribute('aria-pressed', String(g)); $('b-letra').title = g ? 'Voltar a letra ao normal' : 'Aumentar a letra'; }
+  try{ if(localStorage.getItem('cotador_letra')) letra(true); }catch(e){}
+
+  function montarComparacao(){
+    var ps = S.sel.map(function(k){ return M.acharPlano(S.mode, S.ct, k, ultimo.counts); }).filter(Boolean);
+    var hosp = $('hosp').value.trim();
+    var nRede = function(p){ return p.rede ? p.rede.length : 0; };
+    var minT = Math.min.apply(null, ps.map(function(p){ return p.total; })), maxR = Math.max.apply(null, ps.map(nRede));
+    var linhas = [
+      ['Mensalidade', function(p){ return M.fmt(p.total); }, function(p){ return p.total === minT; }],
+      ['Valor de cada pessoa', function(p){ return M.porFaixa(p, '<br>'); }, function(){ return false; }],
+      ['Acomodação', function(p){ return M.esc(p.acomodacao); }, function(p){ return p.acomodacao === 'Apartamento'; }],
+      ['Coparticipação', function(p){ return M.esc(M.copartLabel(p.copart)); }, function(p){ return p.copart === 'sem'; }],
+      ['Hospitais e unidades', function(p){ return p.rede ? String(p.rede.length) : 'a confirmar'; }, function(p){ return maxR && nRede(p) === maxR; }]
+    ];
+    if(hosp) linhas.push(['Atende ' + M.esc(hosp), function(p){ var a = M.redeTem(p.rede, hosp); return a && a.length ? 'Sim' : 'Não'; }, function(p){ var a = M.redeTem(p.rede, hosp); return !!(a && a.length); }]);
+    if(window.RegrasOps) linhas.push(['Quem pode entrar', function(p){ var o = RegrasOps.REGRAS[p.opLabel], t = o && o.dependentes; return t ? M.esc(String(t).split(/[.;]/)[0]) : 'Consultar'; }, function(){ return false; }]);
+    var cab = '<tr><th></th>' + ps.map(function(p){ return '<td>' + M.logoHtml(p.opId, 32, p.opLabel) + '<br><span class="hint">' + M.esc(p.opLabel) + '</span><br><b>' + M.esc(p.subLabel) + '</b></td>'; }).join('') + '</tr>';
+    $('cmp-corpo').innerHTML = '<table class="cmp-tab">' + cab + linhas.map(function(l){
+      return '<tr><th>' + l[0] + '</th>' + ps.map(function(p){ return '<td' + (ps.length > 1 && l[2](p) ? ' class="melhor"' : '') + '>' + l[1](p) + '</td>'; }).join('') + '</tr>';
+    }).join('') + '</table>';
+  }
+
+  Extras.iniciar({ estado:function(){ return S; }, ultimo:function(){ return ultimo; }, render:render, abrirModal:abrirModal, fecharModal:fecharModal, evento:evento });
+  // botão "Cotar agora" fixo no celular: aparece quando o formulário sai da tela e ainda não há cotação
+  (function(){
+    var bt = $('cotar-fixo'), form = document.querySelector('section.form'), visivel = true;
+    function atualiza(){ var temCot = ultimo && ultimo.idades && ultimo.idades.length; var barra = $('barra').style.display === 'block' || getComputedStyle($('barra')).display !== 'none'; bt.classList.toggle('on', !visivel && !temCot && !barra); }
+    if('IntersectionObserver' in window) new IntersectionObserver(function(e){ visivel = e[0].isIntersecting; atualiza(); }).observe(form);
+    bt.addEventListener('click', function(){ form.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block:'start' }); setTimeout(function(){ $('idades').focus(); }, 400); evento('clicou_cotar_fixo'); });
+    $('idades').addEventListener('input', function(){ setTimeout(atualiza, 50); });
+    $('sobre-zap').href = M.waLink('Olá, Rhuann! Vi seu cotador e quero ajuda com um plano de saúde.');
+  })();
 
   restaurar(); render();
 })();

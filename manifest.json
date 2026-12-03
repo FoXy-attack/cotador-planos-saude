@@ -1,0 +1,9 @@
+{
+  "name": "Cotador de Planos de Saúde · Rhuann Carvalho",
+  "short_name": "Cotador Rhuann",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#F5F8F6",
+  "theme_color": "#12302C",
+  "icons": [{ "src": "icone.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }]
+}

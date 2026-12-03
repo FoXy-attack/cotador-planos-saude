@@ -5,31 +5,36 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>Painel do Corretor · Rhuann Carvalho</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Schibsted+Grotesk:wght@600;700;800&display=swap" rel="stylesheet">
 <style>
   :root{
-    --accent:#2E9BE6; --accent-dark:#1573B8; --accent-bg:#E6F4FF; --green:#12A876; --green-bg:#E7F7F0;
-    --warn:#B25E00; --warn-bg:#FFF4E0; --red:#B9432F; --red-bg:#FFF1EE;
-    --text:#0F1B2D; --text2:#4A5A6E; --muted:#6B7A8E; --border:#E1E9F1; --surface:#FFFFFF; --bg:#F3F8FC;
+    --accent:#0A8A64; --accent-dark:#087454; --accent-bg:#EEF7F2; --green:#0A7350; --green-bg:#E2F4EA;
+    --warn:#8A4B00; --warn-bg:#FFF1D6; --red:#9B2C1F; --red-bg:#FDEDEA;
+    --text:#12302C; --text2:#45605A; --muted:#6A817B; --border:#D5E2DC; --surface:#FFFFFF; --bg:#F5F8F6;
   }
   *{box-sizing:border-box}
-  body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.45}
-  header{background:linear-gradient(100deg,#1573B8 0%,#2E9BE6 55%,#1EC29B 100%);color:#fff;padding:14px 24px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;position:sticky;top:0;z-index:5;box-shadow:0 4px 18px rgba(21,115,184,.25)}
+  h1,h2,h3,.hero h1{font-family:"Schibsted Grotesk",ui-sans-serif,system-ui,sans-serif;letter-spacing:-.01em}
+  :focus-visible{outline:3px solid #2F7DF6;outline-offset:2px}
+
+  body{margin:0;font-family:"Atkinson Hyperlegible",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.45}
+  header{background:#12302C;color:#fff;padding:14px 24px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;position:sticky;top:0;z-index:5;box-shadow:0 4px 18px rgba(21,115,184,.25)}
   header h1{margin:0;font-size:21px;color:#fff;letter-spacing:-.2px}
-  header .sub{font-size:13px;color:#E6F4FF}
+  header .sub{font-size:13px;color:#DCEFE6}
   header .btn.sec{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.6);color:#fff}
   .logos{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
   .logos img,.logos span{box-shadow:0 1px 3px rgba(0,0,0,.08)}
   .layout{max-width:1360px;margin:0 auto;padding:20px 24px 60px;display:flex;gap:20px;align-items:flex-start;flex-wrap:wrap}
   .main{flex:999 1 620px;min-width:0;display:flex;flex-direction:column;gap:16px}
   .side{flex:1 1 340px;max-width:440px;position:sticky;top:72px;display:flex;flex-direction:column;gap:12px;max-height:calc(100vh - 90px);overflow:auto}
-  .card{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:18px 20px;box-shadow:0 2px 10px rgba(20,60,100,.05)}
+  .card{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:18px 20px;box-shadow:0 2px 10px rgba(18,48,44,.05)}
   .card h2{margin:0 0 12px;font-size:16px}
   .row{display:flex;gap:12px;flex-wrap:wrap;align-items:flex-end}
   label.f{display:flex;flex-direction:column;gap:5px;font-size:12px;font-weight:600;color:var(--text2);flex:1 1 180px}
-  input,select,textarea{font:inherit;font-size:14px;color:var(--text);border:1px solid #C5D4E1;border-radius:8px;padding:10px 12px;background:#fff;min-height:44px}
+  input,select,textarea{font:inherit;font-size:14px;color:var(--text);border:1px solid #C2D4CC;border-radius:8px;padding:10px 12px;background:#fff;min-height:44px}
   textarea{resize:vertical;min-height:44px}
   input:focus,select:focus,textarea:focus{outline:2px solid var(--accent);outline-offset:0;border-color:var(--accent)}
-  .seg{display:inline-flex;border:1px solid #C5D4E1;border-radius:10px;overflow:hidden}
+  .seg{display:inline-flex;border:1px solid #C2D4CC;border-radius:10px;overflow:hidden}
   .seg button{border:0;background:#fff;padding:0 16px;min-height:44px;font:inherit;font-size:14px;font-weight:600;color:var(--text);cursor:pointer}
   .seg button[aria-pressed="true"]{background:var(--accent);color:#fff}
   .btn{border:1px solid var(--accent);background:var(--accent);color:#fff;border-radius:8px;padding:0 16px;min-height:44px;font:inherit;font-size:14px;font-weight:600;cursor:pointer}
@@ -42,8 +47,8 @@
   .hint{font-size:12px;color:var(--muted);margin-top:6px}
   .summary{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}
   .summary b{font-size:17px}
-  .op{background:var(--surface);border:1px solid var(--border);border-radius:14px;overflow:hidden;box-shadow:0 2px 10px rgba(20,60,100,.05);transition:box-shadow .15s}
-  .op:hover{box-shadow:0 6px 20px rgba(20,60,100,.10)}
+  .op{background:var(--surface);border:1px solid var(--border);border-radius:14px;overflow:hidden;box-shadow:0 2px 10px rgba(18,48,44,.05);transition:box-shadow .15s}
+  .op:hover{box-shadow:0 6px 20px rgba(18,48,44,.10)}
   .op-head{width:100%;background:#fff;border:0;padding:14px 16px;display:flex;align-items:center;gap:14px;text-align:left;cursor:pointer;font:inherit;color:var(--text)}
   .op-head img,.op-head .ini{width:44px;height:44px;border-radius:10px;object-fit:contain;flex:none;background:#fff;border:1px solid var(--border)}
   .op-head .ini{display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;border:0}
@@ -52,21 +57,24 @@
   .op-head .t span{font-size:13px;color:var(--text2)}
   .op-head .act{font-size:13px;font-weight:700;color:var(--accent-dark)}
   .plans{border-top:1px solid var(--border);padding:4px 16px 10px}
-  .plan{display:flex;align-items:center;gap:14px;padding:12px 0;border-bottom:1px solid #EEF3F7;flex-wrap:wrap}
+  .plan{display:flex;align-items:center;gap:14px;padding:12px 0;border-bottom:1px solid #EEF4F1;flex-wrap:wrap}
   .plan:last-child{border-bottom:0}
   .plan .info{flex:1 1 240px;display:flex;flex-direction:column;gap:3px}
   .plan .info b{font-size:15px}
+  .aviso-tab{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:12px 18px}
+  .aviso-tab.velha{background:var(--warn-bg);border-color:#F0CF8E}
+  .aviso-tab.velha #tab-tit{color:var(--warn)}
   .tags{display:flex;gap:6px;flex-wrap:wrap}
-  .tag{font-size:11px;font-weight:600;border-radius:6px;padding:2px 8px;background:#EEF3F7;color:var(--text2)}
+  .tag{font-size:11px;font-weight:600;border-radius:6px;padding:2px 8px;background:#EEF4F1;color:var(--text2)}
   .tag.ok{background:var(--green-bg);color:#0B7A55}
   .tag.warn{background:var(--warn-bg);color:var(--warn)}
   .price{text-align:right;min-width:130px}
   .price b{font-size:17px;display:block}
   .price span{font-size:11px;color:var(--muted)}
-  .rede{background:#F8FBFD;border-radius:8px;padding:10px 12px;font-size:12px;color:var(--text2);flex-basis:100%;columns:2 220px;column-gap:20px}
+  .rede{background:#F5F8F6;border-radius:8px;padding:10px 12px;font-size:12px;color:var(--text2);flex-basis:100%;columns:2 220px;column-gap:20px}
   .rede div{break-inside:avoid;padding:1px 0}
   .linkbtn{background:none;border:0;color:var(--accent-dark);font:inherit;font-size:13px;font-weight:600;cursor:pointer;padding:6px 0;min-height:32px;text-align:left}
-  .fora{background:#F8FBFD;border:1px dashed #C5D4E1;border-radius:12px;padding:14px 16px;font-size:13px;color:var(--text2)}
+  .fora{background:#F5F8F6;border:1px dashed #C2D4CC;border-radius:12px;padding:14px 16px;font-size:13px;color:var(--text2)}
   .fora b{color:var(--text)}
   .sel{border:1px solid var(--border);border-radius:10px;padding:10px 12px;display:flex;flex-direction:column;gap:6px}
   .sel .top{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}
@@ -74,7 +82,7 @@
   .sel ul{margin:0;padding-left:18px;font-size:12.5px}
   .sel li.alert{color:var(--warn)}
   .x{width:36px;height:36px;border:1px solid var(--border);border-radius:8px;background:#fff;color:var(--red);font-size:18px;cursor:pointer;flex:none}
-  .empty{border:1px dashed #C5D4E1;border-radius:10px;padding:16px;text-align:center;font-size:13px;color:var(--muted)}
+  .empty{border:1px dashed #C2D4CC;border-radius:10px;padding:16px;text-align:center;font-size:13px;color:var(--muted)}
   details.card summary{cursor:pointer;font-weight:700;font-size:16px;list-style:none;min-height:28px}
   details.card summary::after{content:" +";color:var(--accent-dark)}
   details.card[open] summary::after{content:" −"}
@@ -93,6 +101,10 @@
 
 <div class="layout">
 <div class="main">
+  <div class="card aviso-tab" id="aviso-tab" role="status">
+    <div><b id="tab-tit">Tabelas de preço</b><div class="hint" id="tab-txt" style="margin-top:2px"></div></div>
+    <button class="btn small sec" type="button" id="tab-ok">Conferi as tabelas hoje</button>
+  </div>
 
   <section class="card" aria-labelledby="t-cot">
     <h2 id="t-cot">Cotação rápida</h2>
@@ -191,6 +203,22 @@
 (function(){
   'use strict';
   var M = Motor, $ = function(id){ return document.getElementById(id); };
+  // lembrete de conferir as tabelas (reajustes e mudanças de rede) — fica salvo só neste navegador
+  (function(){
+    var CHAVE = 'painel_tabelas_conferidas', DIAS = 30;
+    function mostrar(){
+      var d = null; try{ d = localStorage.getItem(CHAVE); }catch(e){}
+      var dias = d ? Math.floor((Date.now() - new Date(d + 'T12:00:00').getTime()) / 864e5) : null;
+      var velha = dias === null || dias >= DIAS;
+      $('aviso-tab').classList.toggle('velha', velha);
+      $('tab-tit').textContent = velha ? 'Hora de conferir as tabelas de preço' : 'Tabelas de preço em dia';
+      $('tab-txt').textContent = d ? 'Última conferência em ' + d.split('-').reverse().join('/') + (dias === 0 ? ' (hoje).' : ' (há ' + dias + (dias === 1 ? ' dia).' : ' dias).')) +
+        (velha ? ' Veja no Helper se alguma operadora teve reajuste ou mudou a rede e me peça para atualizar o cotador.' : ' O próximo lembrete aparece em ' + (DIAS - dias) + ' dias.')
+        : 'Ainda não há conferência registrada. Veja no Helper se alguma operadora teve reajuste ou mudou a rede e depois clique no botão.';
+    }
+    $('tab-ok').addEventListener('click', function(){ try{ localStorage.setItem(CHAVE, new Date().toLocaleDateString('sv-SE')); }catch(e){} mostrar(); });
+    mostrar();
+  })();
   var S = { mode:'pme', ct:'ltda', aberta:null, redeAberta:null, sel:[] };
   var ultimo = null;
 
@@ -288,9 +316,9 @@
           return '<div class="plan"><div class="info"><b>'+M.esc(pl.subLabel)+'</b><div class="tags">'+tags+'</div>'+
             '<span class="hint" style="margin:0">'+M.esc(detalhe)+'</span>'+
             (pl.rede ? '<button class="linkbtn" data-rede="'+pl.key+'" aria-expanded="'+redeAberta+'">'+(redeAberta?'Esconder rede':'Ver rede hospitalar')+'</button>' : '')+
-            '</div><div class="price"><b>'+M.fmt(pl.total)+'</b><span>por mês · '+M.fmt(pl.porVida)+' por vida</span></div>'+
+            '</div><div class="price"><b>'+M.fmt(pl.total)+'</b><span>por mês</span><span style="display:block;font-size:12px;color:#6A817B">'+M.porFaixa(pl, '<br>')+'</span></div>'+
             '<button class="btn '+(on?'sec':'')+'" data-add="'+pl.key+'" style="min-width:122px" '+(!on && S.sel.length>=M.MAX_PLANOS?'disabled':'')+'>'+(on?'Adicionado ✓':'Adicionar')+'</button>'+
-            (redeAberta ? '<div class="rede">'+pl.rede.map(function(h){ return '<div>'+M.esc(h.name)+(h.siglas?' <span style="color:#8494A8">('+M.esc(h.siglas)+')</span>':'')+'</div>'; }).join('')+'</div>' : '')+
+            (redeAberta ? '<div class="rede">'+pl.rede.map(function(h){ return '<div>'+M.esc(h.name)+(h.siglas?' <span style="color:#6A817B">('+M.esc(h.siglas)+')</span>':'')+'</div>'; }).join('')+'</div>' : '')+
             '</div>';
         }).join('') + '</div>';
       }

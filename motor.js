@@ -277,11 +277,17 @@
   }
 
   // Resumo "mastigado" em linguagem simples, gerado só a partir dos dados cadastrados.
+  // valor de cada pessoa pela faixa de idade (cada vida tem o seu preço; não é média)
+  function porFaixa(plano, sep) {
+    return plano.linhas.map(function (l) {
+      return l.faixa + ' anos: ' + fmt(l.unit) + (l.vidas > 1 ? ' cada (' + l.vidas + ' pessoas)' : '');
+    }).join(sep || '; ');
+  }
   function resumo(plano, atual, hospitaisCliente) {
     var c = comparar(plano, atual, hospitaisCliente);
     var pontos = [];
     var alertas = [];
-    pontos.push('Mensalidade de ' + fmt(plano.total) + (plano.linhas.length ? ' (média de ' + fmt(plano.porVida) + ' por pessoa)' : '') + '.');
+    pontos.push('Mensalidade de ' + fmt(plano.total) + (plano.linhas.length ? ' (' + porFaixa(plano) + ')' : '') + '.');
     if (c.economia !== null) {
       if (c.economia > 0.5) pontos.push('Economia de ' + fmt(c.economia) + ' por mês em relação ao plano atual (' + fmt(c.economia * 12) + ' por ano).');
       else if (c.economia < -0.5) alertas.push('Custa ' + fmt(-c.economia) + ' a mais por mês que o plano atual.');
@@ -336,7 +342,7 @@
     CORRETOR: CORRETOR, TABELAS_REGIAO: TABELAS_REGIAO, MAX_PLANOS: MAX_PLANOS,
     fmt: fmt, norm: norm, esc: esc, parseAges: parseAges, countsFromAges: countsFromAges, sum: sum,
     ageToBand: ageToBand, elegibilidade: elegibilidade, cotar: cotar, acharPlano: acharPlano,
-    catalogoPlanos: catalogoPlanos, planoAtualInfo: planoAtualInfo, comparar: comparar, resumo: resumo,
+    catalogoPlanos: catalogoPlanos, planoAtualInfo: planoAtualInfo, comparar: comparar, resumo: resumo, porFaixa: porFaixa,
     copartLabel: copartLabel, rede: rede, redeTem: redeTem, encodePayload: encodePayload,
     decodePayload: decodePayload, waLink: waLink, opById: opById, logoHtml: logoHtml, corMarca: corMarca
   };

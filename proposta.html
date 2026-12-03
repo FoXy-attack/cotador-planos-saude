@@ -6,26 +6,31 @@
 <meta name="robots" content="noindex, nofollow">
 <title>Sua proposta de plano de saúde · Rhuann Carvalho</title>
 <script src="qrcode.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Schibsted+Grotesk:wght@600;700;800&display=swap" rel="stylesheet">
 <style>
   :root{
-    --accent:#2E9BE6; --accent-dark:#1573B8; --accent-bg:#E6F4FF; --green:#0B7A55; --green-bg:#E7F7F0;
-    --warn:#9A5200; --warn-bg:#FFF4E0; --text:#0F1B2D; --text2:#4A5A6E; --muted:#6B7A8E; --border:#E1E9F1; --bg:#F3F8FC;
+    --accent:#0A8A64; --accent-dark:#087454; --accent-bg:#EEF7F2; --green:#0A7350; --green-bg:#E2F4EA;
+    --warn:#8A4B00; --warn-bg:#FFF1D6; --text:#12302C; --text2:#45605A; --muted:#6A817B; --border:#D5E2DC; --bg:#F5F8F6;
   }
   *{box-sizing:border-box}
-  body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.5}
+  h1,h2,h3,.hero h1{font-family:"Schibsted Grotesk",ui-sans-serif,system-ui,sans-serif;letter-spacing:-.01em}
+  :focus-visible{outline:3px solid #2F7DF6;outline-offset:2px}
+
+  body{margin:0;font-family:"Atkinson Hyperlegible",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.5}
   .wrap{max-width:1080px;margin:0 auto;padding:24px 20px 60px;display:flex;flex-direction:column;gap:18px}
   .card{background:#fff;border:1px solid var(--border);border-radius:16px;padding:20px 22px}
   h1{margin:0;font-size:26px;color:var(--accent-dark)}
   h2{margin:0 0 12px;font-size:19px}
   .muted{color:var(--muted);font-size:13px}
-  .hero{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:flex-start;background:linear-gradient(110deg,#1573B8 0%,#2E9BE6 55%,#1EC29B 100%);color:#fff;border:0;box-shadow:0 8px 28px rgba(21,115,184,.28)}
+  .hero{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:flex-start;background:#12302C;color:#fff;border:0;box-shadow:0 8px 28px rgba(21,115,184,.28)}
   .hero h1{color:#fff;font-size:30px}
-  .hero .muted,.hero .sub{color:#E6F4FF}
+  .hero .muted,.hero .sub{color:#DCEFE6}
   .hero .chip{background:rgba(255,255,255,.18);color:#fff}
-  .hero .btn.sec{background:#fff;color:#1573B8;border-color:#fff}
-  .hero .btn{background:#0F5E99;border-color:#0F5E99}
-  .card{box-shadow:0 2px 12px rgba(20,60,100,.06)}
-  .plan{box-shadow:0 2px 10px rgba(20,60,100,.05);border-top-width:4px}
+  .hero .btn.sec{background:#fff;color:#12302C;border-color:#fff}
+  .hero .btn{background:#0A8A64;border-color:#0A8A64}
+  .card{box-shadow:0 2px 12px rgba(18,48,44,.06)}
+  .plan{box-shadow:0 2px 10px rgba(18,48,44,.05);border-top-width:4px}
   .plan .head{display:flex;gap:12px;align-items:center}
   thead th .th{display:flex;gap:10px;align-items:center}
   .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
@@ -33,7 +38,7 @@
   .tablebox{overflow-x:auto}
   table{border-collapse:collapse;width:100%;min-width:560px;font-size:14px}
   th,td{border-bottom:1px solid var(--border);padding:10px 12px;text-align:left;vertical-align:top}
-  thead th{background:#F8FBFD;font-size:13px}
+  thead th{background:#F5F8F6;font-size:13px}
   tbody th{font-weight:600;color:var(--text2);width:190px}
   td.ok{color:var(--green);font-weight:600}
   td.no{color:var(--warn);font-weight:600}
@@ -52,13 +57,13 @@
   .rede div{break-inside:avoid}
   .chat{display:flex;flex-direction:column;gap:10px;max-height:460px;overflow:auto;padding:4px 2px}
   .msg{max-width:88%;padding:10px 14px;border-radius:14px;font-size:15px;white-space:pre-line}
-  .msg.bot{background:#F1F6FA;align-self:flex-start;border-top-left-radius:4px}
+  .msg.bot{background:#EEF7F2;align-self:flex-start;border-top-left-radius:4px}
   .msg.user{background:var(--accent);color:#fff;align-self:flex-end;border-top-right-radius:4px}
   .msg .ouvir{margin-top:6px}
   .sug{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
-  .sug button{border:1px solid #C5D4E1;background:#fff;border-radius:999px;padding:0 14px;min-height:40px;font:inherit;font-size:14px;cursor:pointer;color:var(--text)}
+  .sug button{border:1px solid #C2D4CC;background:#fff;border-radius:999px;padding:0 14px;min-height:40px;font:inherit;font-size:14px;cursor:pointer;color:var(--text)}
   .ask{display:flex;gap:8px;flex-wrap:wrap}
-  .ask input{flex:1 1 240px;font:inherit;font-size:15px;border:1px solid #C5D4E1;border-radius:10px;padding:0 14px;min-height:46px}
+  .ask input{flex:1 1 240px;font:inherit;font-size:15px;border:1px solid #C2D4CC;border-radius:10px;padding:0 14px;min-height:46px}
   .ask input:focus{outline:2px solid var(--accent);border-color:var(--accent)}
   .toggle{display:flex;align-items:center;gap:8px;font-size:14px;margin-top:10px}
   .toggle input{width:20px;height:20px}
@@ -66,12 +71,12 @@
   .qr svg{width:150px;height:150px;background:#fff;padding:6px;border:1px solid var(--border);border-radius:10px}
   .erro{background:#FFF1EE;color:#8A2B1E;border-radius:12px;padding:16px}
   footer{font-size:12px;color:var(--muted)}
-  .lig{position:fixed;inset:0;z-index:50;background:linear-gradient(160deg,#0F3C66 0%,#1573B8 50%,#14907A 100%);display:flex;align-items:center;justify-content:center;padding:20px;color:#fff}
+  .lig{position:fixed;inset:0;z-index:50;background:linear-gradient(160deg,#12302C 0%,#1D4A44 60%,#0A8A64 100%);display:flex;align-items:center;justify-content:center;padding:20px;color:#fff}
   .lig[hidden]{display:none}
   .lig-box{width:100%;max-width:440px;display:flex;flex-direction:column;align-items:center;gap:16px;text-align:center}
   .lig-top{font-size:13px;opacity:.85}
   .lig-av{width:132px;height:132px;border-radius:50%;background:rgba(255,255,255,.16);display:flex;align-items:center;justify-content:center;position:relative;margin:10px 0}
-  .lig-av span{width:96px;height:96px;border-radius:50%;background:#fff;color:#1573B8;font-weight:800;font-size:34px;display:flex;align-items:center;justify-content:center}
+  .lig-av span{width:96px;height:96px;border-radius:50%;background:#fff;color:#12302C;font-weight:800;font-size:34px;display:flex;align-items:center;justify-content:center}
   .lig-av::before,.lig-av::after{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid rgba(255,255,255,.55);opacity:0}
   .lig[data-estado="ouvindo"] .lig-av::before{animation:onda 1.6s ease-out infinite}
   .lig[data-estado="falando"] .lig-av::before,.lig[data-estado="falando"] .lig-av::after{animation:onda 1s ease-out infinite}
@@ -84,12 +89,13 @@
   .lig-fala small{display:block;font-size:11px;opacity:.75;text-transform:none}
   .lig-fala div{font-size:15px;line-height:1.45}
   .lig-fala.ia{background:rgba(255,255,255,.2)}
-  .lig-falar{background:#fff;color:#1573B8;border-color:#fff;min-width:220px}
+  .lig-falar{background:#fff;color:#12302C;border-color:#fff;min-width:220px}
   .lig-fim{background:#D93B30;color:#fff;border:0;border-radius:999px;min-height:56px;padding:0 28px;font:inherit;font-size:16px;font-weight:700;cursor:pointer}
   .lig-nota{font-size:11px;opacity:.75}
   @media (prefers-reduced-motion:reduce){.lig *{animation:none !important}}
+  @page{size:A4;margin:14mm 12mm}
   @media print{
-    body{background:#fff}
+    body{background:#fff;-webkit-print-color-adjust:exact;print-color-adjust:exact}
     .noprint{display:none !important}
     .card{border:0;padding:0 0 12px;break-inside:avoid}
     .plan{break-inside:avoid}
@@ -121,6 +127,7 @@
 <script src="motor.js"></script>
 <script src="conhecimento.js"></script>
 <script src="ia.js"></script>
+<script src="regras.js"></script>
 <script src="assistente.js"></script>
 <script>
 (function(){
@@ -157,7 +164,7 @@
     function linha(rot, f, fa){ return '<tr><th scope="row">'+rot+'</th>'+(temAtual ? '<td>'+(fa||'—')+'</td>' : '')+planos.map(f).join('')+'</tr>'; }
     var rows = '';
     rows += linha('Mensalidade', function(p){ return '<td><b>'+M.fmt(p.total)+'</b></td>'; }, atual && atual.valor ? M.fmt(atual.valor) : '');
-    rows += linha('Média por pessoa', function(p){ return '<td>'+M.fmt(p.porVida)+'</td>'; }, atual && atual.valor ? M.fmt(atual.valor / vidas) : '');
+    rows += linha('Valor de cada pessoa', function(p){ return '<td>'+M.porFaixa(p, '<br>')+'</td>'; }, '');
     if(atual && atual.valor) rows += linha('Diferença por mês', function(p){ var d = atual.valor - p.total; return '<td class="'+(d>=0?'ok':'no')+'">'+(d>=0?'Economiza ':'Custa a mais ')+M.fmt(Math.abs(d))+'</td>'; }, '');
     rows += linha('Acomodação', function(p){ return '<td>'+p.acomodacao+'</td>'; }, atual && atual.acomodacao);
     rows += linha('Coparticipação', function(p){ return '<td>'+M.copartLabel(p.copart)+'</td>'; }, atual && atual.copart ? M.copartLabel(atual.copart) : '');
@@ -188,12 +195,12 @@
       '<h1>'+(P.c ? 'Olá, '+M.esc(P.c)+'!' : 'Sua proposta')+'</h1>'+
       '<div class="sub" style="font-size:15px;margin-top:4px">'+M.esc(modalidade)+' · '+vidas+(vidas===1?' pessoa':' pessoas')+' · '+planos.length+(planos.length===1?' opção escolhida':' opções escolhidas')+' para você</div>'+
       '<div class="chips">'+faixasChips()+'</div></div>'+
-      '<div class="noprint" style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn sec" id="b-pdf">Salvar em PDF</button>'+
+      '<div class="noprint" style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn sec" id="b-pdf">Baixar em PDF</button>'+
       '<a class="btn" href="'+M.waLink('Olá, Rhuann! Vi minha proposta de plano de saúde e quero conversar.')+'" target="_blank" rel="noopener">Falar com o Rhuann</a></div></div>'+
     '<div class="card"><h2>Comparativo lado a lado</h2>'+tabela()+'</div>'+
     '<div class="card"><h2>Cada opção, em resumo</h2><div class="plans">'+cards()+'</div></div>'+
     '<div class="card noprint" id="assistente"><div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap"><h2 style="margin:0">Tire suas dúvidas</h2>'+
-      '<button class="btn" id="b-ligar" type="button" style="background:#12A876;border-color:#12A876">📞 Ligar para o assistente</button></div>'+
+      '<button class="btn" id="b-ligar" type="button" style="background:#0A8A64;border-color:#0A8A64">📞 Ligar para o assistente</button></div>'+
       '<div class="muted">Pergunte por texto ou pelo microfone. As respostas são geradas por inteligência artificial a partir desta proposta e das regras da ANS; para decidir, confirme com o Rhuann.</div>'+
       '<div class="sug" id="sug"></div>'+
       '<div class="chat" id="chat" aria-live="polite"></div>'+
@@ -230,7 +237,7 @@
     planos.forEach(function(p, i){
       var r = resumos[i];
       l.push('');
-      l.push('PLANO ' + (i+1) + ': ' + p.nome + ' | mensalidade total ' + M.fmt(p.total) + ' | média por pessoa ' + M.fmt(p.porVida) +
+      l.push('PLANO ' + (i+1) + ': ' + p.nome + ' | mensalidade total ' + M.fmt(p.total) + ' | valor de cada pessoa: ' + M.porFaixa(p) +
         ' | ' + p.acomodacao + ' | ' + M.copartLabel(p.copart) + ' | por faixa: ' + p.linhas.map(function(x){ return x.vidas + ' de ' + x.faixa + ' anos a ' + M.fmt(x.unit); }).join(', '));
       l.push('Resumo: ' + r.pontos.concat(r.alertas).join(' '));
       l.push('Rede (' + (p.rede ? p.rede.length : 0) + '): ' + (p.rede ? p.rede.map(function(h){ return h.name + (h.siglas ? ' [' + h.siglas + ']' : ''); }).join('; ') : 'não cadastrada, confirmar com o corretor'));
@@ -419,7 +426,7 @@
 
   // Busca a resposta: IA primeiro; sem IA, respostas prontas. Devolve {texto, zap}.
   function obterResposta(texto, aoEscrever, ligacao){
-    return IA.perguntar(texto, historico, contextoProposta(), aoEscrever, ligacao).then(function(r){
+    return IA.perguntar(texto, historico, Assistente.contextoComRegras({ planos:planos, todos:planos, foco:true }, texto, contextoProposta()), aoEscrever, ligacao).then(function(r){
       if(r){ historico.push({ role:'user', content:texto }, { role:'assistant', content:r }); return { texto:r, zap:false }; }
       var l = null;
       try{ l = Assistente.responder({ planos:planos, todos:planos, modo:P.m, hosp:hosp, atual:atual, foco:true, proposta:true }, texto); }catch(e){ l = responder(texto); }
@@ -488,11 +495,12 @@
     if(!naLigacao) return;
     estadoLigacao('ouvindo');
     var inicio = Date.now();
-    IA.ouvirUmaVez().then(function(texto){
+    lgVoce.textContent = '';
+    IA.ouvirUmaVez(function(parcial){ lgVoce.textContent = parcial; }).then(function(texto){
       if(!naLigacao) return;
       if(!texto){
         // microfone recusado ou sem gesto: passa para "toque para falar"
-        if(Date.now() - inicio < 700){ estadoLigacao('pausa'); return; }
+        if(Date.now() - inicio < 1500){ estadoLigacao('pausa'); return; }
         silencios++;
         if(silencios === 3){
           estadoLigacao('falando');
@@ -545,12 +553,14 @@
   function ajustarMic(){ var ok = IA.temMicrofone(); mic.style.display = ok ? '' : 'none'; document.getElementById('b-ligar').style.display = ok ? '' : 'none'; }
   ajustarMic(); IA.iniciar().then(ajustarMic);
   mic.onclick = function(){
-    if(pararMic){ pararMic(); pararMic = null; return; }
-    pararMic = IA.ouvir(function(texto){ autoVoz.checked = true; perguntar(texto); }, function(estado){
-      if(estado === 'ouvindo'){ mic.textContent = '⏹ Parar'; }
-      else { mic.textContent = '🎤 Falar'; pararMic = null; }
+    if(pararMic){ pararMic(); return; }
+    IA.pararFala();
+    var campo = document.getElementById('perg'); campo.value = '';
+    pararMic = IA.ouvir(function(texto){ campo.value = ''; autoVoz.checked = true; perguntar(texto); }, function(estado){
+      if(estado === 'ouvindo'){ mic.textContent = '⏹ Enviar'; campo.placeholder = 'Ouvindo… fale à vontade e toque em Enviar quando terminar'; }
+      else { mic.textContent = '🎤 Falar'; pararMic = null; campo.placeholder = 'Ex.: O Hospital São Camilo atende?'; }
       if(estado === 'erro') addMsg('Não consegui usar o microfone. Verifique a permissão ou digite sua pergunta.', 'bot');
-    });
+    }, function(parcial){ campo.value = parcial; });
   };
   if('speechSynthesis' in window) speechSynthesis.getVoices();
   // Leva para o WhatsApp do corretor o resumo das dúvidas que o cliente fez ao assistente.

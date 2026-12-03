@@ -101,63 +101,131 @@
   }
   function temVoz() { return !!cap.tts || ('speechSynthesis' in global); }
 
-  /* ---------- microfone ---------- */
+  /* ---------- microfone ----------
+     Escuta até a pessoa terminar de falar: só encerra depois de alguns segundos de silêncio,
+     quando a pessoa toca em parar, ou no limite de 60 segundos. Mostra o texto enquanto ela fala.
+     Usa o reconhecimento de voz do navegador; se ele não puder usar o microfone (ex.: dentro do Claude),
+     usa o ditado do Claude. */
+  var SRClasse = global.SpeechRecognition || global.webkitSpeechRecognition;
+  var ANDROID = /Android/i.test(global.navigator ? navigator.userAgent : '');
+  var webSRBloqueado = false;
+
   function temMicrofone() {
-    return !!cap.dictation || !!(global.SpeechRecognition || global.webkitSpeechRecognition);
-  }
-  // Chamar direto do clique. aoFinal(texto), aoEstado('ouvindo'|'parado'|'erro')
-  function ouvir(aoFinal, aoEstado) {
-    if (cap.dictation) {
-      var d = cap.dictation, partesBotao = [];
-      ligarDitado(d);
-      ditado.aoParcial = function () {};
-      ditado.aoFinal = function (e) { if (e && e.text) partesBotao.push(e.text); };
-      ditado.aoEstado = function (e) {
-        if (e.state === 'listening') aoEstado('ouvindo');
-        else if (e.state === 'idle') { aoEstado('parado'); if (partesBotao.length) { var t = partesBotao.join(' '); partesBotao = []; aoFinal(t); } }
-      };
-      d.start().catch(function () { aoEstado('erro'); });
-      return function () { d.stop().catch(function () {}); };
-    }
-    var SR = global.SpeechRecognition || global.webkitSpeechRecognition;
-    if (!SR) { aoEstado('erro'); return function () {}; }
-    try {
-      var rec = new SR();
-      rec.lang = 'pt-BR'; rec.interimResults = false; rec.maxAlternatives = 1;
-      rec.onresult = function (ev) { aoFinal(ev.results[0][0].transcript); };
-      rec.onerror = function () { aoEstado('erro'); };
-      rec.onend = function () { aoEstado('parado'); };
-      rec.start(); aoEstado('ouvindo');
-      return function () { try { rec.stop(); } catch (e) {} };
-    } catch (e) { aoEstado('erro'); return function () {}; }
+    return !!cap.dictation || !!SRClasse;
   }
 
-  function ouvirUmaVez() {
-    return new Promise(function (fim) {
-      var acabou = false;
-      function terminar(t) { if (!acabou) { acabou = true; fim(t ? String(t).trim() : null); } }
-      if (cap.dictation) {
-        var d = cap.dictation, partes = [], tmr = null, limite = null;
-        ligarDitado(d);
-        function parar() { clearTimeout(tmr); clearTimeout(limite); d.stop().catch(function () {}); }
-        ditado.aoParcial = function () { clearTimeout(tmr); tmr = setTimeout(parar, 1800); };
-        ditado.aoFinal = function (e) { if (e && e.text) partes.push(e.text); clearTimeout(tmr); tmr = setTimeout(parar, 1200); };
-        ditado.aoEstado = function (e) { if (e.state === 'idle') { clearTimeout(tmr); clearTimeout(limite); terminar(partes.join(' ')); } };
-        limite = setTimeout(parar, 12000);
-        d.start().catch(function () { terminar(null); });
-        return;
+  // op: { silencio ms, espera ms (sem nada dito), limite ms, aoParcial(texto) }
+  // Devolve { promessa: Promise<{texto, erro}>, parar(): encerra e entrega o que já ouviu, cancelar(): encerra sem entregar }
+  function escutar(op) {
+    if (SRClasse && !webSRBloqueado) return escutarNavegador(op);
+    if (cap.dictation) return escutarDitado(op);
+    return { promessa: Promise.resolve({ texto: null, erro: 'sem-microfone' }), parar: function () {}, cancelar: function () {} };
+  }
+
+  function escutarNavegador(op) {
+    var finais = '', parcial = '', acabou = false, parando = false, cancelado = false, falou = false;
+    var tSil = null, tLim = null, rec = null, reinicios = 0, inicio = Date.now(), erro = null, fimFn;
+    var promessa = new Promise(function (f) { fimFn = f; });
+    function texto() { return (finais + ' ' + parcial).replace(/\s+/g, ' ').trim(); }
+    function concluir() {
+      if (acabou) return; acabou = true;
+      clearTimeout(tSil); clearTimeout(tLim);
+      try { rec && rec.abort(); } catch (e) {}
+      fimFn({ texto: cancelado ? null : (texto() || null), erro: erro });
+    }
+    function armarSilencio() {
+      clearTimeout(tSil);
+      tSil = setTimeout(function () { parando = true; concluir(); }, falou ? (op.silencio || 2500) : (op.espera || 9000));
+    }
+    function iniciarSessao() {
+      var base = finais;
+      rec = new SRClasse();
+      rec.lang = 'pt-BR'; rec.interimResults = true; rec.maxAlternatives = 1;
+      // No Android o modo contínuo repete frases; lá cada sessão pega uma frase e reinicia.
+      rec.continuous = !ANDROID;
+      rec.onresult = function (ev) {
+        var f = '', p = '';
+        for (var i = 0; i < ev.results.length; i++) {
+          var t = ev.results[i][0].transcript;
+          if (ev.results[i].isFinal) f += ' ' + t; else p += ' ' + t;
+        }
+        finais = (base + ' ' + f).replace(/\s+/g, ' ').trim();
+        parcial = p.trim();
+        if (texto()) { falou = true; if (op.aoParcial) op.aoParcial(texto()); }
+        armarSilencio();
+      };
+      rec.onerror = function (e) {
+        var c = e && e.error;
+        if (c === 'not-allowed' || c === 'service-not-allowed' || c === 'audio-capture') {
+          erro = 'microfone';
+          // permissão negada logo de cara: pode ser o navegador (ou o Claude) bloqueando; tenta o ditado
+          if (!falou && Date.now() - inicio < 1500 && cap.dictation) webSRBloqueado = true;
+          parando = true;
+        } else if (c === 'network') { erro = 'rede'; parando = true; }
+      };
+      rec.onend = function () {
+        if (acabou) return;
+        if (parcial) { finais = texto(); parcial = ''; }
+        if (parando || reinicios > 40) return concluir();
+        reinicios++;
+        try { iniciarSessao(); } catch (e) { concluir(); }
+      };
+      rec.start();
+    }
+    tLim = setTimeout(function () { parando = true; concluir(); }, op.limite || 60000);
+    try { iniciarSessao(); armarSilencio(); } catch (e) { erro = 'microfone'; concluir(); }
+    return {
+      promessa: promessa,
+      parar: function () { parando = true; if (parcial) { finais = texto(); parcial = ''; } concluir(); },
+      cancelar: function () { cancelado = true; parando = true; concluir(); }
+    };
+  }
+
+  function escutarDitado(op) {
+    var d = cap.dictation, partes = [], parcial = '', acabou = false, cancelado = false, falou = false, tSil = null, tLim = null, fimFn;
+    var promessa = new Promise(function (f) { fimFn = f; });
+    ligarDitado(d);
+    function texto() { return (partes.join(' ') + ' ' + parcial).replace(/\s+/g, ' ').trim(); }
+    function concluir() {
+      if (acabou) return; acabou = true;
+      clearTimeout(tSil); clearTimeout(tLim);
+      d.stop().catch(function () {});
+      fimFn({ texto: cancelado ? null : (texto() || null), erro: null });
+    }
+    function armar() { clearTimeout(tSil); tSil = setTimeout(concluir, falou ? (op.silencio || 2500) : (op.espera || 9000)); }
+    ditado.aoParcial = function (e) { parcial = (e && e.text) || ''; if (parcial) falou = true; if (op.aoParcial) op.aoParcial(texto()); armar(); };
+    ditado.aoFinal = function (e) { if (e && e.text) { partes.push(e.text); falou = true; } parcial = ''; if (op.aoParcial) op.aoParcial(texto()); armar(); };
+    ditado.aoEstado = function (e) { if (e.state === 'idle' && !acabou) concluir(); };
+    tLim = setTimeout(concluir, op.limite || 60000);
+    armar();
+    d.start().catch(function () { fimFn({ texto: null, erro: 'microfone' }); acabou = true; });
+    return { promessa: promessa, parar: concluir, cancelar: function () { cancelado = true; concluir(); } };
+  }
+
+  // Botão de microfone do chat. Chamar direto do clique.
+  // aoFinal(texto), aoEstado('ouvindo'|'parado'|'erro'), aoParcial(texto enquanto fala). Devolve a função de parar (envia o que ouviu).
+  function ouvir(aoFinal, aoEstado, aoParcial) {
+    var s = escutar({ silencio: 3000, espera: 10000, limite: 60000, aoParcial: aoParcial });
+    aoEstado('ouvindo');
+    s.promessa.then(function (r) {
+      if (r.erro === 'microfone' && !r.texto && webSRBloqueado && cap.dictation) {
+        // o navegador bloqueou o microfone: tenta de novo pelo ditado do Claude
+        return ouvir(aoFinal, aoEstado, aoParcial);
       }
-      var SR = global.SpeechRecognition || global.webkitSpeechRecognition;
-      if (!SR) return terminar(null);
-      try {
-        var rec = new SR(), texto = '';
-        rec.lang = 'pt-BR'; rec.interimResults = false; rec.continuous = false; rec.maxAlternatives = 1;
-        rec.onresult = function (ev) { texto = ev.results[0][0].transcript; };
-        rec.onerror = function () {};
-        rec.onend = function () { terminar(texto); };
-        rec.start();
-        ouvirUmaVez.parar = function () { try { rec.abort(); } catch (e) {} terminar(null); };
-      } catch (e) { terminar(null); }
+      aoEstado(r.erro && !r.texto ? 'erro' : 'parado');
+      if (r.texto) aoFinal(r.texto);
+    });
+    return s.parar;
+  }
+
+  // Modo ligação: ouve uma fala inteira e devolve o texto (ou null).
+  function ouvirUmaVez(aoParcial) {
+    var s = escutar({ silencio: 2200, espera: 9000, limite: 60000, aoParcial: aoParcial });
+    ouvirUmaVez.parar = s.cancelar;
+    ouvirUmaVez.enviar = s.parar;
+    return s.promessa.then(function (r) {
+      if (r.erro === 'microfone' && !r.texto && webSRBloqueado && cap.dictation) return ouvirUmaVez(aoParcial);
+      return r.texto ? String(r.texto).trim() : null;
     });
   }
 
