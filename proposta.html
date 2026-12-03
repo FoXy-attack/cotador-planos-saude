@@ -422,7 +422,7 @@
     return IA.perguntar(texto, historico, contextoProposta(), aoEscrever, ligacao).then(function(r){
       if(r){ historico.push({ role:'user', content:texto }, { role:'assistant', content:r }); return { texto:r, zap:false }; }
       var l = null;
-      try{ l = Assistente.responder({ planos:planos, todos:planos, modo:P.m, hosp:hosp, atual:atual }, texto); }catch(e){ l = responder(texto); }
+      try{ l = Assistente.responder({ planos:planos, todos:planos, modo:P.m, hosp:hosp, atual:atual, foco:true, proposta:true }, texto); }catch(e){ l = responder(texto); }
       historico.push({ role:'user', content:texto }, { role:'assistant', content:(l && (l.t || l)) || 'sem resposta' });
       if(l && l.zap) return { texto:l.t, zap:true };
       if(l) return { texto:l, zap:false };

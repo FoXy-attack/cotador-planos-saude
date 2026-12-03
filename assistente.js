@@ -21,10 +21,13 @@
     var m = nome.match(/\(([^()]+)\)\s*$/), l = m ? m[1] : (nome.indexOf(' - ') !== -1 ? nome.split(' - ').pop() : '');
     return M.norm(l);
   }
+  function abrev(t){ return (' ' + t + ' ').replace(/ vl /g,' vila ').replace(/ sto /g,' santo ').replace(/ sta /g,' santa ').replace(/ jd /g,' jardim ').replace(/ pq /g,' parque ').replace(/ s /g,' sao ').trim(); }
   function zonaDe(nome){
-    var l = localDe(nome);
+    var l = abrev(localDe(nome));
     if(l && ZONA_DE[l]) return ZONA_DE[l];
-    var n = ' ' + M.norm(nome) + ' ', achou = null;
+    var partes = nome.split(' - ').map(function(x){ return abrev(M.norm(x)); });
+    for(var i = partes.length - 1; i > 0; i--) if(ZONA_DE[partes[i]]) return ZONA_DE[partes[i]];
+    var n = ' ' + abrev(M.norm(nome)) + ' ', achou = null;
     Object.keys(ZONA_DE).forEach(function(b){ if(!achou && b.length > 4 && n.indexOf(' ' + b + ' ') !== -1) achou = ZONA_DE[b]; });
     return achou;
   }
@@ -49,6 +52,19 @@
     // só o bairro (sem zona nem operadora): exige pedido de lista, para não atrapalhar "o hospital X atende?"
     if(bairro && !zona && !op && !/quais|lista|hospitais|perto|proximo|regiao|bairro|unidades|tem (algum )?hospital (em|no|na)/.test(q)) return null;
     if(!op && !zona && !bairro) return null;
+    if(c.foco && c.planos.length){
+      var onde0 = zona ? (zona === 'Centro' ? 'no Centro' : zona === 'ABC' ? 'no ABC' : zona === 'Grande SP' ? 'na Grande São Paulo' : 'na ' + zona) : bairro ? 'em ' + bairro.replace(/\b\w/g, function(l){ return l.toUpperCase(); }) : 'em São Paulo';
+      return c.planos.map(function(x){
+        if(!x.rede) return x.nome + ': rede ainda não cadastrada; o Rhuann confirma.';
+        var l = x.rede.filter(function(h){
+          if(zona) return zonaDe(h.name) === zona;
+          if(bairro){ var lc = localDe(h.name); return lc ? lc.indexOf(bairro) !== -1 : M.norm(h.name).indexOf(bairro) !== -1; }
+          return true;
+        });
+        if(!l.length) return 'O ' + x.nome + ' não tem hospital ou unidade ' + onde0 + ' na rede cadastrada.';
+        return 'Rede do ' + x.nome + ' ' + onde0 + ' (' + l.length + '):\n' + l.slice(0, 15).map(function(h){ return '• ' + h.name + siglasTxt(h.siglas); }).join('\n') + (l.length > 15 ? '\n…e mais ' + (l.length - 15) + '.' : '');
+      }).join('\n\n') + '\nA rede pode mudar; o Rhuann confirma antes de contratar.';
+    }
     // sem operadora: usa as operadoras da cotação atual
     var opsAlvo = op ? [op] : ((c.todos || c.planos || []).map(function(p){ return p.opLabel; }).filter(function(x, i, a){ return x && a.indexOf(x) === i; }));
     var todasOps = !opsAlvo.length;
@@ -91,6 +107,119 @@
     return titulo + ' (' + lista.length + '):\n' + linhas.join('\n') + fim + '\nA rede pode mudar; o Rhuann confirma antes de contratar.';
   }
 
+  /* ---------- base para quem não entende nada de plano de saúde ---------- */
+  // Cada item: [expressão que reconhece a pergunta (texto já sem acento, minúsculo), resposta ou função(c)].
+  var FAQ = [
+    [/o que (e|eh) (um )?plano de saude|como funciona (um |o )?plano|pra que serve (um |o )?plano|nunca tive plano|primeiro plano/,
+     'Plano de saúde é um contrato em que você paga uma mensalidade e, em troca, usa médicos, exames, hospitais e pronto-socorros da rede da operadora sem pagar a cada uso (ou pagando só uma parte, se tiver coparticipação). Todo plano regulamentado precisa cobrir, no mínimo, a lista de procedimentos da ANS, o chamado Rol. O que muda de um plano para outro é principalmente o preço, os hospitais da rede, o tipo de quarto (enfermaria ou apartamento) e se tem coparticipação.'],
+    [/o que (e|eh) (a )?ans|quem (fiscaliza|regula)|agencia nacional/,
+     'A ANS (Agência Nacional de Saúde Suplementar) é o órgão do governo que regula e fiscaliza os planos de saúde. Ela define o que todo plano tem que cobrir (o Rol), os prazos máximos de carência e de atendimento, o teto de reajuste dos planos individuais e recebe reclamações pelo 0800 701 9656 ou no site gov.br/ans.'],
+    [/o que (e|eh) (uma )?operadora|o que (e|eh) (um )?corretor|pra que (serve )?(o )?corretor|diferenca entre operadora e corretor|administradora/,
+     'A operadora é a empresa dona do plano (Amil, Bradesco, SulAmérica, Alice etc.): é ela que paga os hospitais e os médicos. O corretor, como o Rhuann, compara as operadoras, monta a proposta, cuida da papelada e te ajuda depois da contratação. O preço é o mesmo da tabela da operadora; a comissão do corretor é paga por ela. Administradora é a empresa que cuida de planos coletivos por adesão (feitos por meio de sindicatos e associações).'],
+    [/(diferenca|qual a diferenca).*(empresarial|pme|cnpj).*(individual|familiar|pf|pessoa fisica)|(individual|familiar|pessoa fisica).*(empresarial|pme|cnpj)|o que (e|eh) (plano )?(pme|empresarial)|o que (e|eh) (plano )?(pf|individual)/,
+     'Plano empresarial (PME) é contratado por um CNPJ, inclusive MEI em várias operadoras, e inclui sócios, funcionários e os dependentes deles. Costuma ter mais opções e preço menor. Plano individual ou familiar (PF) é contratado no seu CPF: poucas operadoras ainda vendem, mas o reajuste anual dele tem teto definido pela ANS. Se você tem CNPJ ou MEI, normalmente vale cotar como empresa.'],
+    [/\b(mei|cnpj)\b.*(pode|posso|consigo|da pra|aceita|serve)|(pode|posso|consigo|da pra).*\b(mei|cnpj)\b|sou mei|tenho mei|quanto tempo de cnpj|cnpj novo|abrir (um )?mei/,
+     'Sim, várias operadoras aceitam MEI e CNPJ pequeno no plano empresarial. Cada uma tem regras próprias: algumas pedem um tempo mínimo de CNPJ aberto (é comum pedirem alguns meses), número mínimo de pessoas e comprovação de vínculo de quem entra. O cotador já mostra só as operadoras que aceitam o seu tipo de empresa; o Rhuann confere as regras de aceitação antes de fechar.'],
+    [/(quantas|quantidade de|minimo de) (pessoas|vidas)|(1|uma) (pessoa|vida) so|so eu (no|na)|plano so pra mim/,
+     'No plano empresarial, a maioria das operadoras pede a partir de 2 pessoas (por exemplo, você e um sócio, funcionário ou dependente), e algumas aceitam 1 vida com regras específicas. No plano individual não há mínimo. O cotador já aplica essas regras: se uma operadora não aparece, ela não aceita esse número de pessoas ou essas idades.'],
+    [/o que (e|eh|significa) vida|o que (sao|e) vidas|\bvidas?\b.*significa/,
+     'No plano de saúde, "vida" é cada pessoa que entra no plano: o titular e cada dependente contam como uma vida. O preço é calculado vida por vida, de acordo com a faixa de idade de cada uma.'],
+    [/quem pode (entrar|ser dependente|incluir)|quem eu posso (colocar|incluir)|titular|dependente.*(quem|pode)|o que (e|eh) dependente/,
+     'O titular é quem tem o vínculo com o contrato (no plano empresarial, o sócio ou funcionário). Dependentes costumam ser cônjuge ou companheiro(a) e filhos, e algumas operadoras aceitam enteados, netos ou pais com regras próprias. Cada pessoa paga conforme a faixa de idade. Para incluir alguém depois, peça ao Rhuann: quem entra até 30 dias de um casamento, nascimento ou adoção costuma ter condições melhores de carência.'],
+    [/faixa (etaria|de idade)|por que (o preco|o valor|fica) (muda|mais caro|aumenta) com a idade|preco por idade|idade (aumenta|muda)/,
+     'O preço do plano é definido por faixas de idade fixadas pela ANS: até 18 anos, 19 a 23, 24 a 28, 29 a 33, 34 a 38, 39 a 43, 44 a 48, 49 a 53, 54 a 58 e 59 anos ou mais. Quanto mais velho, mais cara a faixa, porque o uso costuma ser maior. Quando alguém muda de faixa no aniversário, o valor sobe; depois dos 59 anos não há mais aumento por idade, só o reajuste anual.'],
+    [/(idoso|60 anos|65 anos|70 anos|terceira idade|aposentad).*(pode|consegue|aceita|plano)|plano (pra|para) (idoso|minha mae|meu pai)|recusar.*(idade|doenca)|negar.*(idade|doenca)/,
+     'Pela Lei 9.656 (art. 14), ninguém pode ser impedido de contratar um plano por causa da idade ou de uma doença. Para quem tem 59 anos ou mais o preço é o da última faixa, e há operadoras focadas nesse público (como MedSênior e Prevent Sênior, conforme a cotação). Doenças que a pessoa já tem entram na declaração de saúde e podem ter cobertura parcial temporária.'],
+    [/coparticipacao.*(o que|significa|como funciona|explica)|(o que|como funciona).*coparticipacao|o que (e|eh) copart|franquia/,
+     'Coparticipação é quando, além da mensalidade, você paga uma parte do valor quando usa alguns serviços, como consultas, exames ou terapias. Em troca, a mensalidade costuma ser mais barata. "Sem coparticipação" significa pagar só a mensalidade. "Parcial" significa que a cobrança existe só para alguns serviços. A ANS não permite que a coparticipação impeça o atendimento, e os valores ficam na tabela do contrato, que o Rhuann te envia.'],
+    [/rede credenciada|rede referenciada|o que (e|eh) (a )?rede|rede propria|hospital proprio/,
+     'A rede é a lista de hospitais, laboratórios, clínicas e médicos onde você usa o plano. Rede credenciada (ou referenciada) são prestadores conveniados; rede própria são unidades da própria operadora. A rede é o que mais diferencia um plano do outro, então vale conferir se os hospitais perto de você e os que você gosta estão nela.'],
+    [/siglas?|o que (e|eh|significa) (o |a )?(h|ps|pa|m|amb|lab)\b|o que (e|eh) pronto.?(socorro|atendimento)|diferenca entre (pronto.?socorro|ps) e (pronto.?atendimento|pa)/,
+     'Na rede aparecem siglas: H é internação (o hospital interna e faz cirurgias), PS é pronto-socorro (urgência e emergência, 24 horas), PA é pronto-atendimento (casos mais simples, sem internação), M é maternidade, AMB é ambulatório (consultas e procedimentos sem internar) e LAB é laboratório. O símbolo ¹ indica que o atendimento ali tem alguma restrição.'],
+    [/abrangencia|(e|eh|plano|atende|vale) nacional|municipal|estadual|grupo de municipios|atende em outro estado|atende no brasil todo/,
+     'Abrangência é onde o plano funciona: municipal (só a cidade), grupo de municípios (algumas cidades, como a Grande São Paulo), estadual ou nacional. Pelo menos urgência e emergência fora da área seguem as regras do contrato. Se você viaja muito ou tem família em outro estado, prefira um plano de abrangência nacional; o Rhuann confirma a abrangência de cada opção.'],
+    [/seguro saude|seguradora|diferenca entre plano e seguro/,
+     'Seguro saúde é o produto das seguradoras (como Bradesco, SulAmérica e Porto). Na prática, segue as mesmas regras da ANS de um plano de saúde: rede, carências, Rol e reajustes. A diferença costuma ser a possibilidade de reembolso quando você usa médicos fora da rede, conforme o contrato.'],
+    [/cartao de desconto|cartao (de )?saude|clinica popular/,
+     'Cartão de desconto não é plano de saúde: ele só dá desconto em consultas e exames em clínicas parceiras, não é regulado pela ANS e não cobre internação, cirurgia nem pronto-socorro. Um plano de saúde garante essas coberturas pelo contrato.'],
+    [/como (eu )?uso o plano|como usar|carteirinha|cartao do plano|como (eu )?marco (uma )?consulta|como agendar|precisa de guia|autorizacao|senha (para|pra) exame/,
+     'Depois da contratação você recebe a carteirinha (física ou no aplicativo). Para consultar, escolhe um médico da rede e agenda direto com ele, levando a carteirinha e um documento. Exames simples normalmente só precisam do pedido médico; exames mais caros, cirurgias e internações eletivas precisam de autorização prévia da operadora, que tem prazo para responder. Em pronto-socorro da rede é só chegar com a carteirinha.'],
+    [/check.?up|exames? de rotina|preventivo|exame de sangue|ultrassom|ressonancia|tomografia|mamografia/,
+     'Exames de rotina e preventivos, como exames de sangue, ultrassom, mamografia, ressonância e tomografia, estão no Rol e são cobertos quando há pedido médico, depois da carência. Alguns exames muito específicos têm regras (DUT) para serem obrigatórios. Se o plano tiver coparticipação, pode haver um valor por exame.'],
+    [/vacina/,
+     'Em geral, vacinas não fazem parte da cobertura obrigatória dos planos de saúde; elas são oferecidas pelo SUS. Algumas operadoras dão descontos ou campanhas próprias. Confirme com o Rhuann se o plano escolhido tem algum benefício nisso.'],
+    [/remedio|medicamento|farmacia/,
+     'O plano cobre os remédios usados durante a internação e nos tratamentos feitos no hospital ou clínica. Remédios comprados na farmácia para uso em casa não são cobertos, com exceção dos remédios orais contra o câncer que estão no Rol e de alguns tratamentos específicos previstos pela ANS. Algumas operadoras oferecem descontos em farmácias.'],
+    [/oculos|lente de contato|aparelho auditivo/,
+     'Óculos, lentes de contato e aparelhos auditivos de uso pessoal não fazem parte da cobertura obrigatória. Consultas com oftalmologista e otorrino, exames e cirurgias que estão no Rol (como a de catarata) são cobertos.'],
+    [/dentista|odonto|\bdentes?\b|aparelho (nos )?dentes/,
+     'O plano de saúde médico não cobre dentista; o odontológico é um plano separado, mais barato, e muitas operadoras vendem junto. Fale com o Rhuann se quiser incluir.'],
+    [/\buti\b|terapia intensiva|limite de (dias|internacao)|quantos dias (de |posso )?internad/,
+     'Não pode haver limite de dias de internação, inclusive em UTI, nos planos com cobertura hospitalar. A internação inclui médicos, exames, remédios e alimentação durante o período, depois da carência.'],
+    [/psiquiatr|depressao|ansiedade|saude mental|internacao psiquiatrica/,
+     'Saúde mental é coberta: consultas com psiquiatra, sessões de psicologia sem limite de número quando previstas no Rol e internação psiquiátrica quando o médico indica. Em planos com coparticipação, pode haver valor por sessão.'],
+    [/vasectomia|laqueadura|\bdiu\b|anticoncep/,
+     'Vasectomia, laqueadura e implante de DIU estão no Rol da ANS e são cobertos, com algumas regras (DUT), como idade mínima e consentimento. Desde outubro de 2026, o DIU hormonal também passou a ter cobertura para endometriose.'],
+    [/bariatric|cirurgia de estomago|obesidade/,
+     'A cirurgia bariátrica está no Rol, mas é obrigatória só para quem cumpre os critérios da DUT, que levam em conta o IMC e doenças associadas, com indicação médica. Depois da carência de 180 dias e, se a obesidade for doença preexistente declarada, da cobertura parcial temporária de até 24 meses.'],
+    [/ambulancia|remocao|resgate/,
+     'A remoção entre hospitais é coberta quando o médico indica a necessidade, dentro da área do plano e conforme o contrato. Atendimento de ambulância na rua (resgate) normalmente é feito pelo SAMU ou pelo Corpo de Bombeiros; algumas operadoras têm serviço próprio.'],
+    [/(ja estou|estou|to) gravida|gravida (antes|agora)|gravidez antes de (contratar|fazer)/,
+     'Você pode contratar estando grávida. O parto tem carência de até 300 dias, então, se o bebê nascer antes disso, o parto normalmente não é coberto, exceto em urgência e com as regras de carência. Plano empresarial com 30 vidas ou mais, ou a portabilidade de um plano que você já tem, podem evitar essa carência. Fale com o Rhuann para ver a melhor saída no seu caso.'],
+    [/fidelidade|multa|tempo minimo|preso ao contrato|posso cancelar quando/,
+     'No plano individual não há fidelidade: o titular pode cancelar quando quiser. Nos planos empresariais é comum o contrato ter vigência mínima de 12 meses e multa se a empresa cancelar antes, conforme o contrato de cada operadora. O Rhuann te mostra essa regra antes de assinar.'],
+    [/quando (comeca|comeca a valer|posso usar)|vigencia|quanto tempo (demora|leva) para (ativar|liberar|aprovar)|implantacao/,
+     'Depois que você envia os documentos e assina, a operadora analisa a proposta e define a data de início (vigência). Isso costuma levar de alguns dias a algumas semanas. A partir da vigência você já usa o que não tem carência, como urgência e emergência depois de 24 horas, e o resto conforme os prazos de carência do contrato.'],
+    [/como (funciona|e) (o )?pagamento|boleto|cartao de credito|debito automatico|vencimento|primeira mensalidade/,
+     'A mensalidade é paga todo mês, geralmente por boleto ou débito; no plano empresarial a cobrança vai para a empresa. A primeira parcela costuma ser paga na contratação ou na implantação. Pagar em dia é importante: com duas mensalidades atrasadas em 12 meses o plano pode ser suspenso ou cancelado, depois de aviso da operadora.'],
+    [/trocar (de plano|de operadora) depois|mudar de plano depois|upgrade|subir (de )?plano/,
+     'Dá para trocar depois. Para outra operadora, a portabilidade aproveita as carências já cumpridas (em geral depois de 2 anos no plano atual). Para um plano melhor na mesma operadora, a troca é feita no aniversário do contrato e o que for novo pode ter carência. O Rhuann te orienta quando chegar a hora.'],
+    [/como (eu )?escolho|como escolher|o que olhar|o que (e|eh) mais importante|dica para escolher|nao sei qual escolher|me ajuda a escolher/,
+     'Para escolher, olhe nesta ordem: 1) se os hospitais e pronto-socorros perto de casa ou do trabalho estão na rede; 2) se você prefere apartamento (quarto individual) ou enfermaria; 3) se aceita coparticipação para pagar menos por mês ou prefere pagar só a mensalidade; 4) o preço que cabe no seu orçamento. Pode me perguntar "quais hospitais tem na zona sul" ou o nome do seu hospital que eu confiro.'],
+    [/vale a pena (ter|fazer|pagar) (um )?plano|preciso (mesmo )?de (um )?plano|\bsus\b/,
+     'O SUS atende todo mundo, mas o plano de saúde costuma dar mais rapidez para consultas, exames e cirurgias eletivas, escolha de hospital e quarto, com prazos máximos de atendimento garantidos pela ANS. Muita gente usa os dois. Se o orçamento for apertado, planos com coparticipação ou rede regional são mais baratos.']
+  ];
+
+  function nomesRede(p, filtro, max){
+    return (p.rede || []).filter(filtro).slice(0, max || 12).map(function(h){ return h.name; });
+  }
+  function temSigla(h, s){ return new RegExp('(^|,)\\s*' + s + '(¹|²|³)?\\s*(,|$)').test(h.siglas || ''); }
+
+  // respostas que falam só do(s) plano(s) escolhido(s)
+  function sobrePlanoEscolhido(q, c){
+    if(!c.foco || !c.planos.length) return null;
+    var p = c.planos[0], varios = c.planos.length > 1;
+    var sujeito = varios ? 'os planos que você escolheu' : 'o ' + p.nome;
+    // pediu outra operadora que não está entre as escolhidas
+    var outra = null;
+    OPS.forEach(function(o){ if(!outra && o[1].test(q) && !c.planos.some(function(x){ return x.opLabel === o[0]; })) outra = o[0]; });
+    if(outra) return 'Você escolheu ' + c.planos.map(function(x){ return x.nome; }).join(', ') + ', então estou respondendo só sobre ' + (varios ? 'esses planos' : 'ele') + '. A ' + outra + ' não está entre os escolhidos.' + (c.proposta ? ' Se quiser comparar com a ' + outra + ', peça ao Rhuann uma nova proposta pelo WhatsApp.' : ' Se quiser comparar, toque em "Escolhido ✓" para desmarcar e marque um plano da ' + outra + ' na lista.');
+    if((!varios && /vale (mais )?a pena|qual (plano )?(e )?(o )?melhor|compensa|qual escolher|qual (eu )?escolho|e bom/.test(q)) || /(me fala|fale|conta|explica|resumo|detalhes?|informacoes?).*(desse|deste|do|sobre o|sobre esse|meu) plano|(esse|este|o meu) plano (e )?bom|como (e|eh) (esse|este|o meu) plano|o que (esse|este|o meu) plano (tem|oferece|cobre)/.test(q)){
+      return c.planos.map(function(x){ var r = M.resumo(x, c.atual, c.hosp || []); return x.nome + ': ' + r.pontos.concat(r.alertas).join(' '); }).join('\n\n') +
+        '\nTodo plano cobre, no mínimo, o Rol da ANS. Quer saber de algum hospital, da carência ou da coparticipação dele?' + (!varios && !c.proposta ? ' Se quiser comparar, marque até 4 planos na lista.' : '');
+    }
+    if(/maternidade|onde (vou |posso )?ter (o )?(bebe|filho|nenem)|parir/.test(q)){
+      return c.planos.map(function(x){ var n = nomesRede(x, function(h){ return temSigla(h, 'M'); }, 10); return x.nome + (n.length ? ': maternidades na rede: ' + n.join('; ') + '.' : ': não encontrei maternidade marcada na rede cadastrada; confirme com o Rhuann.'); }).join('\n') +
+        '\nPara ter parto coberto, o plano precisa ter obstetrícia e a carência do parto é de até 300 dias.';
+    }
+    if(/infantil|crianca|pediatr|filho pequeno|bebe/.test(q) && /hospital|pronto|onde|rede|atende/.test(q)){
+      return c.planos.map(function(x){ var n = nomesRede(x, function(h){ return /infantil|crianc|pediatr|sabara|menino jesus|darcy vargas|cruz azul|mat/i.test(M.norm(h.name)) || temSigla(h, 'M'); }, 10); return x.nome + (n.length ? ': ' + n.join('; ') + '.' : ': não encontrei hospital infantil identificado na rede; peça a lista ao Rhuann.'); }).join('\n');
+    }
+    if(/pronto.?socorro|emergencia 24|\bps\b/.test(q) && /quais|onde|lista|tem/.test(q) && !/zona|bairro|perto/.test(q)){
+      return c.planos.map(function(x){ var ps = (x.rede || []).filter(function(h){ return temSigla(h, 'PS'); }); return x.nome + ': ' + ps.length + ' pronto-socorros na rede, como ' + ps.slice(0, 8).map(function(h){ return h.name; }).join('; ') + '.'; }).join('\n') +
+        '\nQuer os da sua região? Pergunte, por exemplo, "pronto-socorro na zona leste".';
+    }
+    if(/(quais|qual|lista|ver|mostra).*(hospitais|rede|hospital)|rede (dele|desse|deste|do meu|do plano)|onde (eu )?posso (usar|ser atendid)/.test(q) && !/zona|centro|abc|bairro/.test(q)){
+      return c.planos.map(function(x){
+        if(!x.rede) return x.nome + ': rede ainda não cadastrada; o Rhuann te manda a lista.';
+        var porZ = {}; x.rede.forEach(function(h){ var z = zonaDe(h.name) || 'sem região identificada'; porZ[z] = (porZ[z] || 0) + 1; });
+        var hosp = nomesRede(x, function(h){ return temSigla(h, 'H'); }, 10);
+        return x.nome + ' tem ' + x.rede.length + ' hospitais e unidades: ' + Object.keys(porZ).map(function(z){ return z + ' ' + porZ[z]; }).join(', ') + '.' + (hosp.length ? ' Hospitais com internação, por exemplo: ' + hosp.join('; ') + '.' : '');
+      }).join('\n') + '\nPergunte "quais hospitais na zona sul" ou o nome de um hospital para eu conferir.';
+    }
+    return null;
+  }
+
   var STOP = ' o a os as um uma de do da dos das no na nos nas em e é tem ter atende atendem atendido aceita hospital hospitais clinica laboratorio lab rede plano planos esse este essa esta meu minha voces voce qual quais pelo pela para pra com sim nao por favor? ';
   function termoHospital(q){
     return q.split(' ').filter(function(w){ return w.length > 1 && STOP.indexOf(' '+w+' ') === -1; }).join(' ');
@@ -102,8 +231,13 @@
   function responder(c, pergunta){
     var planos = c.planos, hosp = c.hosp || [], atual = c.atual || null, P = { m: c.modo };
     var todos0 = c.todos || planos;
-    var porRegiao = hospitaisPorRegiao(q0(pergunta), c);
+    var qn = q0(pergunta);
+    var foco = sobrePlanoEscolhido(qn, c);
+    if(foco) return foco;
+    var porRegiao = hospitaisPorRegiao(qn, c);
     if(porRegiao) return porRegiao;
+    // base para leigos primeiro: as perguntas dela são mais específicas que as respostas gerais abaixo
+    for(var fi = 0; fi < FAQ.length; fi++) if(FAQ[fi][0].test(qn)) return typeof FAQ[fi][1] === 'function' ? FAQ[fi][1](c) : FAQ[fi][1];
     var q = M.norm(pergunta);
     var tem = function(re){ return re.test(q); };
 
@@ -139,6 +273,9 @@
       }
       var existe = Object.keys(HOSPITAL_DB).map(function(k){ return { name: HOSPITAL_DB[k].display }; });
       var noCadastro = M.redeTem(existe, termo);
+      if(noCadastro && noCadastro.length && c.foco){
+        return 'Não encontrei "' + String(pergunta).split(/\s+/).filter(function(w){ var n = M.norm(w); return n && (' ' + termo + ' ').indexOf(' ' + n + ' ') !== -1; }).join(' ').replace(/[?!.,]/g, '') + '" na rede ' + (planos.length > 1 ? 'dos planos escolhidos' : 'do ' + planos[0].nome) + '. Se esse hospital for importante para você, ' + (c.proposta ? 'peça ao Rhuann uma opção que o atenda.' : 'desmarque o plano e digite o nome dele no campo "Hospital que você não quer perder" para ver só os planos que atendem.');
+      }
       if(noCadastro && noCadastro.length){
         return '"' + noCadastro[0].name + '" não está na rede das opções cotadas. Se esse hospital for importante, peça ao Rhuann planos que o atendam.';
       }
@@ -219,7 +356,7 @@
       return 'Ainda não tenho as regras de reembolso destes planos cadastradas, então não vou chutar. O Rhuann te passa quais planos têm reembolso e os valores.';
     }
     if(tem(/enfermaria|apartamento|quarto|acomodacao|acompanhante/)){
-      return 'Enfermaria é quarto coletivo; apartamento é quarto individual com direito a acompanhante. Nesta proposta: ' +
+      return 'Enfermaria é quarto coletivo; apartamento é quarto individual com direito a acompanhante. Nas opções: ' +
         planos.map(function(p){ return p.nome + ' é ' + p.acomodacao.toLowerCase(); }).join('; ') + '.';
     }
     if(tem(/documento|como (faco|faço) para contratar|como contrato|contratar|assinar|preciso enviar|quero fechar/)){

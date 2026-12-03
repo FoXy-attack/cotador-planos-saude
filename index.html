@@ -403,7 +403,8 @@
     var esc = S.sel.map(function(k){ return M.acharPlano(S.mode, S.ct, k, ultimo.counts); }).filter(Boolean);
     var base = esc.length ? esc : ultimo.grupos.map(function(g){ var m = g.vis.slice().sort(function(a,b){ return a.total - b.total; })[0]; return M.acharPlano(S.mode, S.ct, m.key, ultimo.counts); }).filter(Boolean);
     var h = $('hosp').value.trim();
-    return { planos:base, todos:todos, modo:S.mode, hosp:h ? [h] : [], atual:null, escolhidos:esc.length };
+    if(esc.length) return { planos:esc, todos:esc, modo:S.mode, hosp:h ? [h] : [], atual:null, escolhidos:esc.length, foco:true };
+    return { planos:base, todos:todos, modo:S.mode, hosp:h ? [h] : [], atual:null, escolhidos:0 };
   }
   function contextoIA(){
     var c = ctxIA(); if(!c) return 'O cliente ainda não digitou as idades; não há planos cotados.';
@@ -411,9 +412,10 @@
     l.push('Cotação feita pelo próprio cliente no site. ' + (S.mode === 'pme' ? 'Plano empresarial PME (' + (S.ct === 'mei' ? 'MEI' : 'LTDA/outras') + ')' : 'Plano individual/familiar (PF)') + '. ' +
       ultimo.idades.length + (ultimo.idades.length === 1 ? ' pessoa' : ' pessoas') + ', idades: ' + ultimo.idades.join(', ') + '. Tabelas e rede: ' + M.TABELAS_REGIAO + '.');
     if(c.hosp.length) l.push('Hospital que o cliente quer manter: ' + c.hosp[0] + '.');
-    l.push(c.escolhidos ? 'Planos que o cliente marcou como escolhidos: ' + c.planos.map(function(p){ return p.nome; }).join('; ') + '.' : 'O cliente ainda não escolheu planos; abaixo estão todas as opções na tela.');
+    l.push(c.escolhidos ? 'FOCO: o cliente escolheu ' + (c.escolhidos === 1 ? 'este plano' : 'estes planos') + ': ' + c.planos.map(function(p){ return p.nome; }).join('; ') + '. Responda só sobre ' + (c.escolhidos === 1 ? 'ele' : 'eles') + '; não cite outros planos ou operadoras.' : 'O cliente ainda não escolheu planos; abaixo estão todas as opções na tela.');
     c.todos.forEach(function(p){
       var detalhe = c.planos.some(function(x){ return x.nome === p.nome; }) || c.todos.length <= 12;
+      if(detalhe && p.rede) return l.push('- ' + p.nome + ' | ' + M.fmt(p.total) + '/mês (' + p.linhas.map(function(x){ return x.vidas + ' de ' + x.faixa + ' anos a ' + M.fmt(x.unit); }).join(', ') + ') | ' + p.acomodacao + ' | ' + M.copartLabel(p.copart) + ' | rede com ' + p.rede.length + ': ' + p.rede.map(function(x){ return x.name + (x.siglas ? ' [' + x.siglas + ']' : ''); }).join('; '));
       l.push('- ' + p.nome + ' | ' + M.fmt(p.total) + '/mês | ' + p.acomodacao + ' | ' + M.copartLabel(p.copart) + ' | ' +
         (p.rede ? p.rede.length + ' hospitais e unidades' + (detalhe ? ': ' + p.rede.map(function(x){ return x.name; }).join('; ') : '') : 'rede a confirmar'));
     });
