@@ -211,7 +211,7 @@
       '<label class="toggle"><input type="checkbox" id="auto-voz"> Ler as respostas em voz alta</label></div>'+
     '<div class="card qr"><div id="qr" aria-label="QR code desta proposta"></div><div><b>Tire dúvidas pelo celular, até por áudio</b><br>'+
       '<span class="muted">Aponte a câmera para o QR code para abrir esta proposta com o assistente.<br>Ou fale direto com '+M.esc(M.CORRETOR.nome)+': '+M.esc(M.CORRETOR.telefone)+' (WhatsApp)</span></div></div>'+
-    '<footer>Valores calculados com as tabelas vigentes na data da proposta, por faixa etária. Sujeitos a análise, aceitação e regras da operadora, e a reajustes. Rede hospitalar cadastrada para '+M.TABELAS_REGIAO+': confirme antes de contratar. Todos os planos cobrem, no mínimo, o Rol de Procedimentos da ANS de acordo com a sua segmentação.<br>Rhuann de Carvalho Mayta Apaza · Corretor de planos de saúde · CNPJ 60.687.822/0001-14 · <a href="privacidade.html">Política de privacidade</a></footer>';
+    '<footer>Valores calculados com as tabelas vigentes na data da proposta, por faixa etária. Sujeitos a análise, aceitação e regras da operadora, e a reajustes. Rede hospitalar cadastrada para '+M.TABELAS_REGIAO+': confirme antes de contratar. Todos os planos cobrem, no mínimo, o Rol de Procedimentos da ANS de acordo com a sua segmentação.<br>Rhuann de Carvalho Mayta Apaza · Corretor de planos de saúde · CNPJ 60.687.822/0001-14 · <a href="/privacidade">Política de privacidade</a></footer>';
 
   try{
     var qr = qrcode(0, 'M'); qr.addData(url); qr.make();
