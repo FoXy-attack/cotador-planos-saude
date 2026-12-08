@@ -4,7 +4,13 @@ Cotador online de planos de saúde (PME, MEI e pessoa física) para **São Paulo
 o cliente cota sozinho, vê a rede de hospitais, escolhe os planos, tira dúvidas com uma IA (até por voz, em modo "ligação")
 e chega para o corretor com tudo resumido.
 
-**Site:** https://cotador-rhuann.netlify.app  ·  **Painel do corretor:** https://cotador-rhuann.netlify.app/painel.html
+**Site:** https://cotador-rhuann.netlify.app
+
+## Novidades (dez/2026)
+- **Abertura animada:** na primeira visita aparece um mascote com barra de carregamento e o site entra sozinho em cerca de 3 segundos, sem cliques (respeita "reduzir movimento" e pode ser pulada com um toque).
+- **Relatório de leads:** cada pedido de proposta fica guardado com a origem (Instagram, Facebook, Google…), funil de status e exportação em CSV.
+- **SEO:** `robots.txt`, `sitemap.xml`, link canônico e dados estruturados da empresa (schema.org) para o Google; site cadastrado no Google Search Console.
+- **Segurança:** auditoria baseada na skill [seguranca-apps-ia](https://github.com/FoXy-attack/skill-seguranca-apps-ia). A IA e os leads só aceitam chamadas vindas do próprio site, há limite de pedidos por IP e o painel e os leads exigem senha.
 
 ## Páginas
 | Arquivo | Para quem | O que faz |
