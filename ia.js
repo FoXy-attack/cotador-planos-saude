@@ -27,7 +27,7 @@
     return prontos;
   }
 
-  var DICA_LIGACAO = 'MODO LIGAÇÃO: o cliente está falando com você por voz, como numa ligação. Responda em no máximo 3 frases curtas e naturais, como se estivesse falando ao telefone, sem siglas difíceis, sem listas e sem números longos; arredonde valores (ex.: "uns mil e quinhentos reais"). Se precisar, termine com uma pergunta curta para continuar a conversa.';
+  var DICA_LIGACAO = 'MODO LIGAÇÃO: você está numa ligação de voz com o cliente. Fale como um atendente humano, simpático e atencioso, que se preocupa de verdade com a pessoa: trate pelo nome se ela disser; se ela cumprimentar, cumprimente e pergunte como ela está; se disser que não está bem ou que está doente, demonstre cuidado e, se parecer urgente, oriente procurar o pronto-socorro ou ligar 192. Descubra com calma o que ela precisa (consulta, exame, cirurgia, parto, terapia, plano para família ou empresa, se já tem plano, hospital de preferência), fazendo uma pergunta por vez. Responda em 2 a 4 frases curtas, faladas, sem listas, sem siglas difíceis e sem números longos (arredonde: "uns mil e quinhentos reais"). Varie o jeito de começar, reconheça o que a pessoa disse e quase sempre termine com uma pergunta curta para continuar a conversa. Nunca invente preço ou regra; se não souber, diga que o Rhuann confirma pelo WhatsApp.';
 
   function montarTexto(pergunta, historico, contexto, ligacao) {
     var conversa = (historico || []).slice(-8).map(function (m) {
@@ -64,11 +64,60 @@
   }
 
   /* ---------- voz ---------- */
+  // Deixa o texto com cara de fala: tira símbolos e lê valores, siglas e horários por extenso.
+  function textoFalado(t) {
+    t = String(t || '')
+      .replace(/\nRegras dos manuais[\s\S]*$/, '')
+      .replace(/[\u{1F300}-\u{1FAFF}☀-➿️]/gu, '')
+      .replace(/^\s*[•\-–]\s*/gm, '')
+      .replace(/R\$\s?(\d{1,3}(?:\.\d{3})*),(\d{2})/g, function (m, r, c) { r = r.replace(/\./g, ''); return r + ' reais' + (c !== '00' ? ' e ' + parseInt(c, 10) + ' centavos' : ''); })
+      .replace(/R\$\s?(\d{1,3}(?:\.\d{3})*)/g, function (m, r) { return r.replace(/\./g, '') + ' reais'; })
+      .replace(/(\d+)\s?h\b/g, '$1 horas').replace(/(\d+)\s?km\b/gi, '$1 quilômetros')
+      .replace(/\bex\.:?/gi, 'por exemplo').replace(/\bn[º°]\s?/g, "número ").replace(/\s*•\s*/g, ". ")
+      .replace(/\bANS\b/g, 'á éne ésse').replace(/\bCNPJ\b/g, 'cê éne pê jota').replace(/\bCPF\b/g, 'cê pê éfe')
+      .replace(/\bPME\b/g, 'pê ême é').replace(/\bPF\b/g, 'pessoa física').replace(/\bRG\b/g, 'érre gê').replace(/\bSP\b/g, 'São Paulo')
+      .replace(/\bvs\.?\b/gi, 'ou').replace(/([A-Za-zÀ-ú])\/([A-Za-zÀ-ú])/g, '$1 ou $2')
+      .replace(/\s*\(([^)]{1,120})\)/g, ', $1,').replace(/[()"“”]/g, '')
+      .replace(/:\s*\n/g, '. ').replace(/\n+/g, '. ').replace(/\s*;\s*/g, ', ')
+      .replace(/,\s*([.!?])/g, '$1').replace(/\.\s*\./g, '.').replace(/\s{2,}/g, ' ').trim();
+    return t.slice(0, 2400);
+  }
+  // Escolhe a voz mais natural do aparelho. As vozes "Natural"/"Online" (Edge) e as do Google
+  // soam como gente; as antigas do Windows (Maria, Daniel) são as robóticas.
+  var CHAVE_VOZ = 'cotador_voz';
+  function vozesBR() {
+    if (!('speechSynthesis' in global)) return [];
+    return speechSynthesis.getVoices().filter(function (x) { return /^pt(-|_)BR/i.test(x.lang); });
+  }
+  function notaVoz(v) {
+    var n = v.name || '', p = 0;
+    if (/natural|neural|online/i.test(n)) p += 100;
+    if (/google/i.test(n)) p += 60;
+    if (/antonio|donato|fabio|julio|valerio|humberto|nicolau|masculin|male/i.test(n)) p += 15;
+    if (/maria|daniel|heloisa|desktop|compact|espeak/i.test(n) && !/natural|online/i.test(n)) p -= 50;
+    if (!v.localService) p += 5;
+    return p;
+  }
+  function listaVozes() {
+    var vs = vozesBR().slice().sort(function (a, b) { return notaVoz(b) - notaVoz(a); });
+    var lista = vs.map(function (v) { return { id: v.name, nome: v.name.replace(/^(Microsoft|Google)\s*/, '').replace(/\s*-\s*Portuguese.*$/i, '').replace(/\(Brazil\)|\(Brasil\)/i, '').trim() || v.name, nota: notaVoz(v) }; });
+    if (cap.tts) lista.splice(lista.length && lista[0].nota >= 100 ? 1 : 0, 0, { id: '__app', nome: 'Voz do app', nota: 80 });
+    return lista;
+  }
+  function vozEscolhida() {
+    var salva = null; try { salva = localStorage.getItem(CHAVE_VOZ); } catch (e) {}
+    var l = listaVozes();
+    if (salva && l.some(function (v) { return v.id === salva; })) return salva;
+    return l.length ? l[0].id : null;
+  }
+  function escolherVoz(id) { try { localStorage.setItem(CHAVE_VOZ, id); } catch (e) {} }
+
   var falaAtual = 0;
   function falar(texto) {
-    var limpo = String(texto || '').replace(/R\$\s?/g, 'reais ').slice(0, 1900);
+    var limpo = textoFalado(texto);
     var id = ++falaAtual;
-    if (cap.tts) {
+    var escolha = vozEscolhida();
+    if (cap.tts && (escolha === '__app' || !escolha)) {
       return cap.tts.speak(limpo, { language: 'pt-BR' }).catch(function (err) {
         if (err && err.code === 'not_granted') { cap.tts = null; return falarNavegador(limpo, id); }
       });
@@ -80,20 +129,24 @@
     try { if (cap.tts) cap.tts.stop(); } catch (e) {}
     try { if ('speechSynthesis' in global) speechSynthesis.cancel(); } catch (e) {}
   }
-  // O Chrome corta falas longas: fala frase por frase e só termina na última.
+  // O Chrome corta falas longas: fala em trechos de duas ou três frases (soa mais natural
+  // que frase por frase) e só termina no último.
   function falarNavegador(texto, id) {
     return new Promise(function (fim) {
       if (!('speechSynthesis' in global)) return fim();
       try { speechSynthesis.cancel(); } catch (e) {}
-      var frases = texto.replace(/\//g, ' por ').match(/[^.!?\n]+[.!?]*/g) || [texto];
-      var voz = speechSynthesis.getVoices().filter(function (x) { return /^pt(-|_)BR/i.test(x.lang); })[0];
+      var frases = texto.match(/[^.!?]+[.!?]*/g) || [texto], trechos = [], atual = '';
+      frases.forEach(function (f) { f = f.trim(); if (!f) return; if (atual && (atual + ' ' + f).length > 190) { trechos.push(atual); atual = f; } else atual = atual ? atual + ' ' + f : f; });
+      if (atual) trechos.push(atual);
+      var nome = vozEscolhida();
+      var voz = vozesBR().filter(function (x) { return x.name === nome; })[0] || vozesBR().sort(function (a, b) { return notaVoz(b) - notaVoz(a); })[0];
+      var natural = voz && notaVoz(voz) >= 60;
       var i = 0;
       (function proxima() {
-        if (id !== falaAtual || i >= frases.length) return fim();
-        var f = frases[i++].trim();
-        if (!f) return proxima();
-        var u = new SpeechSynthesisUtterance(f);
-        u.lang = 'pt-BR'; if (voz) u.voice = voz; u.rate = 1.05;
+        if (id !== falaAtual || i >= trechos.length) return fim();
+        var u = new SpeechSynthesisUtterance(trechos[i++]);
+        u.lang = 'pt-BR'; if (voz) u.voice = voz;
+        u.rate = natural ? 1.02 : 0.95; u.pitch = 1;
         u.onend = proxima; u.onerror = proxima;
         speechSynthesis.speak(u);
       })();
@@ -229,5 +282,5 @@
     });
   }
 
-  global.IA = { iniciar: iniciar, perguntar: perguntar, falar: falar, temVoz: temVoz, temMicrofone: temMicrofone, ouvir: ouvir, ouvirUmaVez: ouvirUmaVez, pararFala: pararFala };
+  global.IA = { listaVozes: listaVozes, vozEscolhida: vozEscolhida, escolherVoz: escolherVoz, textoFalado: textoFalado, iniciar: iniciar, perguntar: perguntar, falar: falar, temVoz: temVoz, temMicrofone: temMicrofone, ouvir: ouvir, ouvirUmaVez: ouvirUmaVez, pararFala: pararFala };
 })(window);

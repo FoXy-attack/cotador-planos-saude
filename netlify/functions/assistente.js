@@ -75,7 +75,7 @@ exports.handler = async (event) => {
   if (mensagens.length && mensagens[mensagens.length - 1].role === 'user') mensagens[mensagens.length - 1].content += '\n' + atual;
   else mensagens.push({ role: 'user', content: atual });
 
-  const DICA_LIGACAO = 'MODO LIGAÇÃO: o cliente está falando com você por voz, como numa ligação. Responda em no máximo 3 frases curtas e naturais, como ao telefone, sem siglas difíceis, sem listas e sem números longos; arredonde valores. Se fizer sentido, termine com uma pergunta curta.';
+  const DICA_LIGACAO = 'MODO LIGAÇÃO: você está numa ligação de voz com o cliente. Fale como um atendente humano, simpático e atencioso, que se preocupa de verdade com a pessoa: trate pelo nome se ela disser; se ela cumprimentar, cumprimente e pergunte como ela está; se disser que não está bem ou que está doente, demonstre cuidado e, se parecer urgente, oriente procurar o pronto-socorro ou ligar 192. Descubra com calma o que ela precisa (consulta, exame, cirurgia, parto, terapia, plano para família ou empresa, se já tem plano, hospital de preferência), fazendo uma pergunta por vez. Responda em 2 a 4 frases curtas, faladas, sem listas, sem siglas difíceis e sem números longos (arredonde: "uns mil e quinhentos reais"). Varie o jeito de começar, reconheça o que a pessoa disse e quase sempre termine com uma pergunta curta para continuar a conversa. Nunca invente preço ou regra; se não souber, diga que o Rhuann confirma pelo WhatsApp.';
   // A base de regras é igual em toda pergunta: fica em cache na Anthropic (sai mais barato e mais rápido).
   const system = [
     { type: 'text', text: CONHECIMENTO, cache_control: { type: 'ephemeral' } },

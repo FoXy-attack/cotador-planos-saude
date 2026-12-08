@@ -238,7 +238,7 @@
       };
       defin = INTRO[tm] || '';
     }
-    var corta = function(t){ if(!geral) return t; var f = String(t).split(/(?<=\.)\s+/); var o = ''; for(var i = 0; i < f.length && (o + f[i]).length < 230; i++) o += (o ? ' ' : '') + f[i]; return (o || String(t).slice(0, 220)) + (o.length < String(t).length ? ' (pergunte da operadora para ver tudo)' : ''); };
+    var corta = function(t){ if(!geral) return t; var f = String(t).split(/(?<=\.)\s+/); var o = ''; for(var i = 0; i < f.length && (o + f[i]).length < 150; i++) o += (o ? ' ' : '') + f[i]; if(!o){ o = String(t).slice(0, 140).replace(/\s+\S*$/, '') + '…'; } return o; };
     var nomePlano = function(o){ var p = c.foco && (c.planos || []).filter(function(x){ return x.opLabel === o; })[0]; return p ? 'No ' + p.nome : 'Na ' + o; };
     var querIncluir = /colocar|coloca|incluir|inclui|inclusao|aceita|entrar|entra |entra$|dependente|agregad|botar|por no plano|pode ter|consigo/.test(q);
     if(tm === 'dependentes' && !querIncluir) return null;
@@ -250,7 +250,8 @@
     }
     var corpo = com.map(function(o){ return (geral ? '• ' + o : nomePlano(o)) + ': ' + corta(RegrasOps.REGRAS[o][tm]); }).join(geral ? '\n' : '\n\n');
     var resto = sem.length ? '\n\nPara ' + listaNomes(sem) + ', ainda não tenho o manual: vale a regra geral da ANS, e o Rhuann confirma.' : '';
-    return (defin ? defin + '\n\n' : '') + corpo + resto + '\nRegras dos manuais e cursos das operadoras (nov/2026); a aprovação depende da análise da operadora.';
+    var dica = geral ? '\n\nQuer o detalhe de uma operadora? É só perguntar, por exemplo: "' + ({carencia:'carência', copart:'coparticipação', reembolso:'reembolso', cancelamento:'cancelamento', implantacao:'quando começa a valer', documentos:'documentos', odonto:'dentista', dependentes:'quem pode entrar', abrangencia:'abrangência', vidas:'mínimo de vidas'}[tm] || tm) + ' da ' + com[0] + '".' : '';
+    return (defin ? defin + '\n\n' : '') + corpo + resto + dica + '\nRegras dos manuais e cursos das operadoras (nov/2026); a aprovação depende da análise da operadora.';
   }
 
   // perguntas comuns de leigo que precisam vir antes das regras por operadora
@@ -634,6 +635,8 @@
     '.ia-quem h2{margin:0;font-size:clamp(21px,2.4vw,26px)}',
     '.ia-quem p{margin:2px 0 0;font-size:14px;color:#45605A}',
     '.ia-chat{display:flex;flex-direction:column;gap:10px;max-height:440px;overflow:auto;padding:14px;margin-top:16px;background:#F5F8F6;border-radius:18px;scroll-behavior:smooth}',
+    '.ia-opc{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;margin-top:10px}.ia-vozsel{font-size:14px;color:#45605A;display:inline-flex;align-items:center;gap:6px}.ia-vozsel[hidden]{display:none}',
+    '.ia-vozsel select{font:inherit;font-size:14px;min-height:36px;border:1px solid #D5E2DC;border-radius:10px;padding:0 8px;background:#fff;color:#12302C;max-width:210px}.ia-testar{font:inherit;font-size:14px;min-height:36px;border:1px solid #D5E2DC;border-radius:10px;background:#fff;color:#12302C;padding:0 12px;cursor:pointer}',
     '.ia-msg{max-width:86%;padding:11px 15px;border-radius:18px;font-size:15.5px;line-height:1.5}.ia-msg > span{white-space:pre-line;display:block}.ia-msg br{display:none}',
     '@media(max-width:600px){.ia-av{display:none}.ia-msg{max-width:94%}.ia-top .btn{width:100%}}',
     '.ia-msg.bot{background:#fff;border:1px solid #D5E2DC;align-self:flex-start;border-bottom-left-radius:6px}',
@@ -656,7 +659,8 @@
     '.ia-digitando span{display:inline-block;width:7px;height:7px;margin:0 2px;border-radius:50%;background:#8AA69E;animation:iaPonto 1s infinite}',
     '.ia-digitando span:nth-child(2){animation-delay:.15s}.ia-digitando span:nth-child(3){animation-delay:.3s}',
     '@keyframes iaPonto{0%,60%,100%{opacity:.3;transform:translateY(0)}30%{opacity:1;transform:translateY(-3px)}}',
-    '.lig{position:fixed;inset:0;z-index:50;background:#12302C;display:flex;align-items:center;justify-content:center;padding:20px;color:#fff}',
+    '.lig{position:fixed;inset:0;z-index:50;background:#12302C;display:flex;align-items:flex-start;justify-content:center;padding:20px;color:#fff;overflow-y:auto;-webkit-overflow-scrolling:touch}.lig-box{margin:auto 0}',
+    '.lig-fala.ia div{max-height:34vh;overflow-y:auto;white-space:pre-line;overscroll-behavior:contain}',
     '.lig[hidden]{display:none}.lig-box{width:100%;max-width:440px;display:flex;flex-direction:column;align-items:center;gap:16px;text-align:center}',
     '.lig-top{font-size:14px;color:#B9D3CB}.lig-av{width:132px;height:132px;border-radius:50%;background:rgba(220,239,230,.1);display:flex;align-items:center;justify-content:center;position:relative;margin:10px 0}',
     '.lig-av span{width:96px;height:96px;border-radius:50%;background:#DCEFE6;color:#12302C;font-family:"Schibsted Grotesk",system-ui,sans-serif;font-weight:800;font-size:34px;display:flex;align-items:center;justify-content:center}',
@@ -694,7 +698,8 @@
       '<form class="ia-ask" data-ia="form"><input data-ia="perg" aria-label="Sua pergunta" placeholder="Escreva sua dúvida…" autocomplete="off">' +
       '<button class="ia-mic" type="button" data-ia="mic" aria-pressed="false" aria-label="Falar a pergunta">🎤</button><button class="btn ia-env" type="submit">Enviar</button></form>' +
       '<div class="ia-ouvindo" data-ia="ouvindo" aria-live="polite"></div>' +
-      '<label class="ia-toggle"><input type="checkbox" data-ia="voz"> Ler as respostas em voz alta</label>';
+      '<div class="ia-opc"><label class="ia-toggle"><input type="checkbox" data-ia="voz"> Ler as respostas em voz alta</label>' +
+      '<label class="ia-vozsel" data-ia="vozbox" hidden>Voz: <select data-ia="vozsel" aria-label="Escolher a voz do assistente"></select> <button type="button" class="ia-testar" data-ia="testar">Ouvir</button></label></div>';
     var tela = document.createElement('div');
     tela.className = 'lig'; tela.hidden = true; tela.setAttribute('role','dialog'); tela.setAttribute('aria-modal','true'); tela.setAttribute('aria-label','Ligação com o assistente');
     tela.innerHTML = '<div class="lig-box"><div class="lig-top">Ligação com o assistente · Rhuann Carvalho Planos de Saúde</div><div class="lig-av" aria-hidden="true"><span>RC</span></div>' +
@@ -733,8 +738,11 @@
       var PEDE_IDADES = 'Para eu falar de preços e comparar planos, digite as idades lá em cima. Sobre carência, coparticipação, regras da ANS ou a rede de uma operadora, já pode perguntar.';
       return IA.perguntar(texto, historico, contextoComRegras(c, texto, opts.contexto()), aoEscrever, ligacao).then(function(r){
         if(r){ historico.push({ role:'user', content:texto }, { role:'assistant', content:r }); return { texto:r, zap:false }; }
-        var l = null;
+        var l = null, conv = window.Conversa;
+        try{ l = conv ? conv.antes(texto, !semCotacao) : null; }catch(e){ l = null; }
+        if(l){ historico.push({ role:'user', content:texto }, { role:'assistant', content:l }); return { texto:l, zap:false }; }
         try{ l = responder(c, texto); }catch(e){ l = null; }
+        if(l && typeof l === 'string' && conv) l = conv.depois(ligacao ? paraFala(l) : l, texto, ligacao, !semCotacao);
         if(semCotacao && !l) return { texto:PEDE_IDADES, zap:false };
         historico.push({ role:'user', content:texto }, { role:'assistant', content:(l && (l.t || l)) || 'sem resposta' });
         if(l && l.zap){ if(!l.contato) semResposta(texto); return { texto:l.t, zap:true }; }
@@ -748,6 +756,19 @@
       var corpo = document.createElement('span'); corpo.className = 'ia-digitando'; corpo.setAttribute('aria-label', 'Escrevendo'); corpo.innerHTML = '<span></span><span></span><span></span>'; bolha.appendChild(corpo);
       chat.appendChild(bolha); chat.scrollTop = chat.scrollHeight;
       return { bolha:bolha, corpo:corpo };
+    }
+    // Na ligação, resposta longa vira uma fala curta; o texto completo fica no chat.
+    function paraFala(t){
+      t = String(t || '').replace(/\nRegras dos manuais[\s\S]*$/, '').replace(/\n\nQuer o detalhe[\s\S]*$/, '');
+      var linhas = t.split('\n').filter(function(l){ return l.trim(); });
+      var itens = linhas.filter(function(l){ return /^•/.test(l.trim()); });
+      if(itens.length >= 3){
+        var intro = linhas.filter(function(l){ return !/^•/.test(l.trim()); }).join(' ').replace(/\s*(Por operadora|Detalhes):?\s*$/i, '').trim();
+        var nomes = itens.map(function(l){ return l.replace(/^•\s*/, '').split(':')[0].trim(); });
+        return (intro ? intro + ' ' : '') + 'Cada operadora tem a sua regra, e eu deixei o resumo de todas na conversa. Quer que eu explique de alguma? Tenho ' + nomes.slice(0, -1).join(', ') + ' e ' + nomes[nomes.length - 1] + '.';
+      }
+      if(t.length > 600){ var fr = t.split(/(?<=[.!?])\s+/), o = ''; for(var i = 0; i < fr.length && (o + fr[i]).length < 480; i++) o += (o ? ' ' : '') + fr[i]; return o + ' O restante eu deixei escrito na conversa.'; }
+      return t;
     }
     function fecharBolha(b, res, pergunta){
       b.corpo.className = ''; b.corpo.removeAttribute('aria-label'); b.corpo.textContent = res.texto;
@@ -773,7 +794,9 @@
       if(naLigacao) return; naLigacao = true; silencios = 0;
       tela.hidden = false; document.body.style.overflow = 'hidden'; lgVoce.textContent = '';
       var c = opts.ctx();
-      var oi = c && c.planos && c.planos.length ? 'Olá! Aqui é o assistente do Rhuann. Pode me perguntar o que quiser sobre os planos que você cotou.' : 'Olá! Aqui é o assistente do Rhuann. Para eu falar dos preços, digite as idades no cotador. Mas já pode me perguntar sobre carência, coparticipação ou regras da ANS.';
+      var temCot = !!(c && c.planos && c.planos.length);
+      var oi = window.Conversa ? Conversa.saudacao(temCot) : (temCot ? 'Olá! Aqui é o assistente do Rhuann. Pode me perguntar o que quiser sobre os planos que você cotou.' : 'Olá! Aqui é o assistente do Rhuann. Pode me perguntar sobre carência, coparticipação ou regras da ANS.');
+      historico.push({ role:'assistant', content:oi });
       lgIa.textContent = oi; estado('falando');
       IA.falar(oi).then(function(){ if(naLigacao) ouvir(); });
     }
@@ -787,7 +810,7 @@
         if(!texto){
           if(Date.now() - inicio < 1500){ estado('pausa'); return; }
           silencios++;
-          if(silencios === 3){ estado('falando'); var m = 'Ainda está aí? Se quiser, pode perguntar. Ou toque em encerrar.'; lgIa.textContent = m; IA.falar(m).then(ouvir); return; }
+          if(silencios === 3){ estado('falando'); var m = (window.Conversa && Conversa.silencio(3)) || 'Ainda está aí? Se quiser, pode perguntar. Ou toque em encerrar.'; lgIa.textContent = m; IA.falar(m).then(ouvir); return; }
           if(silencios >= 5){ estado('pausa'); return; }
           return ouvir();
         }
@@ -796,7 +819,7 @@
         obterResposta(texto, function(p){ b.corpo.textContent = p; }, true).then(function(res){
           fecharBolha(b, res, texto);
           if(!naLigacao) return;
-          var fala = res.zap ? 'Essa eu prefiro não responder sem ter certeza. Deixei um botão na conversa para você mandar a pergunta para o Rhuann no WhatsApp. Quer perguntar mais alguma coisa?' : res.texto;
+          var fala = res.zap ? 'Essa eu prefiro não te responder sem ter certeza, porque não quero te passar nada errado. Deixei um botão aqui na conversa para você mandar a pergunta direto para o Rhuann no WhatsApp, ele te responde rapidinho. Posso te ajudar com mais alguma coisa enquanto isso?' : paraFala(res.texto);
           lgIa.textContent = fala; estado('falando'); IA.falar(fala).then(ouvir);
         });
       });
@@ -832,6 +855,21 @@
       }, function(parcial){ perg.value = parcial; perg.scrollLeft = perg.scrollWidth; });
     };
     if('speechSynthesis' in window) speechSynthesis.getVoices();
+    // seletor de voz: as mais naturais primeiro; a escolha fica salva neste aparelho
+    var vozBox = q('vozbox'), vozSel = q('vozsel');
+    function montarVozes(){
+      var l = IA.listaVozes ? IA.listaVozes() : [];
+      if(l.length < 2){ vozBox.hidden = true; return; }
+      var atual = IA.vozEscolhida();
+      vozSel.innerHTML = '';
+      l.forEach(function(v, i){ var o = document.createElement('option'); o.value = v.id; o.textContent = v.nome + (i === 0 ? ' (mais natural)' : ''); if(v.id === atual) o.selected = true; vozSel.appendChild(o); });
+      vozBox.hidden = false;
+    }
+    montarVozes();
+    if('speechSynthesis' in window) speechSynthesis.addEventListener('voiceschanged', montarVozes);
+    setTimeout(montarVozes, 1500);
+    vozSel.onchange = function(){ IA.escolherVoz(vozSel.value); IA.falar('Oi! É assim que eu vou falar com você.'); };
+    q('testar').onclick = function(){ IA.falar('Oi! Eu sou o assistente do Rhuann. Posso te explicar carência, coparticipação, rede de hospitais e o valor de cada pessoa no plano.'); };
     return { perguntar:perguntar, historico:historico };
   }
 
