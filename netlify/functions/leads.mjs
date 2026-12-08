@@ -24,7 +24,7 @@ function json(status, corpo) {
 
 function origemOk(req) {
   const origin = req.headers.get('origin');
-  if (!origin) return true;
+  if (!origin) return false; // navegadores sempre mandam Origin no POST; sem ele é script de fora
   const host = new URL(req.url).host;
   const extras = (Netlify.env.get('IA_ORIGENS') || '').split(',').map((s) => s.trim()).filter(Boolean);
   return origin === 'https://' + host || extras.includes(origin) || /^http:\/\/localhost(:\d+)?$/.test(origin);
