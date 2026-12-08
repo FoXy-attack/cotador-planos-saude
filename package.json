@@ -1,0 +1,8 @@
+{
+  "name": "cotador-planos-saude",
+  "private": true,
+  "description": "Cotador de planos de saúde do Rhuann Carvalho",
+  "dependencies": {
+    "@netlify/blobs": "^11.1.12"
+  }
+}

@@ -11,7 +11,8 @@ const visitas = new Map(); // limite simples em memória (zera quando a função
 
 // Aceita o próprio site (mesmo endereço da função), localhost e os endereços em IA_ORIGENS.
 function origemOk(origin, host) {
-  if (!origin) return true;
+  // Sem Origin = chamada de fora do navegador (curl, script): bloqueia para ninguém usar a chave da IA de graça.
+  if (!origin) return false;
   return origin === 'https://' + host || ORIGENS_EXTRAS.includes(origin) || /^http:\/\/localhost(:\d+)?$/.test(origin);
 }
 
