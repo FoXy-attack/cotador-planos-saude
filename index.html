@@ -203,9 +203,47 @@
   @media(max-width:900px){.hero .provas,.hero .logos-tit,.hero .logos{display:none}.hero p.lead{font-size:16.5px}}
   @media(max-width:600px){.form{padding:20px;border-radius:22px}.marca small{display:none}.so-pc{display:none}.op-head{gap:10px;padding:14px 12px 14px 16px}.op-head .t span{font-size:13px}.op-head .de b{font-size:18px}.op-head .de{font-size:11.5px}.op-head img,.op-head .t + span img{max-width:40px}#assistente-sec{padding:16px;border-radius:20px}.preco{text-align:left}}
   @media (prefers-reduced-motion:reduce){*{transition:none !important;animation:none !important}}
+/* Abertura animada (só na primeira visita) */
+#abertura{position:fixed;inset:0;z-index:2147483647;background:var(--papel);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:24px;padding:32px;text-align:center;cursor:pointer}
+#abertura.sai{animation:ab-sai .35s ease forwards}
+#abertura .ab-bicho{width:170px;height:170px;border-radius:50%;background:var(--esm);display:flex;align-items:center;justify-content:center;animation:ab-entra .9s cubic-bezier(.2,.9,.3,1.2) both}
+#abertura .ab-pula{animation:ab-pula 1.2s ease-in-out .9s infinite}
+#abertura .ab-olho{animation:ab-pisca 2.6s ease-in-out 1s infinite;transform-origin:center;transform-box:fill-box}
+#abertura h2{margin:0;font-family:var(--titulo);font-size:30px;line-height:1.12;font-weight:800;color:var(--tinta);animation:ab-sobe .5s ease .7s both}
+#abertura p{margin:0;font-size:17px;color:var(--txt2);animation:ab-sobe .5s ease 1.1s both}
+#abertura .ab-trilho{width:220px;height:8px;border-radius:4px;background:var(--menta);overflow:hidden}
+#abertura .ab-barra{height:100%;border-radius:4px;background:var(--esm);animation:ab-enche 2.8s ease-in-out .4s both}
+#abertura .ab-rodape{position:absolute;left:0;right:0;bottom:28px;font-size:14px;color:var(--muted)}
+@keyframes ab-entra{0%{opacity:0;transform:scale(.3) translateY(60px)}60%{opacity:1;transform:scale(1.08) translateY(-8px)}100%{transform:none}}
+@keyframes ab-pula{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+@keyframes ab-pisca{0%,90%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
+@keyframes ab-sobe{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@keyframes ab-enche{from{width:0}to{width:100%}}
+@keyframes ab-sai{to{opacity:0;visibility:hidden}}
 </style>
 </head>
 <body>
+<div id="abertura" role="status" aria-label="Carregando o cotador" title="Toque para pular">
+  <div class="ab-pula"><div class="ab-bicho"><svg width="100" height="52" viewBox="0 0 120 60" aria-hidden="true"><path class="ab-olho" d="M20 18 q12 12 24 0" stroke="#12302C" stroke-width="5" fill="none" stroke-linecap="round"/><path class="ab-olho" d="M76 18 q12 12 24 0" stroke="#12302C" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M38 38 q22 20 44 0" stroke="#12302C" stroke-width="5" fill="none" stroke-linecap="round"/></svg></div></div>
+  <h2>Vamos achar o plano certo para você</h2>
+  <p>Preparando as tabelas das operadoras…</p>
+  <div class="ab-trilho"><div class="ab-barra"></div></div>
+  <div class="ab-rodape">Rhuann Carvalho · corretor de planos de saúde</div>
+</div>
+<script>
+(function(){
+  var el = document.getElementById('abertura'); if(!el) return;
+  var viu = false;
+  try{ viu = localStorage.getItem('cotador_abertura') === '1'; localStorage.setItem('cotador_abertura','1'); }catch(e){}
+  var calmo = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var forcar = /[?&]abertura=1/.test(location.search);
+  if((viu || calmo) && !forcar){ el.remove(); return; }
+  var fechou = false;
+  function fechar(){ if(fechou) return; fechou = true; el.classList.add('sai'); setTimeout(function(){ el.remove(); }, 400); }
+  el.addEventListener('click', fechar);
+  setTimeout(fechar, 3200);
+})();
+</script>
 
 <header class="topo">
   <div class="wrap nav">
