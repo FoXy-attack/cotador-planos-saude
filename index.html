@@ -381,7 +381,7 @@
   <div class="caixa">
     <h3 id="t-priv">Política de privacidade</h3>
     <p>Este cotador coleta só o necessário para funcionar e para eu entrar em contato com você, se você pedir.</p>
-    <p><b>O que coletamos:</b> dados de navegação anônimos (Google Analytics, sem nome nem telefone) e, se você preencher o formulário, seu nome, WhatsApp, empresa e um resumo da cotação.</p>
+    <p><b>O que coletamos:</b> dados de navegação anônimos (Google Analytics, sem nome nem telefone) e, se você preencher o formulário, seu nome, WhatsApp, empresa, de onde você chegou ao site (Instagram, Google etc.) e um resumo da cotação. Esses dados ficam guardados com segurança por até 12 meses e depois são apagados.</p>
     <p><b>Para que usamos:</b> enviar sua proposta e falar com você sobre ela. As perguntas feitas ao assistente são processadas por um serviço de inteligência artificial (Anthropic) só para gerar a resposta. Na contratação, seus dados vão para a operadora escolhida.</p>
     <p><b>Perguntas sem resposta:</b> quando o assistente não sabe responder, a pergunta (sem telefone, e-mail ou números de documento) é enviada por e-mail ao Rhuann, sem o seu nome, para melhorar as respostas.</p>
     <p><b>Compartilhamento:</b> não vendemos nem compartilhamos seus dados para marketing.</p>
@@ -404,6 +404,25 @@
   var M = Motor, $ = function(id){ return document.getElementById(id); };
   var enviadasSemResp = 0;
   var WEB3FORMS_KEY = 'cfee591b-15ec-45cb-bc4c-5af9ac53f976'; // chave pública do Web3Forms (pode ficar no site)
+  // de onde o cliente veio (Instagram, Facebook, Google...), para o relatório de leads
+  var ORIGEM = (function(){
+    try{
+      var salvo = JSON.parse(sessionStorage.getItem('cotador_origem') || 'null');
+      var q = new URLSearchParams(location.search), o = (q.get('utm_source') || q.get('origem') || '').toLowerCase(), c = q.get('utm_campaign') || '';
+      if(!o){
+        var r = document.referrer, ua = navigator.userAgent;
+        if(/Instagram/i.test(ua) || /instagram\./.test(r)) o = 'instagram';
+        else if(/FBAN|FBAV/i.test(ua) || /facebook\.|fb\./.test(r)) o = 'facebook';
+        else if(/google\./.test(r)) o = 'google';
+        else if(/wa\.me|whatsapp/.test(r)) o = 'whatsapp';
+        else if(/linkedin\./.test(r)) o = 'linkedin';
+      }
+      if(salvo && !o) return salvo;
+      var v = { o: o || 'direto', c: c };
+      sessionStorage.setItem('cotador_origem', JSON.stringify(v));
+      return v;
+    }catch(e){ return { o:'direto', c:'' }; }
+  })();
   var S = { mode:'pme', ct:'ltda', aberta:null, rede:null, sel:[], cidade:'sp', pref:null, atual:null, copart:null };
   var ultimo = null, linkFinal = null;
   function evento(n, p){ try{ if(typeof gtag === 'function') gtag('event', n, p || {}); }catch(e){} }
@@ -548,6 +567,15 @@
       $('l-zap').href = M.waLink('Olá, Rhuann! Sou ' + nome + ' e fiz uma cotação no seu site.\n\n' + fichaLead(ps) + '\n\nMinha proposta: ' + linkFinal + duvidasFeitas());
       evento('lead_enviado', { modo:S.mode, vidas:ultimo.idades.length, planos:ps.length });
     };
+    // guarda o lead no relatório (leads.html); se falhar, o e-mail e o WhatsApp continuam funcionando
+    fetch('/.netlify/functions/leads', {
+      method:'POST', headers:{ 'Content-Type':'application/json' },
+      body: JSON.stringify({ nome:nome, tel:tel, empresa:$('l-emp').value.trim(), modo:S.mode, tipo:S.ct, vidas:ultimo.idades.length, idades:ultimo.idades,
+        cidade:S.cidade, hospital:$('hosp').value.trim(), planos:ps.map(function(p){ return { nome:p.nome, total:p.total }; }),
+        atual: S.atual ? (S.atual.op || 'Plano atual') + ' ' + M.fmt(S.atual.valor) : $('l-atual').value.trim(),
+        origem:ORIGEM.o, campanha:ORIGEM.c, proposta:linkFinal, autorizou:true })
+    }).catch(function(){});
+    evento('lead_origem', { origem:ORIGEM.o });
     fetch('https://api.web3forms.com/submit', {
       method:'POST', headers:{ 'Content-Type':'application/json', 'Accept':'application/json' },
       body: JSON.stringify({ access_key:WEB3FORMS_KEY, subject:'Novo lead do cotador: ' + nome, from_name:'Cotador de Planos', name:nome,

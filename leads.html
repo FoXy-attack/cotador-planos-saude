@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Leads do Cotador · Rhuann Carvalho</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Schibsted+Grotesk:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{--accent:#0A8A64;--accent-bg:#EEF7F2;--warn:#8A4B00;--warn-bg:#FFF1D6;--red:#9B2C1F;--red-bg:#FDEDEA;
+    --text:#12302C;--text2:#45605A;--muted:#6A817B;--border:#D5E2DC;--surface:#fff;--bg:#F5F8F6}
+  *{box-sizing:border-box}
+  [hidden]{display:none!important}
+  body{margin:0;font-family:"Atkinson Hyperlegible",ui-sans-serif,system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.45}
+  h1,h2{font-family:"Schibsted Grotesk",ui-sans-serif,system-ui,sans-serif;letter-spacing:-.01em}
+  header{background:#12302C;color:#fff;padding:14px 20px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;position:sticky;top:0;z-index:5}
+  header h1{margin:0;font-size:20px}
+  header .sub{font-size:13px;color:#DCEFE6}
+  a{color:var(--accent)}
+  .wrap{max-width:1200px;margin:0 auto;padding:18px 20px 60px;display:flex;flex-direction:column;gap:16px}
+  .card{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:16px 18px;box-shadow:0 2px 10px rgba(18,48,44,.05)}
+  .card h2{margin:0 0 12px;font-size:16px}
+  .btn{border:1px solid var(--accent);background:var(--accent);color:#fff;border-radius:8px;padding:0 14px;min-height:40px;font:inherit;font-size:14px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:6px;text-decoration:none}
+  .btn.sec{background:#fff;color:var(--accent)}
+  header .btn.sec{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.6);color:#fff}
+  .btn.mini{min-height:32px;padding:0 10px;font-size:13px}
+  .btn.perigo{border-color:var(--red);color:var(--red);background:#fff}
+  input,select{font:inherit;font-size:14px;color:var(--text);border:1px solid #C2D4CC;border-radius:8px;padding:8px 10px;background:#fff;min-height:40px}
+  .row{display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end}
+  label.f{display:flex;flex-direction:column;gap:4px;font-size:12px;font-weight:700;color:var(--text2)}
+  .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+  .kpi{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:14px}
+  .kpi b{display:block;font-family:"Schibsted Grotesk",sans-serif;font-size:28px;line-height:1.1}
+  .kpi span{font-size:13px;color:var(--text2)}
+  .barras{display:flex;flex-direction:column;gap:8px}
+  .barra{display:grid;grid-template-columns:110px 1fr 40px;gap:10px;align-items:center;font-size:14px}
+  .barra .trilho{background:var(--accent-bg);border-radius:6px;height:14px;overflow:hidden}
+  .barra .cheio{background:var(--accent);height:100%}
+  .duas{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
+  table{width:100%;border-collapse:collapse;font-size:14px}
+  th{text-align:left;font-size:12px;color:var(--text2);border-bottom:1px solid var(--border);padding:8px 6px;white-space:nowrap}
+  td{border-bottom:1px solid #E7EFEB;padding:10px 6px;vertical-align:top}
+  td .peq{font-size:12px;color:var(--muted)}
+  .tag{display:inline-block;font-size:12px;font-weight:700;border-radius:999px;padding:2px 8px;background:var(--accent-bg);color:var(--accent);white-space:nowrap}
+  .tag.quente{background:var(--warn-bg);color:var(--warn)}
+  .acoes{display:flex;gap:6px;flex-wrap:wrap}
+  .aviso{background:var(--warn-bg);color:var(--warn);border-radius:10px;padding:10px 12px;font-size:14px}
+  .vazio{color:var(--muted);text-align:center;padding:24px}
+  #login{max-width:420px;margin:40px auto}
+  @media(max-width:760px){
+    thead{display:none}
+    table,tbody,tr,td{display:block;width:100%}
+    tr{border:1px solid var(--border);border-radius:12px;padding:8px 10px;margin-bottom:10px;background:#fff}
+    td{border:0;padding:4px 0}
+    td[data-t]::before{content:attr(data-t) ": ";font-weight:700;color:var(--text2);font-size:12px}
+  }
+</style>
+</head>
+<body>
+<header>
+  <div><h1>Leads do cotador</h1><div class="sub">Quem pediu proposta, de onde veio e em que pé está</div></div>
+  <div class="row"><a class="btn sec" href="painel.html">Voltar ao painel</a><button class="btn sec" id="b-sair" type="button" hidden>Sair</button></div>
+</header>
+
+<div class="card" id="login">
+  <h2>Entrar</h2>
+  <p style="margin:0 0 12px;color:var(--text2);font-size:14px">Digite a senha do painel (a variável <b>PAINEL_SENHA</b> do Netlify).</p>
+  <form id="f-login" class="row">
+    <label class="f" style="flex:1"><span>Senha</span><input type="password" id="senha" autocomplete="current-password" required></label>
+    <button class="btn" type="submit">Ver leads</button>
+  </form>
+  <p class="aviso" id="login-msg" hidden></p>
+</div>
+
+<main class="wrap" id="app" hidden>
+  <div class="card row">
+    <label class="f"><span>Período</span><select id="f-per"><option value="7">Últimos 7 dias</option><option value="30" selected>Últimos 30 dias</option><option value="90">Últimos 90 dias</option><option value="9999">Tudo</option></select></label>
+    <label class="f"><span>Origem</span><select id="f-ori"><option value="">Todas</option></select></label>
+    <label class="f"><span>Status</span><select id="f-sta"><option value="">Todos</option><option value="novo">Novo</option><option value="chamei">Chamei</option><option value="negociando">Negociando</option><option value="fechou">Fechou</option><option value="perdido">Perdido</option></select></label>
+    <label class="f"><span>Tipo</span><select id="f-tipo"><option value="">Todos</option><option value="pme">Empresa (PME/MEI)</option><option value="pf">Pessoa física</option><option value="10">Empresa 10+ vidas</option></select></label>
+    <span style="flex:1"></span>
+    <button class="btn sec" id="b-atual" type="button">Atualizar</button>
+    <button class="btn sec" id="b-csv" type="button">Baixar planilha (CSV)</button>
+  </div>
+
+  <div class="kpis" id="kpis"></div>
+
+  <div class="duas">
+    <section class="card"><h2>De onde vieram</h2><div class="barras" id="g-origem"></div></section>
+    <section class="card"><h2>Funil</h2><div class="barras" id="g-funil"></div></section>
+  </div>
+
+  <section class="card">
+    <h2>Lista de leads</h2>
+    <div style="overflow:auto"><table>
+      <thead><tr><th>Data</th><th>Cliente</th><th>Cotação</th><th>Origem</th><th>Status</th><th>Ações</th></tr></thead>
+      <tbody id="lista"></tbody>
+    </table></div>
+  </section>
+</main>
+
+<script>
+(function(){
+  var $ = function(id){ return document.getElementById(id); };
+  var API = '/.netlify/functions/leads';
+  var TODOS = [];
+  var NOME_ORI = { instagram:'Instagram', facebook:'Facebook', google:'Google', whatsapp:'WhatsApp', linkedin:'LinkedIn', email:'E-mail', direto:'Direto / outros' };
+  var NOME_STA = { novo:'Novo', chamei:'Chamei', negociando:'Negociando', fechou:'Fechou', perdido:'Perdido' };
+  var NOME_CID = { sp:'SP capital', gsp:'Grande SP', 'int':'Interior/litoral', out:'Outro estado' };
+
+  function esc(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){ return { '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c]; }); }
+  function brl(v){ return Number(v || 0).toLocaleString('pt-BR', { style:'currency', currency:'BRL' }); }
+  function dataBR(iso){ var d = new Date(iso); return d.toLocaleDateString('pt-BR') + ' ' + d.toLocaleTimeString('pt-BR', { hour:'2-digit', minute:'2-digit' }); }
+  function senha(){ try{ return sessionStorage.getItem('leads_senha') || ''; }catch(e){ return ''; } }
+  function chamar(metodo, corpo, query){
+    return fetch(API + (query || ''), { method:metodo, headers:{ 'Content-Type':'application/json', 'x-senha':senha() }, body: corpo ? JSON.stringify(corpo) : undefined })
+      .then(function(r){ return r.json().then(function(j){ j._status = r.status; return j; }); });
+  }
+
+  function carregar(){
+    return chamar('GET').then(function(j){
+      if(j._status === 200){ TODOS = j.leads || []; $('login').hidden = true; $('app').hidden = false; $('b-sair').hidden = false; montarOrigens(); render(); return; }
+      try{ sessionStorage.removeItem('leads_senha'); }catch(e){}
+      $('login').hidden = false; $('app').hidden = true;
+      $('login-msg').hidden = false;
+      $('login-msg').textContent = j.erro === 'sem_senha' ? 'Ainda não há senha cadastrada. No Netlify, vá em Site configuration → Environment variables e crie PAINEL_SENHA. Depois faça um novo deploy.' : 'Senha incorreta.';
+    }).catch(function(){ $('login-msg').hidden = false; $('login-msg').textContent = 'Não consegui falar com o servidor. Tente de novo.'; });
+  }
+
+  function montarOrigens(){
+    var atual = $('f-ori').value, oris = {};
+    TODOS.forEach(function(l){ oris[l.origem] = 1; });
+    $('f-ori').innerHTML = '<option value="">Todas</option>' + Object.keys(oris).sort().map(function(o){ return '<option value="' + esc(o) + '">' + esc(NOME_ORI[o] || o) + '</option>'; }).join('');
+    $('f-ori').value = atual;
+  }
+
+  function filtrados(){
+    var dias = Number($('f-per').value), lim = Date.now() - dias * 864e5, ori = $('f-ori').value, sta = $('f-sta').value, tipo = $('f-tipo').value;
+    return TODOS.filter(function(l){
+      if(Date.parse(l.data) < lim) return false;
+      if(ori && l.origem !== ori) return false;
+      if(sta && l.status !== sta) return false;
+      if(tipo === 'pme' && l.modo !== 'pme') return false;
+      if(tipo === 'pf' && l.modo !== 'pf') return false;
+      if(tipo === '10' && !(l.modo === 'pme' && l.vidas >= 10)) return false;
+      return true;
+    });
+  }
+
+  function barras(alvo, pares){
+    var max = Math.max.apply(null, pares.map(function(p){ return p[1]; }).concat([1]));
+    $(alvo).innerHTML = pares.length ? pares.map(function(p){
+      return '<div class="barra"><span>' + esc(p[0]) + '</span><div class="trilho"><div class="cheio" style="width:' + Math.round(p[1] / max * 100) + '%"></div></div><b>' + p[1] + '</b></div>';
+    }).join('') : '<div class="vazio">Sem dados no período.</div>';
+  }
+
+  function render(){
+    var ls = filtrados();
+    var pme = ls.filter(function(l){ return l.modo === 'pme'; });
+    var dez = pme.filter(function(l){ return l.vidas >= 10; });
+    var vidas = ls.reduce(function(s, l){ return s + (l.vidas || 0); }, 0);
+    var fechou = ls.filter(function(l){ return l.status === 'fechou'; }).length;
+    var semRetorno = ls.filter(function(l){ return l.status === 'novo'; }).length;
+    $('kpis').innerHTML = [
+      [ls.length, 'leads no período'], [pme.length, 'empresas (PME/MEI)'], [dez.length, 'empresas com 10+ vidas'],
+      [vidas, 'vidas cotadas'], [semRetorno, 'ainda sem contato'], [fechou + (ls.length ? ' (' + Math.round(fechou / ls.length * 100) + '%)' : ''), 'fecharam']
+    ].map(function(k){ return '<div class="kpi"><b>' + k[0] + '</b><span>' + k[1] + '</span></div>'; }).join('');
+
+    var oris = {}; ls.forEach(function(l){ var n = NOME_ORI[l.origem] || l.origem; oris[n] = (oris[n] || 0) + 1; });
+    barras('g-origem', Object.keys(oris).map(function(k){ return [k, oris[k]]; }).sort(function(a, b){ return b[1] - a[1]; }));
+    barras('g-funil', ['novo', 'chamei', 'negociando', 'fechou', 'perdido'].map(function(s){ return [NOME_STA[s], ls.filter(function(l){ return l.status === s; }).length]; }));
+
+    $('lista').innerHTML = ls.length ? ls.map(function(l){
+      var tipo = l.modo === 'pme' ? (l.tipo === 'mei' ? 'MEI' : 'PME') : 'Pessoa física';
+      var quente = l.modo === 'pme' && l.vidas >= 10;
+      var planos = (l.planos || []).map(function(p){ return esc(p.nome) + ' · ' + brl(p.total); }).join('<br>');
+      var msg = 'Olá, ' + (l.nome || '').split(' ')[0] + '! Aqui é o Rhuann, corretor de planos de saúde. Vi que você fez uma cotação no meu site' + (l.empresa ? ' para a ' + l.empresa : '') + '. Posso te ajudar a escolher o melhor plano?';
+      var zap = 'https://wa.me/55' + String(l.tel).replace(/^55/, '') + '?text=' + encodeURIComponent(msg);
+      return '<tr>' +
+        '<td data-t="Data">' + dataBR(l.data) + '</td>' +
+        '<td data-t="Cliente"><b>' + esc(l.nome) + '</b>' + (l.empresa ? '<br>' + esc(l.empresa) : '') + '<div class="peq">' + esc(l.tel) + '</div></td>' +
+        '<td data-t="Cotação"><span class="tag' + (quente ? ' quente' : '') + '">' + tipo + ' · ' + l.vidas + (l.vidas === 1 ? ' vida' : ' vidas') + '</span>' +
+          '<div class="peq">' + esc(NOME_CID[l.cidade] || l.cidade || '') + (l.hospital ? ' · hospital: ' + esc(l.hospital) : '') + (l.atual ? '<br>Plano atual: ' + esc(l.atual) : '') + '</div>' +
+          (planos ? '<div class="peq" style="margin-top:4px">' + planos + '</div>' : '') + '</td>' +
+        '<td data-t="Origem">' + esc(NOME_ORI[l.origem] || l.origem) + (l.campanha ? '<div class="peq">' + esc(l.campanha) + '</div>' : '') + '</td>' +
+        '<td data-t="Status"><select data-id="' + esc(l.id) + '" class="sta">' + Object.keys(NOME_STA).map(function(s){ return '<option value="' + s + '"' + (s === l.status ? ' selected' : '') + '>' + NOME_STA[s] + '</option>'; }).join('') + '</select></td>' +
+        '<td data-t="Ações"><div class="acoes"><a class="btn mini" target="_blank" rel="noopener" href="' + esc(zap) + '">WhatsApp</a>' +
+          (l.proposta ? '<a class="btn mini sec" target="_blank" rel="noopener" href="' + esc(l.proposta) + '">Proposta</a>' : '') +
+          '<button class="btn mini perigo" type="button" data-del="' + esc(l.id) + '">Excluir</button></div></td>' +
+      '</tr>';
+    }).join('') : '<tr><td colspan="6" class="vazio">Nenhum lead com esses filtros.</td></tr>';
+  }
+
+  function csv(){
+    var ls = filtrados(), linhas = [['Data', 'Nome', 'WhatsApp', 'Empresa', 'Tipo', 'Vidas', 'Idades', 'Cidade', 'Hospital', 'Plano atual', 'Planos escolhidos', 'Origem', 'Campanha', 'Status', 'Proposta']];
+    ls.forEach(function(l){
+      linhas.push([dataBR(l.data), l.nome, l.tel, l.empresa, l.modo === 'pme' ? (l.tipo === 'mei' ? 'MEI' : 'PME') : 'PF', l.vidas, (l.idades || []).join(' '), NOME_CID[l.cidade] || l.cidade,
+        l.hospital, l.atual, (l.planos || []).map(function(p){ return p.nome + ' ' + brl(p.total); }).join(' | '), NOME_ORI[l.origem] || l.origem, l.campanha, NOME_STA[l.status] || l.status, l.proposta]);
+    });
+    var txt = '﻿' + linhas.map(function(r){ return r.map(function(c){ return '"' + String(c == null ? '' : c).replace(/"/g, '""') + '"'; }).join(';'); }).join('\n');
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([txt], { type:'text/csv;charset=utf-8' }));
+    a.download = 'leads-cotador-' + new Date().toISOString().slice(0, 10) + '.csv';
+    a.click();
+  }
+
+  $('f-login').addEventListener('submit', function(e){
+    e.preventDefault();
+    try{ sessionStorage.setItem('leads_senha', $('senha').value); }catch(err){}
+    carregar();
+  });
+  document.addEventListener('change', function(e){
+    if(e.target.matches('#f-per,#f-ori,#f-sta,#f-tipo')) render();
+    if(e.target.classList.contains('sta')){
+      var id = e.target.dataset.id, st = e.target.value;
+      chamar('PATCH', { id:id, status:st }).then(function(j){
+        if(j._status === 200){ TODOS.forEach(function(l){ if(l.id === id) l.status = st; }); render(); }
+      });
+    }
+  });
+  document.addEventListener('click', function(e){
+    var t = e.target.closest('button'); if(!t) return;
+    if(t.id === 'b-atual') carregar();
+    else if(t.id === 'b-csv') csv();
+    else if(t.id === 'b-sair'){ try{ sessionStorage.removeItem('leads_senha'); }catch(err){} location.reload(); }
+    else if(t.dataset.del){
+      if(!confirm('Excluir este lead de vez? Use quando o cliente pedir a exclusão dos dados.')) return;
+      chamar('DELETE', null, '?id=' + encodeURIComponent(t.dataset.del)).then(function(j){
+        if(j._status === 200){ TODOS = TODOS.filter(function(l){ return l.id !== t.dataset.del; }); render(); }
+      });
+    }
+  });
+
+  if(senha()) carregar();
+})();
+</script>
+</body>
+</html>
