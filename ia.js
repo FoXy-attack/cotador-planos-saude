@@ -175,6 +175,17 @@
     return { promessa: Promise.resolve({ texto: null, erro: 'sem-microfone' }), parar: function () {}, cancelar: function () {} };
   }
 
+  // Entre as interpretações do microfone, fica com a que tem mais palavras do nosso assunto
+  // (operadoras, hospitais, bairros, termos de plano e números).
+  var VOCAB = /\b(amil|bradesco|sul ?am[eé]rica|alice|porto|hapvida|notre ?dame|prevent|med ?s[eê]nior|s[aã]o crist[oó]v[aã]o|transmontano|s[aã]o miguel|einstein|s[ií]rio|liban[eê]s|benefic[eê]ncia|portuguesa|oswaldo|samaritano|s[aã]o luiz|s[aã]o camilo|santa catarina|leforte|hcor|nove de julho|santa joana|pro matre|sabar[aá]|car[eê]ncia|coparticipa[cç][aã]o|reembolso|enfermaria|apartamento|cnpj|mei|ltda|plano|hospital|zona (leste|norte|sul|oeste)|mooca|tatuap[eé]|itaquera|penha|santana|pinheiros|moema|ipiranga|lapa|butant[aã]|santo amaro|anos?|reais)\b/gi;
+  function melhorAlternativa(res) {
+    var melhor = res[0].transcript, nota = -1;
+    for (var k = 0; k < res.length; k++) {
+      var t = res[k].transcript || '', n = (t.match(VOCAB) || []).length * 2 + (t.match(/\d+/g) || []).length + (res[k].confidence || 0);
+      if (n > nota) { nota = n; melhor = t; }
+    }
+    return melhor;
+  }
   function escutarNavegador(op) {
     var finais = '', parcial = '', acabou = false, parando = false, cancelado = false, falou = false;
     var tSil = null, tLim = null, rec = null, reinicios = 0, inicio = Date.now(), erro = null, fimFn;
@@ -193,13 +204,13 @@
     function iniciarSessao() {
       var base = finais;
       rec = new SRClasse();
-      rec.lang = 'pt-BR'; rec.interimResults = true; rec.maxAlternatives = 1;
+      rec.lang = 'pt-BR'; rec.interimResults = true; rec.maxAlternatives = 5;
       // No Android o modo contínuo repete frases; lá cada sessão pega uma frase e reinicia.
       rec.continuous = !ANDROID;
       rec.onresult = function (ev) {
         var f = '', p = '';
         for (var i = 0; i < ev.results.length; i++) {
-          var t = ev.results[i][0].transcript;
+          var t = ev.results[i].isFinal ? melhorAlternativa(ev.results[i]) : ev.results[i][0].transcript;
           if (ev.results[i].isFinal) f += ' ' + t; else p += ' ' + t;
         }
         finais = (base + ' ' + f).replace(/\s+/g, ' ').trim();

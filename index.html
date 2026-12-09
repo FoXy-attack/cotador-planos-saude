@@ -28,12 +28,13 @@
 <style>
   :root{
     --tinta:#12302C; --tinta2:#1D4A44; --papel:#F5F8F6; --menta:#DCEFE6; --menta2:#EEF7F2; --esm:#0A8A64; --esm2:#087454;
-    --grifo:#FFE066; --linha:#D5E2DC; --txt:#12302C; --txt2:#45605A; --muted:#6A817B;
+    --grifo:#FFD9CE; --impacto:#FF6B4A; --impacto2:#F2603F; --impacto-txt:#12302C; --linha:#D5E2DC; --txt:#12302C; --txt2:#45605A; --muted:#6A817B;
     --ok:#0A7350; --okbg:#E2F4EA; --warn:#8A4B00; --warnbg:#FFF1D6; --erro:#9B2C1F; --errobg:#FDEDEA;
     --titulo:"Schibsted Grotesk",ui-sans-serif,system-ui,sans-serif; --corpo:"Atkinson Hyperlegible",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
   }
   *{box-sizing:border-box;min-width:0}
-  body{margin:0;font-family:var(--corpo);font-size:16px;background:var(--papel);color:var(--txt);line-height:1.55;overflow-x:clip;-webkit-font-smoothing:antialiased}
+  [hidden]{display:none !important}
+  body{margin:0;font-family:var(--corpo);font-size:16px;background:var(--papel);color:var(--txt);line-height:1.55;overflow-x:hidden;overflow-x:clip;-webkit-font-smoothing:antialiased}
   h1,h2,h3{font-family:var(--titulo);letter-spacing:-.01em;line-height:1.12}
   a{color:var(--esm2)}
   :focus-visible{outline:3px solid #2F7DF6;outline-offset:2px}
@@ -41,7 +42,7 @@
   .tnum{font-variant-numeric:tabular-nums}
 
   /* topo */
-  .topo{border-bottom:1px solid var(--linha);background:rgba(245,248,246,.92);backdrop-filter:saturate(1.4) blur(8px);position:sticky;top:0;z-index:30}
+  .topo{border-bottom:1px solid var(--linha);background:rgba(245,248,246,.92);-webkit-backdrop-filter:saturate(1.4) blur(8px);backdrop-filter:saturate(1.4) blur(8px);position:sticky;top:0;z-index:30}
   .nav{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:64px}
   .marca{display:flex;align-items:center;gap:10px;font-family:var(--titulo);font-weight:700;font-size:17px;line-height:1.15}
   .marca i{font-style:normal;display:inline-flex;width:38px;height:38px;border-radius:12px;background:var(--tinta);color:#fff;align-items:center;justify-content:center;font-size:15px}
@@ -84,11 +85,15 @@
   .hint{font-size:13.5px;color:var(--muted)}
   .form .hint{color:#9DBDB3}
 
-  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1.5px solid var(--esm);background:var(--esm);color:#fff;border-radius:12px;padding:0 18px;min-height:48px;font:inherit;font-size:15.5px;font-weight:700;cursor:pointer;text-decoration:none;transition:background .15s}
-  .btn:hover{background:var(--esm2);border-color:var(--esm2)}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1.5px solid var(--tinta);background:var(--tinta);color:#fff;border-radius:12px;padding:0 18px;min-height:48px;font:inherit;font-size:15.5px;font-weight:700;cursor:pointer;text-decoration:none;transition:background .15s}
+  .btn:hover{background:var(--tinta2);border-color:var(--tinta2)}
   .btn.sec{background:#fff;color:var(--tinta);border-color:var(--linha)}
   .btn.sec:hover{border-color:var(--tinta)}
-  .btn.verde{background:var(--esm);border-color:var(--esm)}
+  .btn.verde,.btn.cta{background:var(--impacto);border-color:var(--impacto);color:var(--impacto-txt)}
+  .btn.verde:hover,.btn.cta:hover{background:var(--impacto2);border-color:var(--impacto2)}
+  .btn.zapb{background:#fff;color:var(--tinta);border-color:var(--linha)}
+  .btn.zapb::before{content:"";width:10px;height:10px;border-radius:50%;background:#25D366}
+  .btn.zapb:hover{border-color:var(--tinta)}
   .btn:disabled{opacity:.45;cursor:not-allowed}
 
   /* resultados */
@@ -133,7 +138,8 @@
   .barra .wrap{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:0}
   .barra .esc{display:flex;gap:6px;align-items:center;flex-wrap:wrap;font-size:15px}
   .barra .hint{color:#9DBDB3}
-  .barra .btn{background:var(--grifo);border-color:var(--grifo);color:var(--tinta)}
+  .barra .btn{background:var(--impacto);border-color:var(--impacto);color:var(--impacto-txt)}
+  .barra .btn:hover{background:var(--impacto2);border-color:var(--impacto2)}
 
   /* assistente */
   #assistente-sec{background:#fff;border:1px solid var(--linha);border-radius:24px;padding:24px}
@@ -151,13 +157,16 @@
   [class*="netlify-badge"],[id*="netlify-badge"],a[href*="netlify.com"][style*="fixed"],#netlify-drawer,netlify-drawer{display:none !important}
   .flutua{z-index:30 !important;margin-bottom:env(safe-area-inset-bottom)}
 @media (max-width:380px){#zap-topo{display:none !important}.flutua{min-height:48px;padding:0 14px;font-size:15px}}
+  .pdf-pronto{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);z-index:60;background:#fff;border:1px solid #D5E2DC;border-radius:16px;box-shadow:0 10px 30px rgba(18,48,44,.25);padding:16px 44px 16px 18px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;max-width:92vw}
+  .pdf-pronto p{margin:0;width:100%;font-weight:600;color:#12302C}.pdf-pronto .btn-pdf,.pdf-pronto .btn-pdf2{min-height:46px;padding:0 18px;border-radius:12px;font:inherit;font-weight:700;display:inline-flex;align-items:center;text-decoration:none;cursor:pointer}
+  .pdf-pronto .btn-pdf{background:#12302C;color:#fff;border:0}.pdf-pronto .btn-pdf2{background:#25D366;color:#0b2b17;border:0}.pdf-fechar{position:absolute;top:8px;right:10px;border:0;background:none;font-size:22px;cursor:pointer;color:#45605A}
   .ajuda-idade{display:block;font-size:13.5px;font-weight:400;opacity:.85;margin-top:6px;line-height:1.4}
   footer{padding:34px 0 130px;font-size:13.5px;color:var(--muted);border-top:1px solid var(--linha);margin-top:20px}
 
   .preco .faixas-p{display:block;font-size:12.5px;color:var(--muted);line-height:1.4;margin-top:4px}
   /* selos */
   .selos{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 6px}
-  .selo{font-size:12px;font-weight:700;border-radius:999px;padding:2px 10px;background:var(--grifo);color:var(--tinta)}
+  .selo{font-size:12px;font-weight:700;border-radius:999px;padding:2px 10px;background:var(--menta);color:var(--tinta)}
   .selo.verde{background:var(--esm);color:#fff}
   /* comparar */
   .barra .acoes{display:flex;gap:8px;flex-wrap:wrap}
@@ -191,7 +200,7 @@
   section.sobre p{max-width:62ch}
   @media(max-width:600px){section.sobre{grid-template-columns:1fr;text-align:left;padding:20px}section.sobre img{width:96px;height:96px}}
   /* botão fixo de cotar no celular */
-  .cotar-fixo{position:fixed;left:16px;bottom:16px;z-index:16;display:none;background:var(--grifo);color:var(--tinta);border:0;border-radius:999px;min-height:52px;padding:0 20px;font:inherit;font-weight:800;font-size:16px;box-shadow:0 10px 24px rgba(18,48,44,.22);cursor:pointer}
+  .cotar-fixo{position:fixed;left:16px;bottom:16px;z-index:16;display:none;background:var(--impacto);color:var(--impacto-txt);border:0;border-radius:999px;min-height:52px;padding:0 20px;font:inherit;font-weight:800;font-size:16px;box-shadow:0 10px 24px rgba(18,48,44,.22);cursor:pointer}
   @media(max-width:760px){.cotar-fixo.on{display:inline-flex;align-items:center}}
   /* modais */
   .modal{position:fixed;inset:0;background:rgba(18,48,44,.55);z-index:40;display:flex;align-items:flex-end;justify-content:center;padding:0}
@@ -334,7 +343,7 @@
       <h2 id="t-sobre">Quem vai cuidar do seu plano</h2>
       <p><b>Rhuann Carvalho</b>, corretor de planos de saúde há 3 anos em São Paulo. Atendo empresas, do MEI às equipes com dezenas de funcionários, e famílias que querem pagar menos sem perder o hospital de confiança.</p>
       <p>Comparo as operadoras com você, explico as regras sem complicação e acompanho a contratação até o plano começar a valer. Você não paga nada a mais por isso.</p>
-      <a class="btn verde" id="sobre-zap" href="#" target="_blank" rel="noopener">Falar comigo no WhatsApp</a>
+      <a class="btn zapb" id="sobre-zap" href="#" target="_blank" rel="noopener">Falar comigo no WhatsApp</a>
     </div>
   </section>
 
@@ -560,12 +569,16 @@
   function renderBarra(){
     var on = ultimo && S.sel.length;
     $('barra').classList.toggle('on', !!on);
+    setTimeout(posFlutua, 0);
     if(!on) return;
     var ps = S.sel.map(function(k){ return M.acharPlano(S.mode, S.ct, k, ultimo.counts); }).filter(Boolean);
     $('b-comparar').hidden = ps.length < 2;
     $('esc-txt').innerHTML = ps.map(function(p){ return M.logoHtml(p.opId, 28, p.opLabel); }).join('') + ' <b>' + ps.length + (ps.length===1?' plano escolhido':' planos escolhidos') + '</b> <span class="hint">(até 4)</span>';
   }
 
+  // o botão flutuante do WhatsApp sobe acima da barra de planos escolhidos, para não cobrir os botões dela
+  function posFlutua(){ var b = $('barra'), f = $('zap-flut'); if(!f || !b) return; f.style.bottom = b.classList.contains('on') ? (b.offsetHeight + 12) + 'px' : ''; }
+  window.addEventListener('resize', function(){ posFlutua(); });
   function abrirModal(id){ $(id).hidden = false; document.body.style.overflow = 'hidden'; var f = $(id).querySelector('input,button'); if(f) f.focus(); }
   function fecharModal(id){ $(id).hidden = true; document.body.style.overflow = ''; }
 
@@ -699,7 +712,8 @@
   });
   // o assistente da ligação preenche o cotador sozinho (idades, tipo de plano, hospital)
   if(window.Conversa) Conversa.configurar({
-    ctx: ctxIA,
+    ctx: ctxAgente,
+    escolhidos: function(){ return S.sel.slice(); },
     idades: function(){ return M.parseAges($('idades').value).idades; },
     preencher: function(d){
       if(d.modo && d.modo !== S.mode){ S.mode = d.modo; S.sel = []; S.aberta = null; }
@@ -719,15 +733,90 @@
       if($('f-lead').requestSubmit) $('f-lead').requestSubmit(); else $('f-lead').dispatchEvent(new Event('submit', { cancelable:true }));
     },
     // gera o PDF da comparação com os planos que o assistente indicou
-    pdf: function(keys){
-      var c = ctxIA(); if(!c) return;
-      var validos = (keys || []).filter(function(k){ return c.todos.some(function(p){ return p.key === k; }); });
-      if(validos.length < 2) validos = c.todos.slice().sort(function(a,b){ return a.total - b.total; }).slice(0, 3).map(function(p){ return p.key; });
-      S.sel = validos.slice(0, M.MAX_PLANOS); render();
-      montarComparacao(); abrirModal('m-cmp'); evento('pdf_pelo_assistente');
-      setTimeout(function(){ $('cmp-pdf').click(); }, 700);
-    }
+    pdf: function(keys){ gerarPdfArquivo(keys); }
   });
+  // contexto do agente: sempre todos os planos cotados, mesmo com planos escolhidos na tela
+  function ctxAgente(){
+    if(!ultimo || !ultimo.grupos || !ultimo.grupos.length) return null;
+    var todos = [];
+    ultimo.grupos.forEach(function(g){ g.vis.forEach(function(pl){ var a = M.acharPlano(S.mode, S.ct, pl.key, ultimo.counts); if(a) todos.push(a); }); });
+    return { planos:todos, todos:todos, modo:S.mode, hosp:$('hosp').value.trim() ? [$('hosp').value.trim()] : [] };
+  }
+  // PDF de verdade (arquivo), gerado no aparelho: funciona no celular e no fim da ligação
+  function carregarJsPdf(){
+    return new Promise(function(ok, erro){
+      if(window.jspdf) return ok(window.jspdf.jsPDF);
+      var sc = document.createElement('script'); sc.src = 'jspdf.min.js';
+      sc.onload = function(){ ok(window.jspdf.jsPDF); }; sc.onerror = erro; document.head.appendChild(sc);
+    });
+  }
+  function gerarPdfArquivo(keys){
+    var c = ctxAgente(); if(!c) return;
+    var ps = (keys || []).map(function(k){ return c.todos.filter(function(p){ return p.key === k; })[0]; }).filter(Boolean);
+    if(ps.length < 2) ps = c.todos.slice().sort(function(a,b){ return a.total - b.total; }).slice(0, 3);
+    ps = ps.slice(0, 4);
+    S.sel = ps.map(function(p){ return p.key; }); render();
+    evento('pdf_pelo_assistente');
+    var aviso = $('ia-pdf-aviso'); if(aviso) aviso.remove();
+    carregarJsPdf().then(function(JsPDF){
+      var d = new JsPDF({ unit:'mm', format:'a4' }), y = 18, W = 210, mx = 16;
+      var verde = [18,48,44];
+      d.setFillColor(18,48,44); d.rect(0, 0, W, 30, 'F');
+      d.setTextColor(255,255,255); d.setFont('helvetica','bold'); d.setFontSize(16); d.text('Cotação de planos de saúde', mx, 14);
+      d.setFont('helvetica','normal'); d.setFontSize(10);
+      d.text('Rhuann Carvalho · Corretor de planos de saúde · WhatsApp (11) 98609-4177', mx, 21);
+      d.text('CNPJ 60.687.822/0001-14 · ' + new Date().toLocaleDateString('pt-BR'), mx, 26);
+      y = 40; d.setTextColor(30,30,30); d.setFontSize(11);
+      var ids = M.parseAges($('idades').value).idades;
+      d.text('Pessoas: ' + ids.length + ' (idades ' + ids.join(', ') + ') · ' + (S.mode === 'pf' ? 'Pessoa física' : (S.ct === 'mei' ? 'Empresa (MEI)' : 'Empresa (LTDA/ME/EPP)')) + ' · São Paulo capital', mx, y); y += 8;
+      ps.forEach(function(p, i){
+        var hosp = (p.rede || []).map(function(h){ return h.name; }).filter(function(n){ return /^(h\b|h\.|hosp|hospital)|einstein|sirio|s[ií]rio|oswaldo|samaritano|s[aã]o luiz|bp|leforte|nove de julho|santa catarina|s[aã]o camilo/i.test(n); }).slice(0, 8).map(function(n){ return n.replace(/^H\.? e Mat\.?\s*/i,'Hospital e Maternidade ').replace(/^H\s+/,'Hospital ').replace(/^Hosp\.?\s+/i,'Hospital '); });
+        var alt = 30 + Math.ceil(hosp.join(', ').length / 95) * 5 + p.linhas.length * 5;
+        if(y + alt > 280){ d.addPage(); y = 18; }
+        d.setDrawColor(200,215,210); d.setFillColor(i === 0 ? 236 : 248, i === 0 ? 246 : 250, i === 0 ? 242 : 249); d.roundedRect(mx, y, W - 2*mx, alt, 3, 3, 'FD');
+        d.setTextColor(verde[0], verde[1], verde[2]); d.setFont('helvetica','bold'); d.setFontSize(13);
+        d.text(p.nome, mx + 5, y + 8);
+        d.setFontSize(14); d.text(M.fmt(p.total) + ' /mês', W - mx - 5, y + 8, { align:'right' });
+        d.setTextColor(60,60,60); d.setFont('helvetica','normal'); d.setFontSize(10);
+        d.text('Quarto: ' + (p.acomodacao || '-') + ' · Coparticipação: ' + (p.copart === 'sem' ? 'não' : (p.copart === 'parcial' ? 'parcial' : 'sim')) + ' · Rede: ' + (p.rede ? p.rede.length : 0) + ' hospitais e unidades', mx + 5, y + 15);
+        var yy = y + 21;
+        p.linhas.forEach(function(l){ d.text('• ' + l.faixa + ' anos: ' + M.fmt(l.unit) + (l.vidas > 1 ? ' cada (' + l.vidas + ' pessoas)' : ''), mx + 5, yy); yy += 5; });
+        if(hosp.length){ var linhas = d.splitTextToSize('Hospitais: ' + hosp.join(', '), W - 2*mx - 10); d.text(linhas, mx + 5, yy + 1); }
+        y += alt + 5;
+      });
+      if(y > 255){ d.addPage(); y = 18; }
+      d.setFontSize(8.5); d.setTextColor(110,110,110);
+      d.text(d.splitTextToSize('Valores de tabela (' + M.VIGENCIA + '), sujeitos a análise, aceitação e reajustes das operadoras. Todos os planos cobrem, no mínimo, o Rol de Procedimentos da ANS. Para fechar ou tirar dúvidas: WhatsApp (11) 98609-4177 · cotador-rhuann.netlify.app', W - 2*mx), mx, y + 4);
+      var nome = 'cotacao-planos-rhuann-' + new Date().toISOString().slice(0,10) + '.pdf';
+      var blob0 = d.output('blob');
+      // dentro do app do Claude (versão de teste), o download passa pela permissão do próprio Claude
+      if(window.claude && window.claude.use){
+        window.claude.use('downloads').then(function(dl){
+          if(!dl){ d.save(nome); mostrarBotaoPdf(blob0, nome, null); return; }
+          mostrarBotaoPdf(blob0, nome, null, dl);
+          dl.save({ filename:nome, data:blob0 }).catch(function(){});
+        });
+        return;
+      }
+      try{
+        var blob = blob0, arq = new File([blob], nome, { type:'application/pdf' });
+        if(navigator.canShare && navigator.canShare({ files:[arq] }) && /Android|iPhone|iPad/i.test(navigator.userAgent)){
+          mostrarBotaoPdf(blob, nome, arq);
+        } else { d.save(nome); mostrarBotaoPdf(blob, nome, null); }
+      }catch(e){ d.save(nome); }
+    }).catch(function(){ montarComparacao(); abrirModal('m-cmp'); setTimeout(function(){ $('cmp-pdf').click(); }, 500); });
+  }
+  // botão grande para baixar/compartilhar: o celular só deixa compartilhar arquivo com um toque da pessoa
+  function mostrarBotaoPdf(blob, nome, arq, dl){
+    var url = URL.createObjectURL(blob);
+    var box = document.createElement('div'); box.id = 'ia-pdf-aviso'; box.className = 'pdf-pronto';
+    box.innerHTML = '<p>Seu PDF com as opções está pronto.</p><a class="btn-pdf" download></a>' + (arq ? '<button type="button" class="btn-pdf2">Compartilhar no WhatsApp</button>' : '') + '<button type="button" class="pdf-fechar" aria-label="Fechar">×</button>';
+    var a = box.querySelector('a'); a.href = url; a.download = nome; a.textContent = 'Baixar PDF';
+    if(dl) a.onclick = function(e){ e.preventDefault(); dl.save({ filename:nome, data:blob }).catch(function(){}); };
+    if(arq) box.querySelector('.btn-pdf2').onclick = function(){ navigator.share({ files:[arq], title:'Cotação de planos de saúde' }).catch(function(){}); };
+    box.querySelector('.pdf-fechar').onclick = function(){ box.remove(); };
+    document.body.appendChild(box);
+  }
   // leva para o WhatsApp as dúvidas que o cliente já tirou
   function duvidasFeitas(){
     var q = assist.historico.filter(function(m){ return m.role === 'user'; }).map(function(m){ return '- ' + m.content; });

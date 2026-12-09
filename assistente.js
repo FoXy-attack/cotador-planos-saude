@@ -5,11 +5,11 @@
   var M = global.Motor;
   /* ---------- hospitais por operadora e por região ---------- */
   var ZONAS = {
-    'Centro': ['bela vista','b vista','centro','se','liberdade','consolacao','santa cecilia','vila buarque','higienopolis','cambuci','aclimacao','bras','caninde','republica'],
-    'Zona Sul': ['brooklin paulista','brooklin','campo belo','cantinho do ceu','capao redondo','chacara santo antonio','ibirapuera','indianopolis','moema','ipiranga','jardim leonor','jardim umuarama','paraiso','shopping paulista','santo amaro','saude','vila da saude','vila clementino','vila congonhas','vila mariana','vila nova conceicao','vila parque jabaquara','jabaquara','jardim das acacias','jardim campo grande','vila firmiano pinto','vila monumento','morumbi','campo limpo','interlagos','socorro'],
-    'Zona Oeste': ['butanta','cerqueira cesar','jardim america','jardim paulista','lapa','perdizes','pinheiros','sumarezinho','vila pompeia','pompeia','vila romana','agua branca','vila jaguara','vila progredior','cidade jardim','real parque','itaim bibi','vila olimpia','barra funda'],
-    'Zona Norte': ['carandiru','jardim sao paulo','parada inglesa','parque novo mundo','santana','tucuruvi','vila maria alta','vila maria','agua fria','jardim jaragua','jardim jaragua, sao domingos','sao domingos','pirituba','casa verde','freguesia do o','limao'],
-    'Zona Leste': ['alto da mooca','analia franco','belenzinho','ermelino matarazzo','itaquera','mooca','penha de franca','penha','quarta parada','sao mateus','sao miguel paulista','tatuape','vila alpina','vila campanela','vila formosa','vila gomes cardim','vila matilde','vila prudente','vila regente feijo','cidade nitro operaria','colonia zona leste','jardim helena','jardim belem','jardim pedro jose nunes','jardim santa terezinha','jardim santa terezinha, zona leste','vila iolanda/lajeado','vila carmosina','guaianases','itaim paulista','aricanduva'],
+    'Centro': ['bela vista','b vista','centro','se','liberdade','consolacao','santa cecilia','vila buarque','higienopolis','cambuci','aclimacao','bras','caninde','republica','pari','canindé','luz','bom retiro','glicerio'],
+    'Zona Sul': ['brooklin paulista','brooklin','campo belo','cantinho do ceu','capao redondo','chacara santo antonio','ibirapuera','indianopolis','moema','ipiranga','jardim leonor','jardim umuarama','paraiso','shopping paulista','santo amaro','saude','vila da saude','vila clementino','vila congonhas','vila mariana','vila nova conceicao','vila parque jabaquara','jabaquara','jardim das acacias','jardim campo grande','vila firmiano pinto','vila monumento','morumbi','campo limpo','interlagos','socorro','jardim angela','grajau','parelheiros','cidade ademar','vila andrade','sacoma','cursino','cidade dutra','pedreira','jardim sao luis','americanopolis'],
+    'Zona Oeste': ['butanta','cerqueira cesar','jardim america','jardim paulista','lapa','perdizes','pinheiros','sumarezinho','vila pompeia','pompeia','vila romana','agua branca','vila jaguara','vila progredior','cidade jardim','real parque','itaim bibi','vila olimpia','barra funda','vila leopoldina','alto de pinheiros','rio pequeno','jaguare','vila sonia','raposo tavares','vila madalena'],
+    'Zona Norte': ['carandiru','jardim sao paulo','parada inglesa','parque novo mundo','santana','tucuruvi','vila maria alta','vila maria','agua fria','jardim jaragua','jardim jaragua, sao domingos','sao domingos','pirituba','casa verde','freguesia do o','limao','brasilandia','cachoeirinha','mandaqui','vila guilherme','vila medeiros','jacana','tremembe','perus','jaragua','vila nova cachoeirinha','imirim','lauzane paulista'],
+    'Zona Leste': ['alto da mooca','analia franco','belenzinho','ermelino matarazzo','itaquera','mooca','penha de franca','penha','quarta parada','sao mateus','sao miguel paulista','tatuape','vila alpina','vila campanela','vila formosa','vila gomes cardim','vila matilde','vila prudente','vila regente feijo','cidade nitro operaria','colonia zona leste','jardim helena','jardim belem','jardim pedro jose nunes','jardim santa terezinha','jardim santa terezinha, zona leste','vila iolanda/lajeado','vila carmosina','guaianases','itaim paulista','aricanduva','cidade tiradentes','sapopemba','agua rasa','belem','parque do carmo','iguatemi','lajeado','vila curuca','vila jacui','cangaiba','ponte rasa','artur alvim','carrao','cidade lider','jose bonifacio','sao lucas','vila ema','penha de franca'],
     'ABC': ['santo andre','sao bernardo do campo','sao bernardo','sao caetano do sul','sao caetano','diadema','maua','ribeirao pires'],
     'Grande SP': ['aruja','barueri','cabreuva','caieiras','cajamar','carapicuiba','cotia','ferraz de vasconcelos','franco da rocha','guararema','guarulhos','itapecerica da serra','itapevi','itaquaquecetuba','itupeva','jandira','osasco','suzano','taboao da serra','mogi das cruzes','santa isabel']
   };
@@ -39,7 +39,8 @@
 
   function q0(t){ return M.norm(t); }
   function hospitaisPorRegiao(q, c){
-    q = q.replace(/\b(avenida |av )?paulista\b/, 'bela vista');
+    if(/carencia|quanto tempo|prazo|cobre|cobertura/.test(q)) return null;
+    q = q.replace(/\b(avenida |av )?paulista\b/, 'bela vista').replace(/pronto.?socorro/g, 'pronto atendimento');
     var op = null; OPS.forEach(function(o){ if(!op && o[1].test(q)) op = o[0]; });
     var zona = null;
     var mz = q.match(/zona (sul|norte|leste|oeste)/); if(mz) zona = 'Zona ' + mz[1].charAt(0).toUpperCase() + mz[1].slice(1);
@@ -238,7 +239,7 @@
       };
       defin = INTRO[tm] || '';
     }
-    var corta = function(t){ if(!geral) return t; var f = String(t).split(/(?<=\.)\s+/); var o = ''; for(var i = 0; i < f.length && (o + f[i]).length < 150; i++) o += (o ? ' ' : '') + f[i]; if(!o){ o = String(t).slice(0, 140).replace(/\s+\S*$/, '') + '…'; } return o; };
+    var corta = function(t){ if(!geral) return t; var f = String(t).replace(/\.\s+/g, '.\u0001').split('\u0001'); var o = ''; for(var i = 0; i < f.length && (o + f[i]).length < 150; i++) o += (o ? ' ' : '') + f[i]; if(!o){ o = String(t).slice(0, 140).replace(/\s+\S*$/, '') + '…'; } return o; };
     var nomePlano = function(o){ var p = c.foco && (c.planos || []).filter(function(x){ return x.opLabel === o; })[0]; return p ? 'No ' + p.nome : 'Na ' + o; };
     var querIncluir = /colocar|coloca|incluir|inclui|inclusao|aceita|entrar|entra |entra$|dependente|agregad|botar|por no plano|pode ter|consigo/.test(q);
     if(tm === 'dependentes' && !querIncluir) return null;
@@ -296,7 +297,7 @@
     [/(voce|vc|tu) (e|eh) (um )?(robo|bot|ia|humano|gente|pessoa|real)|(e|eh) (um )?(robo|bot)\b|falando com (um )?(robo|humano|pessoa)/, 'Sou o assistente virtual do cotador do Rhuann Carvalho, corretor de planos de saúde. Respondo dúvidas sobre os planos, regras e hospitais na hora. Para a proposta, negociação e casos especiais, o Rhuann te atende pessoalmente pelo WhatsApp.'],
     [/falar com (o )?(corretor|rhuann|alguem|atendente|humano|pessoa)|me (liga|ligue|chama)|(seu|qual o|teu) (whatsapp|zap|telefone|numero|contato)|quem (e|eh) (o )?rhuann/, { t: 'O Rhuann Carvalho é corretor de planos de saúde em São Paulo e atende pelo WhatsApp (11) 98609-4177. Toque no botão abaixo para mandar a sua mensagem direto para ele:', zap: true, contato: true }],
     [/(seguro|seguranca|confiavel|confiaveis|golpe|e verdade|e serio).*(dados|passar|voces|site|isso)|(meus )?dados (estao )?seguros|lgpd|confiaveis/, 'Sim. O cotador não pede CPF nem dados de saúde para mostrar os preços. Seu nome e WhatsApp só são usados para o Rhuann te mandar a proposta, como explica a política de privacidade (LGPD), e você pode pedir para apagar seus dados quando quiser. A contratação é feita direto com a operadora, com contrato registrado na ANS.'],
-    [/\bapp\b|aplicativo|clube de vantage|desconto (em|na) farmacia|farmacia|(?<!custo )beneficio/, function(c){ var R = global.RegrasOps ? RegrasOps.REGRAS : {}; var ops = (c.todos || []).map(function(p){ return p.opLabel; }).filter(function(x, i, a){ return a.indexOf(x) === i; }); var l = ops.filter(function(o){ return R[o] && R[o].abrangencia && /benef|aplicativo|app|farm|clube|telemedicina/i.test(R[o].abrangencia); }).map(function(o){ var t = R[o].abrangencia; var i = t.search(/Benef/i); return '• ' + o + ': ' + (i >= 0 ? t.slice(i) : t).slice(0, 200); }); return 'Quase todas as operadoras têm aplicativo com carteirinha digital, guia da rede e agendamento. Benefícios extras que tenho cadastrados:\n' + (l.length ? l.join('\n') : '• O Rhuann confirma os benefícios do plano escolhido.'); }],
+    [/\bapp\b|aplicativo|clube de vantage|desconto (em|na) farmacia|farmacia|(?:^|[^ ]|(?:^|[^o]|(?:^|[^t])o|(?:^|[^s])to|(?:^|[^u])sto|(?:^|[^c])usto) )beneficio/, function(c){ var R = global.RegrasOps ? RegrasOps.REGRAS : {}; var ops = (c.todos || []).map(function(p){ return p.opLabel; }).filter(function(x, i, a){ return a.indexOf(x) === i; }); var l = ops.filter(function(o){ return R[o] && R[o].abrangencia && /benef|aplicativo|app|farm|clube|telemedicina/i.test(R[o].abrangencia); }).map(function(o){ var t = R[o].abrangencia; var i = t.search(/Benef/i); return '• ' + o + ': ' + (i >= 0 ? t.slice(i) : t).slice(0, 200); }); return 'Quase todas as operadoras têm aplicativo com carteirinha digital, guia da rede e agendamento. Benefícios extras que tenho cadastrados:\n' + (l.length ? l.join('\n') : '• O Rhuann confirma os benefícios do plano escolhido.'); }],
     [/plano regional|regional ou nacional|nacional ou regional|o que (e|eh) (plano )?(regional|nacional)|(cobre|funciona|atende) (o )?brasil (todo|inteiro)|todo o brasil/, 'Plano nacional funciona no Brasil todo, na rede da operadora em cada estado. Plano regional ou municipal funciona só numa região (por exemplo, a Grande São Paulo); fora dela, só urgência e emergência em alguns casos. O regional costuma ser mais barato. No cotador, a abrangência aparece no nome ou nas informações de cada plano; pergunte "a Amil é nacional?" para ver uma operadora.'],
     [/exterior|fora do (brasil|pais)|internacional|outro pais|viagem internacional/, 'Os planos de saúde do Brasil cobrem atendimento só dentro do país. Alguns, como os da Bradesco Saúde e da MedSênior, incluem assistência em viagem, mas para fora do Brasil o recomendado é contratar um seguro viagem.'],
     [/segmentacao|so (hospitalar|ambulatorial)|plano (hospitalar|ambulatorial)|ambulatorial|hospitalar sem/, 'Segmentação é o que o plano cobre. Ambulatorial: consultas, exames e terapias, sem internação. Hospitalar: internações e cirurgias, sem consultas eletivas. Hospitalar com obstetrícia: inclui parto. Referência: o mais completo, com tudo. Os planos do cotador são, na maioria, ambulatorial + hospitalar com obstetrícia (a Prevent Sênior não cobre parto).'],
@@ -339,7 +340,7 @@
     }
     // troca de plano / portabilidade
     if(/trocar (de )?plano|mudar de plano|portabilidade|ja tenho (um )?plano|tenho (o |a )?(unimed|amil|bradesco|sulamerica|porto|hapvida|notredame|prevent|alice|medsenior|sao cristovao|golden|greenline|intermedica)\b|meu plano (atual )?(esta|ta) caro|plano (atual )?(esta|ta) caro|sair (da|do) (unimed|meu plano)/.test(q)){
-      return 'Dá para trocar sem começar do zero. Existem dois caminhos: 1) portabilidade da ANS, que aproveita todas as carências, em geral depois de 2 anos no plano atual (1 ano na primeira vez) e para um plano de preço compatível; 2) redução de carência da própria operadora nova, que muitas oferecem para quem tem 6 a 12 meses ou mais de plano (com carta de permanência e os últimos boletos). Use o botão "Já tenho plano: vale trocar?", acima da lista de planos, para ver quanto você economiza. Não cancele o plano atual antes de o novo ser aprovado.';
+      return 'Dá para trocar sem começar do zero. Existem dois caminhos: 1) portabilidade da ANS, que aproveita todas as carências, depois de 2 anos no plano atual na primeira vez (3 anos se cumpriu CPT) e de 1 ano nas próximas, para um plano de preço compatível; 2) redução de carência da própria operadora nova, que muitas oferecem para quem tem 6 a 12 meses ou mais de plano (com carta de permanência e os últimos boletos). Use o botão "Já tenho plano: vale trocar?", acima da lista de planos, para ver quanto você economiza. Não cancele o plano atual antes de o novo ser aprovado.';
     }
     // reajuste
     if(/reajust|aument|(preco|valor|mensalidade) (sobe|vai subir|muda)|sobe todo ano|fica mais caro com/.test(q) && !/copart/.test(q)){
@@ -439,7 +440,7 @@
 
   var STOP = ' estou to tou preciso precisando precisava quero queria gostaria procuro procurando busco buscando atenda atendam atender atendesse tenha tenham inclua incluam bom boa melhor perto onde eu me mim ele ela isso so oi ola cobre cobrem que tem? alguma algum o a os as um uma de do da dos das no na nos nas em e é tem ter atende atendem atendido aceita hospital hospitais clinica laboratorio lab rede plano planos esse este essa esta meu minha voces voce qual quais pelo pela para pra com sim nao por favor? ';
   function termoHospital(q){
-    return q.split(' ').filter(function(w){ return w.length > 1 && STOP.indexOf(' '+w+' ') === -1; }).join(' ');
+    return q.replace(/[?!.,;:]/g, ' ').split(' ').filter(function(w){ return w.length > 1 && STOP.indexOf(' '+w+' ') === -1 && !/^(dia|tarde|noite|bom|boa|familia|vida|vidas|saude|minha|meu|meus|minhas|pra|pro|pros|pras|tudo|bem|obrigad\w*|valeu|tchau|ok|sim|nao|tanto|faz|isso|esse|essa|cancelei|tive|ja|mas|chamar|chama|pode|me|de)$/.test(w); }).join(' ');
   }
   function listaNomes(arr){ if(arr.length > 8){ arr = arr.slice(0,8).concat(['mais ' + (arr.length-8) + ' opções']); } return arr.length <= 1 ? arr.join('') : arr.slice(0,-1).join(', ') + ' e ' + arr[arr.length-1]; }
   function maisBarato(planos){ return planos.slice().sort(function(a,b){ return a.total - b.total; })[0]; }
@@ -606,6 +607,7 @@
       return 'Todo plano regulamentado cobre, no mínimo, o Rol de Procedimentos da ANS dentro da sua segmentação: consultas, exames, terapias, internações e cirurgias. Por isso a diferença entre os planos está na rede de hospitais, na acomodação, na coparticipação e no preço. Quer saber de um hospital específico? É só perguntar o nome.';
     }
     if(tem(/melhor|diferenca|compar|qual (escolher|eu escolho|vale)|vale a pena|indica|recomenda|qual (o |e o )?plano|qual deles|qual (e|seria) (o )?ideal|vai (me )?atender|me atende|o que (voce|vc) sugere|qual pegar/)){
+      if(!planos || !planos.length) return 'Para eu indicar o melhor para você, digite as idades lá em cima: com isso eu comparo preço, rede de hospitais e regras de cada operadora. Se tiver um hospital que não abre mão, me fala também.';
       var b = maisBarato(planos), r = maiorRede(planos);
       var t2 = 'O mais em conta é o ' + b.nome + ', por ' + M.fmt(b.total) + ' por mês.';
       if(r && r !== b) t2 += ' A maior rede é a do ' + r.nome + ', com ' + r.rede.length + ' hospitais e unidades.';
@@ -741,13 +743,16 @@
       if(semCotacao) c = { planos:[], todos:[], modo:'pme', hosp:[] };
       var PEDE_IDADES = 'Para eu falar de preços e comparar planos, digite as idades lá em cima. Sobre carência, coparticipação, regras da ANS ou a rede de uma operadora, já pode perguntar.';
       // o agente de conversa (gratuito) responde primeiro: cumprimentos, cotação por voz, hospital, valores
+      if(window.Conversa && Conversa.limpa) texto = Conversa.limpa(texto);
+      var textoCorrigido = window.Conversa && Conversa.corrige ? Conversa.corrige(texto) : texto;
       var pre = null; try{ pre = window.Conversa ? Conversa.antes(texto, !semCotacao) : null; }catch(e){ pre = null; }
       if(pre){ historico.push({ role:'user', content:texto }, { role:'assistant', content:pre }); return Promise.resolve({ texto:pre, zap:false }); }
       return IA.perguntar(texto, historico, contextoComRegras(c, texto, opts.contexto()), aoEscrever, ligacao).then(function(r){
         if(r){ historico.push({ role:'user', content:texto }, { role:'assistant', content:r }); return { texto:r, zap:false }; }
         var l = null, conv = window.Conversa;
-        try{ l = responder(c, texto); }catch(e){ l = null; }
+        try{ l = responder(c, textoCorrigido); }catch(e){ l = null; }
         if(l && typeof l === 'string' && conv) l = conv.depois(ligacao ? paraFala(l) : l, texto, ligacao, !semCotacao);
+        if(!l && conv && conv.fallback){ try{ var fb = conv.fallback(texto, !semCotacao); if(fb) return { texto:fb, zap:false }; }catch(e){} }
         if(semCotacao && !l) return { texto:PEDE_IDADES, zap:false };
         historico.push({ role:'user', content:texto }, { role:'assistant', content:(l && (l.t || l)) || 'sem resposta' });
         if(l && l.zap){ if(!l.contato) semResposta(texto); return { texto:l.t, zap:true }; }
@@ -772,7 +777,7 @@
         var nomes = itens.map(function(l){ return l.replace(/^•\s*/, '').split(':')[0].trim(); });
         return (intro ? intro + ' ' : '') + 'Cada operadora tem a sua regra, e eu deixei o resumo de todas na conversa. Quer que eu explique de alguma? Tenho ' + nomes.slice(0, -1).join(', ') + ' e ' + nomes[nomes.length - 1] + '.';
       }
-      if(t.length > 1500){ var fr = t.split(/(?<=[.!?])\s+/), o = ''; for(var i = 0; i < fr.length && (o + fr[i]).length < 1300; i++) o += (o ? ' ' : '') + fr[i]; return o + ' O restante eu deixei escrito na conversa.'; }
+      if(t.length > 1500){ var fr = t.replace(/([.!?])\s+/g, '$1\u0001').split('\u0001'), o = ''; for(var i = 0; i < fr.length && (o + fr[i]).length < 1300; i++) o += (o ? ' ' : '') + fr[i]; return o + ' O restante eu deixei escrito na conversa.'; }
       return t;
     }
     function executarAcao(){
@@ -888,5 +893,5 @@
     return { perguntar:perguntar, historico:historico };
   }
 
-  global.Assistente = { responder: responder, montar: montar, contextoComRegras: contextoComRegras };
+  global.Assistente = { zonaDe: zonaDe, ZONA_DE: ZONA_DE, ZONAS: ZONAS, responder: responder, montar: montar, contextoComRegras: contextoComRegras };
 })(typeof window !== 'undefined' ? window : globalThis);
