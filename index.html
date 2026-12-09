@@ -150,6 +150,8 @@
   details.q p{color:var(--txt2);margin:8px 0 0;max-width:72ch}
   [class*="netlify-badge"],[id*="netlify-badge"],a[href*="netlify.com"][style*="fixed"],#netlify-drawer,netlify-drawer{display:none !important}
   .flutua{z-index:30 !important;margin-bottom:env(safe-area-inset-bottom)}
+@media (max-width:380px){#zap-topo{display:none !important}.flutua{min-height:48px;padding:0 14px;font-size:15px}}
+  .ajuda-idade{display:block;font-size:13.5px;font-weight:400;opacity:.85;margin-top:6px;line-height:1.4}
   footer{padding:34px 0 130px;font-size:13.5px;color:var(--muted);border-top:1px solid var(--linha);margin-top:20px}
 
   .preco .faixas-p{display:block;font-size:12.5px;color:var(--muted);line-height:1.4;margin-top:4px}
@@ -289,8 +291,9 @@
         </div>
       </div>
       <div class="row">
-        <label class="f" style="flex:2 1 300px">Idade de cada pessoa (separe por vírgula)
-          <input id="idades" inputmode="numeric" placeholder="Ex.: 34, 32, 5" autocomplete="off">
+        <label class="f" style="flex:2 1 300px">Idade de cada pessoa que vai entrar no plano
+          <input id="idades" type="text" inputmode="text" enterkeyhint="done" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Ex.: 34 32 5" autocomplete="off" aria-describedby="idades-ajuda">
+          <small id="idades-ajuda" class="ajuda-idade">Separe as idades com espaço ou vírgula. Ex.: <b>34 32 5</b> (você, cônjuge e filho).</small>
         </label>
         <label class="f">Hospital que você não quer perder (opcional)
           <input id="hosp" list="lista-hosp" placeholder="Ex.: São Camilo Pompéia" autocomplete="off">
@@ -439,6 +442,7 @@
 <script src="conhecimento.js"></script>
 <script src="ia.js"></script>
 <script src="regras.js"></script>
+<script src="fichas.js"></script>
 <script src="conversa.js"></script>
 <script src="assistente.js"></script>
 <script src="extras.js"></script>
@@ -544,7 +548,7 @@
 
     $('resultados-sec').hidden = false;
     $('resultados').innerHTML = html || '<div class="vazio">Nenhum plano com esses filtros'+(hosp?' que atenda "'+M.esc(hosp)+'"':'')+'. Tente outro hospital ou limpe os filtros, ou <a href="'+zapPadrao+'" target="_blank" rel="noopener">fale comigo no WhatsApp</a>.</div>';
-    $('res-sub').textContent = nOps + (nOps===1?' operadora':' operadoras') + ' · ' + nPl + (nPl===1?' plano':' planos') + ' · ' + total + (total===1?' pessoa':' pessoas');
+    $('res-sub').textContent = nOps + (nOps===1?' operadora':' operadoras') + ' · ' + nPl + (nPl===1?' plano':' planos') + ' · ' + total + (total===1?' pessoa':' pessoas') + ' · ' + M.VIGENCIA;
     var foraL = r.fora.map(function(f){ return M.esc(f.label)+': '+M.esc(f.motivo); }).concat(Object.keys(foraArea).filter(function(k){ return !grupos.some(function(g){ return g.op.label === k; }); }).map(function(k){ return M.esc(k)+': '+M.esc(foraArea[k]); }));
     $('fora').innerHTML = foraL.length ? '<div class="fora"><b>Não aparecem nesta cotação:</b><br>'+foraL.join('<br>')+'</div>' : '';
     var avc = Extras.avisoCidade(S.cidade); $('x-aviso-cid').hidden = !avc; $('x-aviso-cid').textContent = avc;
@@ -681,7 +685,7 @@
   var assist = Assistente.montar({
     raiz: $('assistente-sec'), ctx: ctxIA, contexto: contextoIA,
     sugestoes: ['Tem carência?', 'O hospital que eu uso atende?', 'Qual plano vale mais a pena?', 'O que é coparticipação?', 'O plano cobre terapias?', 'Como faço para contratar?'],
-    boasVindas: 'Olá! Sou o assistente do Rhuann. Depois de ver os preços e os hospitais, pergunte o que quiser: se um hospital atende, carência, coparticipação, Rol da ANS ou qual plano vale mais a pena.',
+    boasVindas: 'Olá! Sou o assistente do Rhuann. Você já tem algum plano ou operadora em mente, como Amil, Bradesco, SulAmérica ou Alice? Se não, me conta para quem é o plano que eu te ajudo a escolher. Também posso explicar carência, coparticipação, rede de hospitais e o valor de cada pessoa.',
     aoPerguntar: function(){ evento('pergunta_assistente'); },
     aoSemResposta: function(t){
       // no máximo 5 por visita; tira telefone, e-mail e números de documento antes de enviar (LGPD)
@@ -691,6 +695,37 @@
       fetch('https://api.web3forms.com/submit', { method:'POST', headers:{ 'Content-Type':'application/json', Accept:'application/json' },
         body: JSON.stringify({ access_key:WEB3FORMS_KEY, subject:'Pergunta que a IA do cotador não soube responder', from_name:'Cotador de Planos',
           message:'Pergunta: ' + limpo + '\n\nContexto: ' + (S.mode === 'pme' ? 'empresa' : 'pessoa física') + ', ' + (ultimo ? ultimo.idades.length + ' pessoas' : 'sem cotação') + ', ' + NOME_CIDADE[S.cidade] + '.\n\nPara a IA aprender, cole esta pergunta no chat do Claude.' }) }).catch(function(){});
+    }
+  });
+  // o assistente da ligação preenche o cotador sozinho (idades, tipo de plano, hospital)
+  if(window.Conversa) Conversa.configurar({
+    ctx: ctxIA,
+    idades: function(){ return M.parseAges($('idades').value).idades; },
+    preencher: function(d){
+      if(d.modo && d.modo !== S.mode){ S.mode = d.modo; S.sel = []; S.aberta = null; }
+      if(d.ct && d.ct !== S.ct){ S.ct = d.ct; S.sel = []; }
+      if(d.idades != null) $('idades').value = d.idades;
+      if(d.hosp != null) $('hosp').value = d.hosp;
+      render();
+    },
+    // lead falado na ligação: usa o mesmo envio do formulário (e-mail, relatório e WhatsApp)
+    lead: function(d){
+      var c = ctxIA(); if(!c) return;
+      var keys = (d.planos || []).filter(function(k){ return c.todos.some(function(p){ return p.key === k; }); });
+      if(!keys.length) keys = c.todos.slice().sort(function(a,b){ return a.total - b.total; }).slice(0, 2).map(function(p){ return p.key; });
+      S.sel = keys.slice(0, M.MAX_PLANOS); render();
+      $('l-nome').value = d.nome; $('l-tel').value = d.tel; if(d.atual) $('l-atual').value = d.atual; $('l-ok').checked = true;
+      evento('lead_por_voz');
+      if($('f-lead').requestSubmit) $('f-lead').requestSubmit(); else $('f-lead').dispatchEvent(new Event('submit', { cancelable:true }));
+    },
+    // gera o PDF da comparação com os planos que o assistente indicou
+    pdf: function(keys){
+      var c = ctxIA(); if(!c) return;
+      var validos = (keys || []).filter(function(k){ return c.todos.some(function(p){ return p.key === k; }); });
+      if(validos.length < 2) validos = c.todos.slice().sort(function(a,b){ return a.total - b.total; }).slice(0, 3).map(function(p){ return p.key; });
+      S.sel = validos.slice(0, M.MAX_PLANOS); render();
+      montarComparacao(); abrirModal('m-cmp'); evento('pdf_pelo_assistente');
+      setTimeout(function(){ $('cmp-pdf').click(); }, 700);
     }
   });
   // leva para o WhatsApp as dúvidas que o cliente já tirou

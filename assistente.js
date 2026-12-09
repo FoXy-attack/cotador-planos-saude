@@ -437,7 +437,7 @@
     return null;
   }
 
-  var STOP = ' cobre cobrem que tem? alguma algum o a os as um uma de do da dos das no na nos nas em e é tem ter atende atendem atendido aceita hospital hospitais clinica laboratorio lab rede plano planos esse este essa esta meu minha voces voce qual quais pelo pela para pra com sim nao por favor? ';
+  var STOP = ' estou to tou preciso precisando precisava quero queria gostaria procuro procurando busco buscando atenda atendam atender atendesse tenha tenham inclua incluam bom boa melhor perto onde eu me mim ele ela isso so oi ola cobre cobrem que tem? alguma algum o a os as um uma de do da dos das no na nos nas em e é tem ter atende atendem atendido aceita hospital hospitais clinica laboratorio lab rede plano planos esse este essa esta meu minha voces voce qual quais pelo pela para pra com sim nao por favor? ';
   function termoHospital(q){
     return q.split(' ').filter(function(w){ return w.length > 1 && STOP.indexOf(' '+w+' ') === -1; }).join(' ');
   }
@@ -458,7 +458,11 @@
       var qSemOp = q; OPS.forEach(function(o){ qSemOp = qSemOp.replace(o[1], ' '); }); var termo = termoHospital(qSemOp.replace(/\s+/g, ' ').trim());
       if(termo && termo.split(' ').length <= 5 && !baseH.length){
         var achadoDb = null;
-        Object.keys(HOSPITAL_DB).forEach(function(k){ if(!achadoDb && (M.redeTem([{ name:HOSPITAL_DB[k].display }], termo) || []).length) achadoDb = HOSPITAL_DB[k]; });
+        // prefere o hospital principal (ex.: Einstein Morumbi) aos centros médicos e unidades da mesma marca
+        var candidatosDb = Object.keys(HOSPITAL_DB).map(function(k){ return HOSPITAL_DB[k]; }).filter(function(h){ return (M.redeTem([{ name:h.display }], termo) || []).length; });
+        var secundario = function(h){ return /^(cm|ca|centro|espaco|clinica|unidade|ambulat|lab)\b/i.test(M.norm(h.display)) ? 1 : 0; };
+        candidatosDb.sort(function(a, b){ return secundario(a) - secundario(b) || b.entries.length - a.entries.length; });
+        achadoDb = candidatosDb[0] || null;
         if(achadoDb){
           var base = M.norm(achadoDb.display.replace(/\s*\([^()]*\)\s*$/, '')), opsH = [];
           Object.keys(HOSPITAL_DB).forEach(function(k){ var h = HOSPITAL_DB[k]; if(M.norm(h.display.replace(/\s*\([^()]*\)\s*$/, '')) === base) h.entries.forEach(function(e){ if(opsH.indexOf(e.operatorLabel) === -1) opsH.push(e.operatorLabel); }); });
@@ -736,11 +740,12 @@
       var c = opts.ctx(), semCotacao = !c || !c.planos || !c.planos.length;
       if(semCotacao) c = { planos:[], todos:[], modo:'pme', hosp:[] };
       var PEDE_IDADES = 'Para eu falar de preços e comparar planos, digite as idades lá em cima. Sobre carência, coparticipação, regras da ANS ou a rede de uma operadora, já pode perguntar.';
+      // o agente de conversa (gratuito) responde primeiro: cumprimentos, cotação por voz, hospital, valores
+      var pre = null; try{ pre = window.Conversa ? Conversa.antes(texto, !semCotacao) : null; }catch(e){ pre = null; }
+      if(pre){ historico.push({ role:'user', content:texto }, { role:'assistant', content:pre }); return Promise.resolve({ texto:pre, zap:false }); }
       return IA.perguntar(texto, historico, contextoComRegras(c, texto, opts.contexto()), aoEscrever, ligacao).then(function(r){
         if(r){ historico.push({ role:'user', content:texto }, { role:'assistant', content:r }); return { texto:r, zap:false }; }
         var l = null, conv = window.Conversa;
-        try{ l = conv ? conv.antes(texto, !semCotacao) : null; }catch(e){ l = null; }
-        if(l){ historico.push({ role:'user', content:texto }, { role:'assistant', content:l }); return { texto:l, zap:false }; }
         try{ l = responder(c, texto); }catch(e){ l = null; }
         if(l && typeof l === 'string' && conv) l = conv.depois(ligacao ? paraFala(l) : l, texto, ligacao, !semCotacao);
         if(semCotacao && !l) return { texto:PEDE_IDADES, zap:false };
@@ -767,8 +772,12 @@
         var nomes = itens.map(function(l){ return l.replace(/^•\s*/, '').split(':')[0].trim(); });
         return (intro ? intro + ' ' : '') + 'Cada operadora tem a sua regra, e eu deixei o resumo de todas na conversa. Quer que eu explique de alguma? Tenho ' + nomes.slice(0, -1).join(', ') + ' e ' + nomes[nomes.length - 1] + '.';
       }
-      if(t.length > 600){ var fr = t.split(/(?<=[.!?])\s+/), o = ''; for(var i = 0; i < fr.length && (o + fr[i]).length < 480; i++) o += (o ? ' ' : '') + fr[i]; return o + ' O restante eu deixei escrito na conversa.'; }
+      if(t.length > 1500){ var fr = t.split(/(?<=[.!?])\s+/), o = ''; for(var i = 0; i < fr.length && (o + fr[i]).length < 1300; i++) o += (o ? ' ' : '') + fr[i]; return o + ' O restante eu deixei escrito na conversa.'; }
       return t;
+    }
+    function executarAcao(){
+      var ac = window.Conversa && Conversa.acao ? Conversa.acao() : null;
+      if(ac && ac.tipo === 'pdf' && Conversa.gancho && Conversa.gancho()) setTimeout(function(){ Conversa.gancho().pdf(ac.planos); }, 400);
     }
     function fecharBolha(b, res, pergunta){
       b.corpo.className = ''; b.corpo.removeAttribute('aria-label'); b.corpo.textContent = res.texto;
@@ -781,7 +790,7 @@
       ocupado = true; addMsg(texto, 'user');
       var b = bolhaBot();
       obterResposta(texto, function(p){ b.corpo.className = ''; b.corpo.textContent = p; chat.scrollTop = chat.scrollHeight; }, false)
-        .then(function(res){ fecharBolha(b, res, texto); if(autoVoz.checked && !res.zap) IA.falar(res.texto); })
+        .then(function(res){ fecharBolha(b, res, texto); if(autoVoz.checked && !res.zap) IA.falar(res.texto); executarAcao(); })
         .then(function(){ ocupado = false; });
     }
 
@@ -820,7 +829,12 @@
           fecharBolha(b, res, texto);
           if(!naLigacao) return;
           var fala = res.zap ? 'Essa eu prefiro não te responder sem ter certeza, porque não quero te passar nada errado. Deixei um botão aqui na conversa para você mandar a pergunta direto para o Rhuann no WhatsApp, ele te responde rapidinho. Posso te ajudar com mais alguma coisa enquanto isso?' : paraFala(res.texto);
-          lgIa.textContent = fala; estado('falando'); IA.falar(fala).then(ouvir);
+          lgIa.textContent = fala; estado('falando');
+          var ac = window.Conversa && Conversa.acao ? Conversa.acao() : null;
+          IA.falar(fala).then(function(){
+            if(ac){ encerrar(); if(ac.tipo === 'pdf' && window.Conversa && Conversa.gancho) Conversa.gancho().pdf(ac.planos); return; }
+            ouvir();
+          });
         });
       });
     }
@@ -835,6 +849,7 @@
       q('sug').appendChild(b);
     });
     addMsg(opts.boasVindas || 'Olá! Sou o assistente do Rhuann. Pergunte sobre os planos, carência, coparticipação, Rol da ANS ou se um hospital atende.', 'bot');
+    try{ if(window.Conversa && !(opts.ctx() && opts.ctx().planos)) Conversa.estado().esperando = 'opfoco'; }catch(e){}
     q('form').addEventListener('submit', function(e){ e.preventDefault(); var i = q('perg'); perguntar(i.value); i.value = ''; });
 
     var pararMic = null, aviso = q('ouvindo'), perg = q('perg');

@@ -5,6 +5,7 @@
 
   var CORRETOR = { nome: 'Rhuann Carvalho', whatsapp: '5511986094177', telefone: '(11) 98609-4177' };
   var TABELAS_REGIAO = 'São Paulo capital';
+  var VIGENCIA = 'tabelas conferidas em dez/2026';
   var MAX_PLANOS = 4;
 
   function fmt(n) {
@@ -39,8 +40,10 @@
   function parseAges(str) {
     var out = [];
     var erros = [];
-    String(str || '').replace(/(\d+)\s*[xX]\s*(\d+)/g, function (_, a, n) { return a + '*' + n; })
-      .split(/[\s,;]+/).forEach(function (tok) {
+    String(str || '').toLowerCase()
+      .replace(/\banos?\b|\bidades?\b|\be\b/g, ' ')
+      .replace(/(\d+)\s*[x×]\s*(\d+)/g, function (_, a, n) { return a + '*' + n; })
+      .split(/[\s,;.\/\-+|]+/).forEach(function (tok) {
         if (!tok) return;
         var m = tok.match(/^(\d{1,3})(?:\*(\d{1,4}))?$/);
         if (!m) { erros.push(tok); return; }
@@ -339,7 +342,7 @@
   }
 
   global.Motor = {
-    CORRETOR: CORRETOR, TABELAS_REGIAO: TABELAS_REGIAO, MAX_PLANOS: MAX_PLANOS,
+    CORRETOR: CORRETOR, TABELAS_REGIAO: TABELAS_REGIAO, VIGENCIA: VIGENCIA, MAX_PLANOS: MAX_PLANOS,
     fmt: fmt, norm: norm, esc: esc, parseAges: parseAges, countsFromAges: countsFromAges, sum: sum,
     ageToBand: ageToBand, elegibilidade: elegibilidade, cotar: cotar, acharPlano: acharPlano,
     catalogoPlanos: catalogoPlanos, planoAtualInfo: planoAtualInfo, comparar: comparar, resumo: resumo, porFaixa: porFaixa,
