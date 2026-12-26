@@ -145,9 +145,11 @@
 
 
   // região: "moro em Itaquera", "zona leste", "perto da Paulista"
+  function foraDeSP() { var e = global.document && global.document.getElementById('cidade'); return !!e && e.value === 'out'; }
+  function avisoForaSP() { return 'Hoje o meu foco é São Paulo, então não mostro valores de outros estados' + voc() + '. Chama o Rhuann no ' + ZAP_TXT + ' que ele vê com você o que dá para fazer na sua região.'; }
   function detectaZona(q) {
     var A = global.Assistente; if (!A || !A.ZONA_DE) return null;
-    var m = q.match(/\bzona (leste|norte|sul|oeste)\b/); if (m) return { zona: 'Zona ' + m[1].charAt(0).toUpperCase() + m[1].slice(1), bairro: '' };
+    q = q.replace(/\b(plano|planos|seguro|seguros|convenio|de|minha|sua|nossa) saude\b/g, ' '); var m = q.match(/\bzona (leste|norte|sul|oeste)\b/); if (m) return { zona: 'Zona ' + m[1].charAt(0).toUpperCase() + m[1].slice(1), bairro: '' };
     if (/\bcentro\b|paulista/.test(q)) return { zona: 'Centro', bairro: /paulista/.test(q) ? 'bela vista' : '' };
     var ks = Object.keys(A.ZONA_DE).filter(function (b) { return b.length > 3 && b !== 'centro'; }).sort(function (a, b) { return b.length - a.length; });
     for (var i = 0; i < ks.length; i++) if ((' ' + q + ' ').indexOf(' ' + ks[i] + ' ') !== -1) return { zona: A.ZONA_DE[ks[i]], bairro: ks[i] };
@@ -359,7 +361,7 @@
       return resumoCotacao(cAt) + ' ' + proximaPergunta(true);
     }
     if (/quanto (e|custa|fica|sai|ta|esta)|qual (o )?(valor|preco)|^(valor|preco)|\bvalor (pra|para|de)|plano (pra|para) \d+ pessoas/.test(q) && !idadesDaFala(q) && !(gancho && cotacao()) && !operadoraCitada(q))
-      return 'Te passo na hora' + voc() + '! O valor depende da idade de cada pessoa' + (/\bmei\b|cnpj/.test(q) ? ' e, no MEI, da tabela empresarial de cada operadora' : '') + '. Me fala as idades, por exemplo "32, 30 e 5", que eu já te mostro as opções.';
+      return foraDeSP() ? avisoForaSP() : 'Te passo na hora' + voc() + '! O valor depende da idade de cada pessoa' + (/\bmei\b|cnpj/.test(q) ? ' e, no MEI, da tabela empresarial de cada operadora' : '') + '. Me fala as idades, por exemplo "32, 30 e 5", que eu já te mostro as opções.';
     if (/engravidar|tentando engravidar|planejando (ter )?(um )?filho|quero ter (um )?filho/.test(q))
       return 'Que bom que você está planejando' + voc() + '! O mais importante é contratar antes: o parto tem carência de até 300 dias, e o pré-natal, as consultas e os exames entram bem antes disso. Procure um plano com obstetrícia e com a maternidade que você prefere na rede. Quer que eu veja os planos com uma maternidade específica?';
     if (/tenho cnpj.*compensa|compensa.*cnpj|vale a pena (fazer )?(pelo|no|com) (cnpj|mei)/.test(q))
@@ -927,6 +929,7 @@
       return ack + proximaPergunta(temCotacao);
     }
     if (curto && /^(nao|nada|nenhum|nem)\b/.test(q)) return 'Tudo bem' + voc() + '! Se surgir qualquer dúvida, é só me falar. ' + (gancho && cotacao() ? '' : proximaPergunta(temCotacao));
+    if (/(quanto custa|quanto fica|quanto e|preco|valor|mais barato|caro)/.test(q) && foraDeSP()) return avisoForaSP();
     if (/(quanto custa|quanto fica|quanto e|preco|valor|mais barato|caro)/.test(q) && !temCotacao)
       return 'Te ajudo com os valores' + voc() + '! O preço muda conforme a idade de cada pessoa. Me fala quantas pessoas vão entrar e as idades, ou digita lá em cima no cotador, que eu te mostro as opções do mais barato ao mais completo.';
     return null;
