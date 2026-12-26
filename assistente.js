@@ -329,8 +329,8 @@
       var linhasF = opsF.map(function(o){ var m = FAIXA[o]; if(!m) return null; return '• ' + o + ': plano empresarial de ' + m[0] + ' a ' + m[1] + ' vidas' + (n > m[1] ? ' (com ' + n + ', vira cotação sob medida)' : n < m[0] ? ' (com ' + n + ', abaixo do mínimo)' : ' (' + n + ' cabe)'); }).filter(Boolean);
       var acima = n >= 100;
       return (acima
-        ? 'Com ' + n + ' funcionários, a empresa já é de porte médio. A maioria das tabelas de empresa (PME) vai até 99 pessoas; acima disso, a operadora faz uma cotação sob medida, que costuma ter preço por pessoa menor e isenção de carência para todo o grupo. Cada funcionário ainda pode incluir a família.'
-        : 'Com ' + n + (n === 1 ? ' pessoa' : ' pessoas') + ', dá para contratar o plano empresarial (PME). O preço é por pessoa, conforme a faixa de idade, e cada funcionário pode incluir a família. A partir de 30 vidas, muitas operadoras tiram as carências.') +
+        ? 'Com ' + n + ' funcionários, a empresa já é de porte médio. A maioria das tabelas de empresa (PME) vai até 99 pessoas; acima disso, a operadora faz uma cotação sob medida, que tem condições próprias de preço e de carência, definidas pela operadora. Cada funcionário ainda pode incluir a família.'
+        : 'Com ' + n + (n === 1 ? ' pessoa' : ' pessoas') + ', dá para contratar o plano empresarial (PME). O preço é por pessoa, conforme a faixa de idade, e cada funcionário pode incluir a família. A partir de 30 vidas, algumas operadoras podem retirar as carências, conforme a análise delas.') +
         (linhasF.length ? '\n' + linhasF.join('\n') : '') +
         '\nPara cotar, digite as idades de todos lá em cima' + (acima ? ' ou mande a lista de idades para o Rhuann pelo WhatsApp, que ele pede a cotação especial às operadoras.' : ' (pode colar separadas por vírgula).');
     }
