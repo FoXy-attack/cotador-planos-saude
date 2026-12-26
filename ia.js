@@ -6,7 +6,7 @@
 (function (global) {
   'use strict';
   var cap = { sample: null, tts: null, dictation: null };
-  var servidorOk = true;
+  var servidorOk = false; // IA do servidor desligada (sem chave, sem custo). Para religar: true + cadastrar ANTHROPIC_API_KEY no Netlify.
   var ditado = { ligado: false, aoFinal: null, aoEstado: null, aoParcial: null };
   function ligarDitado(d) {
     if (ditado.ligado) return;
