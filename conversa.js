@@ -105,7 +105,7 @@
     var c = gancho ? cotacao() : null;
     var barato = c ? c.todos.slice().sort(function (a, b) { return a.total - b.total; })[0] : null;
     if (/(ta|esta|achei|muito|bem|meio) caro|caro demais|ficou caro|nao cabe no (bolso|orcamento)|salgado|puxado/.test(q))
-      return 'Super entendo' + voc() + ', plano de saúde pesa no bolso mesmo, até a gente ver o custo de um único dia de internação particular. Dá para deixar mais leve de três jeitos: um plano com coparticipação, que baixa bastante a mensalidade; um plano regional; ou, se você tiver CNPJ ou MEI, contratar pela empresa, que pode sair até 40% mais barato.' + (barato ? ' Aqui, a opção mais em conta está em ' + reais(barato.total) + ' por mês.' : '') + ' Quanto ficaria confortável pagar por mês?' + (est.esperando = 'orcamento', est.orcPend = true, '');
+      return 'Super entendo' + voc() + ', plano de saúde pesa no bolso mesmo, até a gente ver o custo de um único dia de internação particular. Dá para deixar mais leve de três jeitos: um plano com coparticipação, em que a mensalidade é menor e você paga uma parte quando usa; um plano regional; ou, se você tiver CNPJ ou MEI, contratar pela empresa, que usa uma tabela diferente da de pessoa física.' + (barato ? ' Aqui, a opção mais em conta está em ' + reais(barato.total) + ' por mês.' : '') + ' Quanto ficaria confortável pagar por mês?' + (est.esperando = 'orcamento', est.orcPend = true, '');
     if (/nao tenho dinheiro|sem dinheiro|desempregad|orcamento apertado|nao posso pagar|apertado/.test(q))
       return 'Entendo' + voc() + ', orçamento apertado é realidade e a gente respeita. Só lembra que, se aparecer uma urgência, o custo particular é muito alto. Dá para olhar uma opção básica, regional ou com coparticipação, que caiba no que você pode pagar hoje. Quanto daria para investir por mês?' + (est.esperando = 'orcamento', est.orcPend = true, '');
     if (/nao confio|corretor (e|eh) golpe|golpe|e confiavel|e seguro contratar|tenho medo/.test(q))
@@ -127,7 +127,7 @@
     if (/pesquisando|so (pesquisando|olhando|cotando)|estou cotando|vou pesquisar/.test(q))
       return 'Faz todo sentido pesquisar' + voc() + ', é o melhor jeito de não errar. O que você quer comparar com mais calma: os hospitais ou a faixa de preço? Eu já te adianto as opções.';
     if (/esperar (virar )?o ano|virada do ano|ano que vem|janeiro|depois do ano novo/.test(q) && !/rio de janeiro/.test(q))
-      return 'Faz sentido pensar na virada do ano' + voc() + '. Só um detalhe: as tabelas costumam ser reajustadas, e quem contrata antes garante o preço atual e já começa a contar a carência. Quer que eu deixe as opções prontas para você?';
+      return 'Faz sentido pensar na virada do ano' + voc() + '. Só um detalhe: as tabelas costumam ser reajustadas, e a carência só começa a contar depois que o plano de saúde é contratado. Quer que eu deixe as opções prontas para você?';
     if (/nao uso (muito )?medico|quase nao uso|nunca fico doente|raramente/.test(q))
       return 'Melhor ainda' + voc() + '! Quem usa pouco não precisa pagar mensalidade cheia: com coparticipação a mensalidade cai bastante e você só paga um valor pequeno quando usar. E o plano fica para o dia em que você precisar de verdade. Quer ver as opções com coparticipação?';
     if (/nao quero (mandar|enviar) document|documento agora/.test(q))
@@ -365,15 +365,15 @@
     if (/engravidar|tentando engravidar|planejando (ter )?(um )?filho|quero ter (um )?filho/.test(q))
       return 'Que bom que você está planejando' + voc() + '! O mais importante é contratar antes: o parto tem carência de até 300 dias, e o pré-natal, as consultas e os exames entram bem antes disso. Procure um plano com obstetrícia e com a maternidade que você prefere na rede. Quer que eu veja os planos com uma maternidade específica?';
     if (/tenho cnpj.*compensa|compensa.*cnpj|vale a pena (fazer )?(pelo|no|com) (cnpj|mei)/.test(q))
-      return 'Na maioria das vezes compensa' + voc() + ': pelo CNPJ ou MEI o plano costuma sair bem mais barato que o de pessoa física, às vezes até 40% menos, e com mais operadoras para escolher. O ponto de atenção é que o contrato empresarial tem vigência mínima de 12 meses. Quer que eu compare os dois para você?';
+      return 'Pode compensar' + voc() + ': pelo CNPJ ou MEI o plano de saúde usa a tabela empresarial, diferente da de pessoa física, e há mais operadoras para escolher. Os valores variam por operadora e por idade, então só comparando para saber. O ponto de atenção é que o contrato empresarial tem vigência mínima de 12 meses. Quer que eu compare os dois para você?';
     if (/(empresa|cnpj|mei).*(1|um|uma) (funcionari|pessoa|vida)|so eu (na|de) empresa|preciso ter funcionari/.test(q))
       return 'Não precisa ter funcionário' + voc() + '. Com MEI ou CNPJ dá para contratar a partir de 1 ou 2 pessoas, conforme a operadora: a Alice aceita a partir de 1 vida, e outras pedem 2 ou 3. Os sócios e a família (cônjuge e filhos) podem entrar. Quer que eu cote para você?';
     if (/plano (negou|negar|nega|recusou)|negaram|negativa|o que fazer se (o plano )?negar/.test(q))
       return 'Se o plano negar algo' + voc() + ', peça a negativa por escrito, com o motivo: a operadora é obrigada a entregar. Depois, reclame na ouvidoria da operadora e, se não resolver, na ANS, pelo telefone 0800 701 9656 ou pelo site. Muitas negativas são revertidas assim. Se precisar, o Rhuann te orienta.';
     if (/trocar (de|o|meu) plano|mudar (de|o|meu) plano|vale a pena trocar|quero sair do meu plano/.test(q))
-      return 'Dá para trocar sim' + voc() + ', e muitas vezes sem cumprir carência de novo: pela portabilidade da ANS, se você está no plano atual há pelo menos 2 anos e em dia, ou pela redução de carência que muitas operadoras dão para quem vem de outro plano. Qual plano você tem hoje e quanto paga por mês? Com isso eu te mostro quanto dá para economizar.' + (est.temPlano = true, est.esperando = 'valoratual', '');
+      return 'Dá para trocar sim' + voc() + ', e muitas vezes sem cumprir carência de novo: pela portabilidade da ANS, se você está no plano atual há pelo menos 2 anos e em dia, ou pela redução de carência que muitas operadoras dão para quem vem de outro plano. Qual plano você tem hoje e quanto paga por mês? Com isso eu comparo com os valores de tabela.' + (est.temPlano = true, est.esperando = 'valoratual', '');
     if (/vale a pena (a |ter )?copart|copart\w* (vale|compensa|e bom|e boa)|compensa copart/.test(q))
-      return 'Coparticipação vale a pena para quem usa pouco o plano' + voc() + ': a mensalidade cai bastante e você só paga uma parte quando usa, geralmente com um teto por procedimento. Para quem faz muitas consultas, exames ou terapias, o plano sem coparticipação costuma sair melhor no fim do mês. Quer que eu compare os dois para você?';
+      return 'Coparticipação pode fazer sentido para quem usa pouco o plano de saúde' + voc() + ': a mensalidade é menor e você paga uma parte quando usa, geralmente com um teto por procedimento. Para quem faz muitas consultas, exames ou terapias, o plano sem coparticipação pode ser mais previsível no fim do mês. Quer que eu compare os dois para você?';
     if (/(e|eh) nacional|(e|eh) regional|outro estado|outra cidade|em viagem|viajar|abrangencia/.test(q) && operadoraCitada(q)) {
       var opA = operadoraCitada(q);
       var ABR = { 'Prevent Sênior': 'A Prevent Sênior atende só em alguns municípios de São Paulo e no Rio de Janeiro, então não é nacional.', 'São Miguel Saúde': 'A São Miguel é regional: atende na Zona Leste de São Paulo e em Guarulhos.', 'São Cristóvão Saúde': 'A São Cristóvão é regional, focada em São Paulo, principalmente na Zona Leste.', 'Transmontano Saúde': 'A Transmontano é regional, com rede em São Paulo e Grande São Paulo.', 'MedSênior': 'A MedSênior tem rede própria em algumas capitais e inclui seguro viagem nacional.' };
@@ -447,13 +447,13 @@
   function proximaPergunta(temCotacao) {
     temCotacao = temCotacao || !!cotacao();
     if (!est.paraQuem && !temCotacao) { est.esperando = 'paraquem'; return sorteia(['E o plano seria só para você, para a família ou para a sua empresa?', 'Me diz uma coisa: é para você, para a família ou para a empresa?']); }
-    if (gancho && est.paraQuem && est.paraQuem !== 'empresa' && est.cnpj === null && !temCotacao) { est.esperando = 'cnpj'; return 'Você tem CNPJ ou MEI? Pergunto porque com CNPJ o plano costuma sair bem mais barato.'; }
+    if (gancho && est.paraQuem && est.paraQuem !== 'empresa' && est.cnpj === null && !temCotacao) { est.esperando = 'cnpj'; return 'Você tem CNPJ ou MEI? Pergunto porque com CNPJ o plano de saúde usa outra tabela, a empresarial.'; }
     if (gancho && !temCotacao) { est.esperando = 'idades'; return est.paraQuem === 'voce' ? 'Qual a sua idade? Com isso eu já faço a cotação aqui pra você.' : 'Me fala a idade de cada pessoa que vai entrar no plano, que eu já faço a cotação aqui mesmo.'; }
     if (!temCotacao) return 'Se quiser, digita as idades lá no cotador que eu te passo os valores.';
     if (gancho && !est.zona && !est.perguntouRegiao) { est.perguntouRegiao = true; est.esperando = 'regiao'; return 'Em que bairro ou região de São Paulo você mora? Assim eu vejo os hospitais perto de você.'; }
     if (gancho && !est.hosp && !est.hospPend) { est.esperando = 'hosp'; return 'Tem algum hospital que você faz questão de ter no plano?'; }
     if (est.temPlano === null && !est.perguntouPlano) { est.perguntouPlano = true; est.esperando = 'templano'; return 'Você já tem algum plano hoje? Se tiver, dá para aproveitar a carência que você já cumpriu.'; }
-    if (est.temPlano === true && !est.atualValor && est.esperando !== 'valoratual' && !est.perguntouValor) { est.perguntouValor = true; est.esperando = 'valoratual'; return 'E quanto você paga hoje no seu plano, por mês? Assim eu te digo quanto dá para economizar.'; }
+    if (est.temPlano === true && !est.atualValor && est.esperando !== 'valoratual' && !est.perguntouValor) { est.perguntouValor = true; est.esperando = 'valoratual'; return 'E quanto você paga hoje no seu plano de saúde, por mês? Assim eu comparo com os valores de tabela.'; }
     if (!est.opFoco) { est.esperando = 'opfoco'; return sorteia(['Alguma dessas operadoras te chamou mais atenção? Posso te contar os diferenciais dela.', 'Quer que eu te explique os diferenciais de alguma dessas operadoras?']); }
     if (gancho && gancho.lead && !est.leadEnviado && !est.contatoOferecido) { est.contatoOferecido = true; est.esperando = 'contato'; return 'Quer que o Rhuann te chame no WhatsApp para te mandar a proposta e tirar qualquer dúvida? É sem compromisso.'; }
     est.esperando = 'pdf'; est.pdfOferecido = true;
@@ -745,7 +745,7 @@
     // valor do plano atual
     if (est.esperando === 'valoratual') {
       est.esperando = '';
-      if (est.atualValor) { var ce = cotacao(); return (ce ? 'Anotado' + voc() + '.' + falarEconomia(ce) : 'Anotado' + voc() + ', você paga ' + reais(est.atualValor) + '. Quando eu cotar, te mostro quanto dá para economizar.') + ' ' + proximaPergunta(!!ce); }
+      if (est.atualValor) { var ce = cotacao(); return (ce ? 'Anotado' + voc() + '.' + falarEconomia(ce) : 'Anotado' + voc() + ', você paga ' + reais(est.atualValor) + '. Quando eu cotar, comparo com os valores de tabela.') + ' ' + proximaPergunta(!!ce); }
       if (nao) return 'Sem problema' + voc() + '. ' + proximaPergunta(!!cotacao());
     }
     // contato pelo WhatsApp: nome e número falados na ligação
@@ -779,7 +779,7 @@
     }
     if (/(diferenca|muda|mais caro|mais barato|vale).*(mei|ltda)|(mei|ltda).*(diferenca|muda|mais caro|mais barato|compensa)|mei paga|mei e mais/.test(q)) {
       var cm = gancho && cotacao() ? comparaMei() : '';
-      return 'Boa pergunta' + voc() + '. O MEI pode contratar plano empresarial, mas algumas operadoras usam uma tabela própria para MEI, um pouco mais cara que a de LTDA, ME ou EPP, e quase todas pedem pelo menos 6 meses de CNPJ aberto.' + (cm || ' Pelas tabelas de hoje, Amil, Porto e SulAmérica cobram mais no MEI, e Alice, Hapvida, São Cristóvão e São Miguel cobram o mesmo.') + ' Mesmo assim, o MEI costuma sair mais barato que um plano de pessoa física. ' + proximaPergunta(!!(gancho && cotacao()));
+      return 'Boa pergunta' + voc() + '. O MEI pode contratar plano empresarial, mas algumas operadoras usam uma tabela própria para MEI, um pouco mais cara que a de LTDA, ME ou EPP, e quase todas pedem pelo menos 6 meses de CNPJ aberto.' + (cm || ' Pelas tabelas de hoje, Amil, Porto e SulAmérica cobram mais no MEI, e Alice, Hapvida, São Cristóvão e São Miguel cobram o mesmo.') + ' Mesmo assim, vale comparar com o plano de saúde de pessoa física. ' +proximaPergunta(!!(gancho && cotacao()));
     }
     if (gancho) {
       var c0 = cotacao();
@@ -920,11 +920,11 @@
       var ack = est.nome !== antesNome && !antesNome ? 'Prazer, ' + est.nome + '! ' :
         est.cnpj === false && antesCnpj !== false ? 'Sem problema' + voc() + ', tem ótimas opções para pessoa física também. ' :
         est.ct === 'mei' && antesCt !== 'mei' ? 'Ótimo' + voc() + ', com MEI dá para fazer plano empresarial. Só um detalhe: para MEI algumas operadoras têm uma tabela própria, um pouco mais cara que a de uma LTDA, e a maioria pede pelo menos 6 meses de CNPJ aberto. Quando eu cotar, já te mostro a diferença. ' :
-        est.ct === 'ltda' && antesCt !== 'ltda' ? 'Perfeito' + voc() + ', com LTDA, ME ou EPP você pega a tabela empresarial normal, que costuma ser a mais em conta. ' :
-        est.cnpj === true && antesCnpj !== true ? 'Ótimo' + voc() + ', então dá para fazer pelo CNPJ, que sai mais em conta. ' :
+        est.ct === 'ltda' && antesCt !== 'ltda' ? 'Perfeito' + voc() + ', com LTDA, ME ou EPP você entra na tabela empresarial normal. ' :
+        est.cnpj === true && antesCnpj !== true ? 'Ótimo' + voc() + ', então dá para fazer pelo CNPJ, com a tabela empresarial. ' :
         est.temPlano === false && antesTem !== false ? 'Entendi' + voc() + ', então vai ser o seu primeiro plano. Pode deixar que eu te explico tudo com calma. ' :
         est.temPlano === true && antesTem !== true ? 'Ótimo' + voc() + '. Quem já tem plano pode trocar aproveitando as carências que já cumpriu, a famosa portabilidade. ' :
-        est.paraQuem === 'empresa' ? 'Legal' + voc() + ', plano pela empresa costuma sair bem mais em conta. ' :
+        est.paraQuem === 'empresa' ? 'Legal' + voc() + ', plano de saúde pela empresa usa a tabela empresarial. ' :
         est.paraQuem === 'familia' ? 'Que bom cuidar da família' + voc() + '. ' : 'Perfeito' + voc() + '. ';
       return ack + proximaPergunta(temCotacao);
     }
