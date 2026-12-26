@@ -279,12 +279,24 @@
         <li>Planos para empresa (PME e MEI) e para você e sua família</li>
         <li>Um corretor de verdade cuida da contratação, sem custo a mais</li>
       </ul>
+      <p class="hint" style="margin:14px 0 0">Rhuann Carvalho, corretor de planos de saúde em São Paulo · CNPJ 60.687.822/0001-14 · Atendimento todos os dias, das 8h às 22h</p>
       <p class="logos-tit">Operadoras que você pode comparar</p>
       <div class="logos" id="logos" aria-label="Operadoras"></div>
     </div>
   <section class="form" aria-labelledby="t-form">
       <h2 id="t-form">Cotação de plano de saúde</h2>
-      <p class="sub">Preços das tabelas de São Paulo capital, por idade.</p>
+      <p class="sub">Preços das tabelas de São Paulo capital, por idade. Atendimento focado em São Paulo.</p>
+      <div class="row">
+        <label class="f" style="flex:1 1 300px">Onde vocês moram
+          <select id="cidade">
+            <option value="sp">São Paulo (capital)</option>
+            <option value="gsp">Grande SP (ABC, Guarulhos, Osasco e região)</option>
+            <option value="int">Interior ou litoral de SP</option>
+            <option value="out">Outro estado</option>
+          </select>
+        </label>
+      </div>
+      <div class="fora" id="aviso-fora" role="status" hidden style="margin-top:14px;background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.35);color:#fff">Hoje meu foco é São Paulo, então não mostro valores de outros estados. Se quiser, fale comigo no WhatsApp e eu vejo como posso ajudar na sua região.<br><a class="btn zapb" id="zap-fora" href="#" target="_blank" rel="noopener" style="margin-top:10px">Falar no WhatsApp</a></div>
       <div class="row">
         <div class="f" style="flex:1 1 260px">Para quem é o plano
           <div class="seg" role="group" aria-label="Tipo de plano">
@@ -309,18 +321,9 @@
         </label>
         <datalist id="lista-hosp"></datalist>
       </div>
-      <div class="row">
-        <label class="f" style="flex:1 1 300px">Onde vocês moram
-          <select id="cidade">
-            <option value="sp">São Paulo (capital)</option>
-            <option value="gsp">Grande SP (ABC, Guarulhos, Osasco e região)</option>
-            <option value="int">Interior ou litoral de SP</option>
-            <option value="out">Outro estado</option>
-          </select>
-        </label>
-      </div>
       <div class="chips" id="faixas" aria-live="polite"></div>
-      <p class="hint" style="margin:12px 0 0">Para muitas pessoas da mesma idade, escreva assim: 30x5 (cinco pessoas de 30 anos).</p>
+      <p class="hint" style="margin:12px 0 0">Para muitas pessoas da mesma idade, escreva assim: 30x5 (cinco pessoas de 30 anos). Não sabe como preencher? <a id="zap-form" href="#" target="_blank" rel="noopener" style="color:#fff">Chame no WhatsApp</a>.</p>
+      <p class="hint" style="margin:10px 0 0">Para calcular usamos só as idades, a cidade e o hospital (se você informar). Nome e WhatsApp só são pedidos se você quiser receber a proposta. <a href="/privacidade" target="_blank" rel="noopener" style="color:#fff">Política de privacidade</a>.</p>
     </section>
   </div>
 
@@ -485,8 +488,9 @@
   function evento(n, p){ try{ if(typeof gtag === 'function') gtag('event', n, p || {}); }catch(e){} }
 
   var zapPadrao = M.waLink('Olá, Rhuann! Vim pelo cotador e quero ajuda com um plano de saúde.');
-  $('zap-topo').href = zapPadrao; $('zap-flut').href = zapPadrao;
-  ['zap-topo','zap-flut'].forEach(function(id){ $(id).addEventListener('click', function(){ evento('clique_whatsapp', { local:id }); }); });
+  $('zap-topo').href = zapPadrao; $('zap-flut').href = zapPadrao; $('zap-form').href = zapPadrao;
+  $('zap-fora').href = M.waLink('Olá, Rhuann! Moro fora de São Paulo e quero saber se você atende a minha região.');
+  ['zap-topo','zap-flut','zap-form','zap-fora'].forEach(function(id){ $(id).addEventListener('click', function(){ evento('clique_whatsapp', { local:id }); }); });
 
   (function(){
     var vistos = {}, h = '';
@@ -510,6 +514,9 @@
     if(p.erros.length) chips += '<span class="chip err">Não entendi: '+M.esc(p.erros.join(' '))+'</span>';
     $('faixas').innerHTML = total ? '<span class="chip">'+total+(total===1?' pessoa':' pessoas')+'</span>'+chips : chips;
     salvar();
+    var foraDeSP = S.cidade === 'out';
+    $('aviso-fora').hidden = !foraDeSP;
+    if(foraDeSP){ $('resultados-sec').hidden = true; $('resultados').innerHTML = ''; $('fora').innerHTML = ''; S.sel = []; ultimo = null; renderBarra(); return; }
     if(!total){ $('resultados-sec').hidden = true; ultimo = null; renderBarra(); return; }
     if(!jaCotou){ jaCotou = true; evento('cotou', { modo:S.mode, vidas:total }); }
 
